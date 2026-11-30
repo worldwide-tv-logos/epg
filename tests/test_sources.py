@@ -30,7 +30,8 @@ def write(folder: Path, name: str, rank: int = 1, role: str = 'main', fid: str |
 
 def test_every_provider_file_is_valid_and_has_a_reader():
     feeds = sources.load(ROOT / 'sources')
-    assert feeds[0].id == 'iptv-epg-fr' and feeds[-1].id == 'xmltvfr'
+    assert feeds[0].id == 'iptv-epg-fr' and feeds[-1].provider == 'epgshare01'
+    assert [f.rank for f in feeds] == sorted(f.rank for f in feeds)
     assert set(sources.READERS) == set(sources.KINDS)
     assert all(f.kind in sources.READERS and f.language for f in feeds)
 
