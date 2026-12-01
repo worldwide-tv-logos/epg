@@ -7,7 +7,8 @@ from worldwide_tv_epg.model import Guide
 from worldwide_tv_epg.sources import fixes, xmltv
 from worldwide_tv_epg.sources.config import KINDS, Feed, SourceError, load
 
-READERS: dict[str, Callable[[bytes, str], Guide]] = {'xmltv': xmltv.parse}
+READERS: dict[str, Callable[[bytes, str], Guide]] = {'xmltv': xmltv.parse,
+                                                     'iptv-org': xmltv.parse}    # the grabbers write XMLTV
 
 __all__ = ['KINDS', 'READERS', 'Feed', 'SourceError', 'load', 'read']
 

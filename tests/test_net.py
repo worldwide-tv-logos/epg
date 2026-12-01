@@ -63,3 +63,15 @@ def test_the_cache_replays_without_downloading_and_saves_new_files(tmp_path):
     assert d.get('feeds/b', 'https://b') == b'new' and d.get('registry/c.json', 'https://c') == b'new'
     assert (tmp_path / 'registry' / 'c.json').read_bytes() == b'new'
     assert fetched == ['https://b', 'https://c'] and len(pauses) == 1     # a pause between two downloads only
+
+
+def test_a_grabbed_file_is_read_kept_in_the_cache_and_replayed(tmp_path):
+    grabbed = tmp_path / 'grabbed'
+    grabbed.mkdir()
+    (grabbed / 'site-fr.xml').write_bytes(b'<tv/>')
+    d = net.Downloader(tmp_path / 'cache', fetch=lambda url: pytest.fail('nothing is downloaded'))
+    assert d.local('feeds/site-fr', grabbed / 'site-fr.xml') == b'<tv/>'
+    (grabbed / 'site-fr.xml').unlink()
+    assert d.local('feeds/site-fr', grabbed / 'site-fr.xml') == b'<tv/>'          # replay from the cache
+    with pytest.raises(net.DownloadError, match='not grabbed'):
+        net.Downloader().local('feeds/site-fr', grabbed / 'site-fr.xml')

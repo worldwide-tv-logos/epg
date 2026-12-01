@@ -1,7 +1,8 @@
 """Command line: `uv run epg <command>`.
 
   sources            list the feeds of sources/, in the order they are used
-  run                one pass: download, map, merge, publish (see docs/architecture.md)
+  grabs              the feeds read by an iptv-org grabber: `<feed id> <channel list>`, one per line (workflow)
+  run               one pass: download, map, merge, publish (see docs/architecture.md)
   check              checks on a published folder: freshness, coverage, size, state of each feed
 """
 import argparse
@@ -22,7 +23,14 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def cmd_sources(args) -> int:
     for f in sources.load(args.sources):
-        print(f'{f.id:16} {f.provider:12} rank {f.rank} {f.role:8} {",".join(f.countries):12} {f.url}')
+        print(f'{f.id:16} {f.provider:12} rank {f.rank} {f.role:8} {",".join(f.countries):12} {f.url or f.channels}')
+    return 0
+
+
+def cmd_grabs(args) -> int:
+    for f in sources.load(args.sources):
+        if f.grabbed:
+            print(f.id, f.channels)
     return 0
 
 
@@ -36,7 +44,10 @@ def cmd_run(args) -> int:
     guides, status = [], {}
     for feed in feeds:
         try:
-            guide = sources.read(feed, downloader.get(f'feeds/{feed.id}', feed.url))
+            key = f'feeds/{feed.id}'
+            raw = (downloader.local(key, Path(args.grabbed) / f'{feed.id}.xml') if feed.grabbed
+                   else downloader.get(key, feed.url))
+            guide = sources.read(feed, raw)
         except Exception as exc:    # a feed that fails (download, unreadable file) is skipped and reported:
             status[feed.id] = {'ok': False, 'provider': feed.provider, 'error': str(exc)[:200]}   # its channels
             print(f'{feed.id}: FAILED ({exc})')                                                  # keep their archives
@@ -76,12 +87,14 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument('--sources', default=str(ROOT / 'sources'), help='folder of the provider files')
     sub = p.add_subparsers(dest='command', required=True)
     sub.add_parser('sources', help='list the feeds').set_defaults(func=cmd_sources)
+    sub.add_parser('grabs', help='the feeds read by an iptv-org grabber').set_defaults(func=cmd_grabs)
     r = sub.add_parser('run', help='one pass: download, map, merge, publish')
     r.add_argument('--registry', default=config.REGISTRY_URL)
     r.add_argument('--archive', default='archive', help='past days: the daily releases, downloaded by the workflow')
     r.add_argument('--releases', default='releases', help='files of the daily releases, uploaded by the workflow')
     r.add_argument('--out', default='public', help='folder published on GitHub Pages')
-    r.add_argument('--cache', help='folder of downloaded files: reused when present (replay), saved otherwise')
+    r.add_argument('--grabbed', default='grabbed', help='guides written by the iptv-org grabbers, `<feed id>.xml`')
+    r.add_argument('--cache',help='folder of downloaded files: reused when present (replay), saved otherwise')
     r.set_defaults(func=cmd_run)
     c = sub.add_parser('check', help='freshness, coverage, size and feeds of a published folder')
     c.add_argument('--out', default='public')

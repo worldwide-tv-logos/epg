@@ -1,0 +1,21 @@
+# beIN SPORTS: programmes of its official website (beinsports.com), read by the iptv-org/epg grabber in the workflow,
+# 3 days ahead, times in UTC (measured equal to EPGShare01 on beIN Sports France: 53 of 56 starts identical).
+# The MENA channels have no other source; the French ones are a second source beside xmltvfr.
+
+[provider]
+name = "beIN SPORTS"
+kind = "iptv-org"
+rank = 2
+role = "main"
+
+[[feed]]
+id = "beinsports-mena"
+channels = "grabbers/beinsports-mena.channels.xml"
+countries = ["qa"]
+language = "en"
+
+[[feed]]
+id = "beinsports-fr"
+channels = "grabbers/beinsports-fr.channels.xml"
+countries = ["fr"]
+language = "fr"

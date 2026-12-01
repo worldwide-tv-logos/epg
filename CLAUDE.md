@@ -1,6 +1,6 @@
 # worldwide-tv-epg: instructions for Claude
 
-You help maintain this repository: TV guides aggregated from public XMLTV sources, keyed by the channel IDs of
+You help maintain this repository: TV guides aggregated from public XMLTV sources and channel websites, keyed by the channel IDs of
 worldwide-tv-logos/database (see README.md and docs/architecture.md). Commit messages, comments and documentation
 are in English.
 

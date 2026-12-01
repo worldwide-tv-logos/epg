@@ -13,7 +13,9 @@ This repository never changes the registry: it reads `channels.json` and `guides
 ## One pass (every 6 hours, `.github/workflows/run.yml`)
 
 1. **Collect**: every feed of `sources/` (one file per provider, see [adding-a-source.md](adding-a-source.md)),
-   one after the other with a pause, a busy site or a cut response tried again. Each feed is read by the reader of
+   one after the other with a pause, a busy site or a cut response tried again. A website without an XMLTV file
+   (kind `iptv-org`) is read first by the iptv-org/epg grabber, pinned to a tested commit in the workflow, with
+   the channel list of `grabbers/<feed id>.channels.xml`; its XMLTV file is then read like a download. Each feed is read by the reader of
    its kind, with the corrections declared for its provider (time offset). A feed that fails is skipped and
    reported; its channels keep their archived programmes.
 2. **Map** each guide channel to a registry channel: its guide ID in `guides.json` (score of at least 0.9, one best
@@ -51,7 +53,7 @@ repository holds only the code.
 | `publish/xmltv.py`, `publish/guide_json.py` | writers of a guide |
 | `publish/files.py` | guides per country and per day (site and releases), `index.json` |
 | `checks.py` | checks of a published folder |
-| `cli.py` | `epg sources`, `epg run`, `epg check` |
+| `cli.py` | `epg sources`, `epg grabs` (feeds of the grabbers, for the workflow), `epg run`, `epg check` |
 
 Tests follow the same split (`tests/test_<module>.py`); `tests/fixtures/` holds a small real extract of each
 provider's file.

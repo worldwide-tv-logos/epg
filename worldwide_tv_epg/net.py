@@ -56,7 +56,19 @@ class Downloader:
         if self._downloaded:
             self.sleep(config.PAUSE)
         self._downloaded = True
-        data = self.fetch(url)
+        return self._keep(cached, self.fetch(url))
+
+    def local(self, key: str, path: Path) -> bytes:
+        """A file written by an earlier step of the pass (a grabbed guide), kept in the cache like a download."""
+        cached = self.cache / key if self.cache else None
+        if cached and cached.is_file():
+            return cached.read_bytes()
+        if not path.is_file():
+            raise DownloadError(f'{path.name} not grabbed')
+        return self._keep(cached, path.read_bytes())
+
+    @staticmethod
+    def _keep(cached: Path | None, data: bytes) -> bytes:
         if cached:
             cached.parent.mkdir(parents=True, exist_ok=True)
             cached.write_bytes(data)
