@@ -1,0 +1,16 @@
+# Teleboy: programmes of the Swiss TV platform (teleboy.ch), read by the iptv-org/epg grabber in the workflow,
+# 3 days ahead, times in UTC. Channel list: the Swiss channels of the registry, and channels of other countries
+# without a guide elsewhere. Measured on 2026-12-01 against the published guide: 79 % of starts identical on 54
+# channels, no constant shift.
+
+[provider]
+name = "Teleboy"
+kind = "iptv-org"
+rank = 3
+role = "main"
+
+[[feed]]
+id = "teleboy-ch"
+channels = "grabbers/teleboy-ch.channels.xml"
+countries = ["ch"]
+language = "de"

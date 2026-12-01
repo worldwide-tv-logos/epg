@@ -3,7 +3,8 @@ guides.json), our only source of channel IDs. Nothing is decided here: a wrong o
 the registry.
 
 A guide channel maps to a registry channel by its guide ID (guides.json, score >= MIN_SCORE, one best channel),
-else by its guide ID when it is the iptv-org ID of a registry channel (iptv-epg uses them), otherwise by a name
+else by its guide ID when it is the iptv-org ID of a registry channel (iptv-epg uses them; a grabber's "X@SD" or
+"X@HD" is channel X), otherwise by a name
 unique among the registry channels of the source's countries ("UK - BBC One": the country prefix is dropped).
 Nothing is guessed: an ambiguous name maps to nothing."""
 import json
@@ -16,6 +17,8 @@ from worldwide_tv_epg.net import Downloader
 from worldwide_tv_epg.text import match_key
 
 _PREFIX = re.compile(r'^[A-Z]{2,3}\s+-\s+')     # "UK - BBC One", "IE - RTÉ One"
+_MAIN_FEED = re.compile(r'@(SD|HD)$')           # the iptv-org grabbers write "SRF1.ch@SD": the channel itself
+                                                # ("@West", "@Germany"... are other feeds, never stripped)
 
 
 @dataclass
@@ -26,7 +29,8 @@ class Registry:
     by_name: dict[tuple[str, str], set[str]] = field(default_factory=dict)   # (country, name key) -> ch_ ids
 
     def resolve(self, source: str, guide_id: str, names: list[str], countries: tuple[str, ...]) -> str | None:
-        found = self.by_guide.get((source, guide_id)) or self.by_iptv.get(guide_id)
+        found = (self.by_guide.get((source, guide_id)) or self.by_iptv.get(guide_id)
+                 or self.by_iptv.get(_MAIN_FEED.sub('', guide_id)))
         if found:
             return found
         for name in dict.fromkeys(_PREFIX.sub('', n) for n in names):
