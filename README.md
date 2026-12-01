@@ -1,6 +1,6 @@
 # worldwide-tv-epg
 
-TV guides (EPG) aggregated from public XMLTV sources and published under the channel IDs of
+TV guides (EPG) aggregated from public XMLTV sources and channel websites, published under the channel IDs of
 [worldwide-tv-logos](https://github.com/worldwide-tv-logos/database): one ID per channel gives both its logo and
 its guide.
 

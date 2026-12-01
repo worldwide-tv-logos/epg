@@ -70,6 +70,37 @@ def test_invalid_provider_files_are_refused(tmp_path, content, error):
         sources.load(tmp_path)
 
 
+GRABBED = '[provider]\nname = "Site"\nkind = "iptv-org"\nrank = 1\n[[feed]]\nid = "site-fr"\ncountries = ["fr"]\n'
+
+
+def test_a_grabbed_feed_gives_its_channel_list_instead_of_a_url(tmp_path):
+    (tmp_path / 'sources').mkdir()
+    (tmp_path / 'grabbers').mkdir()
+    (tmp_path / 'grabbers' / 'site-fr.channels.xml').write_text('<channels/>', encoding='utf-8')
+    (tmp_path / 'sources' / 'site.toml').write_text(GRABBED + 'channels = "grabbers/site-fr.channels.xml"\n',
+                                                     encoding='utf-8')
+    feed, = sources.load(tmp_path / 'sources')
+    assert feed.grabbed and feed.url == '' and feed.channels == 'grabbers/site-fr.channels.xml'
+
+
+@pytest.mark.parametrize('extra, error', [
+    ('channels = "grabbers/site-fr.channels.xml"\n', 'not found'),
+    ('channels = "elsewhere/site-fr.channels.xml"\n', 'must be grabbers/site-fr'),
+    ('url = "https://x"\nchannels = "grabbers/site-fr.channels.xml"\n', 'not `url`'),
+])
+def test_invalid_grabbed_feeds_are_refused(tmp_path, extra, error):
+    (tmp_path / 'sources').mkdir()
+    (tmp_path / 'sources' / 'site.toml').write_text(GRABBED + extra, encoding='utf-8')
+    with pytest.raises(sources.SourceError, match=error):
+        sources.load(tmp_path / 'sources')
+
+
+def test_a_downloaded_feed_cannot_give_a_channel_list(tmp_path):
+    write(tmp_path, 'x', extra='channels = "grabbers/x.channels.xml"\n')
+    with pytest.raises(sources.SourceError, match='only for a provider of kind iptv-org'):
+        sources.load(tmp_path)
+
+
 def test_a_feed_id_is_unique_across_providers(tmp_path):
     write(tmp_path, 'one', fid='same')
     write(tmp_path, 'two', fid='same')

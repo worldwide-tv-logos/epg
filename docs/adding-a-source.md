@@ -50,6 +50,36 @@ guide of a channel). A feed that maps few channels needs guide aliases in `datab
 The description gives the source, what it covers and the measure: channels read, mapped and chosen, and the
 countries whose number of channels with a guide changes. Tests and ruff green.
 
+## A website read by an iptv-org grabber
+
+A site without an XMLTV file can be read by one of the grabbers of [iptv-org/epg](https://github.com/iptv-org/epg)
+(`sites/<site>/`), run by the workflow before each pass:
+
+```toml
+[provider]
+name = "beIN SPORTS"
+kind = "iptv-org"       # read by the grabber, then as XMLTV
+rank = 2
+
+[[feed]]
+id = "beinsports-mena"
+channels = "grabbers/beinsports-mena.channels.xml"   # always grabbers/<feed id>.channels.xml, no url
+countries = ["qa"]
+```
+
+The channel list is a copy of the grabber's `<site>.channels.xml`, keeping only the channels that give
+programmes. Measure it as in step 2 after grabbing it locally (in a clone of iptv-org/epg at the commit of the
+workflow, `npm ci`):
+
+```bash
+npm run grab --- --channels=<epg>/grabbers/<feed id>.channels.xml --output=<epg>/grabbed/<feed id>.xml --days=3
+uv run epg run --cache cache --grabbed grabbed --archive archive --out public
+```
+
+Check its times against another source on the same channels: a grabber can be wrong for one region only
+(`time_offset`). A newer commit of iptv-org/epg in the workflow is a pull request of its own, measured the same
+way.
+
 ## A new kind of file
 
 A source that does not give XMLTV needs a reader: a module in `worldwide_tv_epg/sources/` with a function
