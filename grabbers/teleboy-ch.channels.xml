@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<channels>
+  <channel site="teleboy.ch" site_id="5" lang="de" xmltv_id="SRFinfo.ch@SD">SRF info</channel>
+  <channel site="teleboy.ch" site_id="19" lang="de" xmltv_id="StarTV.ch@SD">Star TV</channel>
+  <channel site="teleboy.ch" site_id="20" lang="de" xmltv_id="TeleM1.ch@SD">Tele M1</channel>
+  <channel site="teleboy.ch" site_id="21" lang="de" xmltv_id="Telebasel.ch@SD">Telebasel</channel>
+  <channel site="teleboy.ch" site_id="22" lang="de" xmltv_id="TeleBarn.ch@SD">TeleBärn</channel>
+  <channel site="teleboy.ch" site_id="31" lang="de" xmltv_id="MDRFernsehen.de@Sachsen">MDR Sachsen</channel>
+  <channel site="teleboy.ch" site_id="35" lang="de" xmltv_id="Eurosport1.fr@Germany">Eurosport 1 de</channel>
+  <channel site="teleboy.ch" site_id="54" lang="it" xmltv_id="Rai3.it@HD">Rai 3</channel>
+  <channel site="teleboy.ch" site_id="67" lang="de" xmltv_id="EuronewsGerman.fr@SD">euronews de</channel>
+  <channel site="teleboy.ch" site_id="72" lang="de" xmltv_id="TeleZuri.ch@SD">TeleZüri</channel>
+  <channel site="teleboy.ch" site_id="84" lang="de" xmltv_id="Tele1.ch@SD">Tele 1</channel>
+  <channel site="teleboy.ch" site_id="85" lang="de" xmltv_id="TVO.ch@SD">TVO - das Ostschweizer Fernsehen</channel>
+  <channel site="teleboy.ch" site_id="101" lang="en" xmltv_id="BBCNews.uk@Europe">BBC World News</channel>
+  <channel site="teleboy.ch" site_id="131" lang="en" xmltv_id="CNBCEurope.uk@SD">CNBC Europe</channel>
+  <channel site="teleboy.ch" site_id="148" lang="en" xmltv_id="AlJazeera.qa@English">Al Jazeera en</channel>
+  <channel site="teleboy.ch" site_id="150" lang="en" xmltv_id="BloombergTV.us@Europe">Bloomberg</channel>
+  <channel site="teleboy.ch" site_id="153" lang="es" xmltv_id="TVEInternacionalEurope.es@SD">TVEi</channel>
+  <channel site="teleboy.ch" site_id="182" lang="de" xmltv_id="7PlusNickSchweiz.ch@SD">7+ / Nick CH</channel>
+  <channel site="teleboy.ch" site_id="194" lang="it" xmltv_id="EuronewsItalian.fr@SD">euronews it</channel>
+  <channel site="teleboy.ch" site_id="195" lang="en" xmltv_id="EuronewsEnglish.fr@SD">euronews en</channel>
+  <channel site="teleboy.ch" site_id="262" lang="en" xmltv_id="Channel4.uk@UK">Channel 4</channel>
+  <channel site="teleboy.ch" site_id="271" lang="it" xmltv_id="RaiSport.it@SD">Rai Sport 1</channel>
+  <channel site="teleboy.ch" site_id="274" lang="de" xmltv_id="TeleTop.ch@SD">Tele Top</channel>
+  <channel site="teleboy.ch" site_id="282" lang="it" xmltv_id="RTL1025TV.it@SD">RTL 102.5</channel>
+  <channel site="teleboy.ch" site_id="296" lang="fr" xmltv_id="LemanBleu.ch@SD">Léman Bleu</channel>
+  <channel site="teleboy.ch" site_id="297" lang="fr" xmltv_id="LaTele.ch@SD">La Télé</channel>
+  <channel site="teleboy.ch" site_id="298" lang="de" xmltv_id="TeleBielingue.ch@SD">TeleBielingue</channel>
+  <channel site="teleboy.ch" site_id="299" lang="fr" xmltv_id="CanalAlphaNeuchatel.ch@SD">Canal Alpha Neuchâtel</channel>
+  <channel site="teleboy.ch" site_id="300" lang="it" xmltv_id="TeleTicino.ch@SD">TeleTicino</channel>
+  <channel site="teleboy.ch" site_id="303" lang="de" xmltv_id="SRF1.ch@SD">SRF 1</channel>
+  <channel site="teleboy.ch" site_id="304" lang="de" xmltv_id="SRFzwei.ch@SD">SRF zwei</channel>
+  <channel site="teleboy.ch" site_id="305" lang="fr" xmltv_id="RTS2.ch@SD">RTS Deux</channel>
+  <channel site="teleboy.ch" site_id="312" lang="fr" xmltv_id="M6.ch@SD">M6 Suisse</channel>
+  <channel site="teleboy.ch" site_id="313" lang="de" xmltv_id="Kanal9.ch@SD">Kanal9</channel>
+  <channel site="teleboy.ch" site_id="314" lang="de" xmltv_id="Sudostschweiz.ch@SD">Tele Südostschweiz</channel>
+  <channel site="teleboy.ch" site_id="323" lang="de" xmltv_id="S1.ch@SD">S1</channel>
+  <channel site="teleboy.ch" site_id="326" lang="de" xmltv_id="TV24.ch@SD">TV24</channel>
+  <channel site="teleboy.ch" site_id="331" lang="fr" xmltv_id="RTS1.ch@SD">RTS Un</channel>
+  <channel site="teleboy.ch" site_id="332" lang="en" xmltv_id="BBCOne.uk@London">BBC One</channel>
+  <channel site="teleboy.ch" site_id="333" lang="en" xmltv_id="BBCTwo.uk@England">BBC Two</channel>
+  <channel site="teleboy.ch" site_id="337" lang="de" xmltv_id="NDRFernsehen.de@Hamburg">NDR Fernsehen</channel>
+  <channel site="teleboy.ch" site_id="338" lang="de" xmltv_id="WDRFernsehen.de@Koln">WDR Fernsehen</channel>
+  <channel site="teleboy.ch" site_id="339" lang="it" xmltv_id="RSILa1.ch@SD">RSI LA 1</channel>
+  <channel site="teleboy.ch" site_id="340" lang="it" xmltv_id="RSILa2.ch@SD">RSI LA 2</channel>
+  <channel site="teleboy.ch" site_id="341" lang="de" xmltv_id="Swiss1.ch@SD">SWISS1</channel>
+  <channel site="teleboy.ch" site_id="345" lang="de" xmltv_id="SWRFernsehenBadenWurttemberg.de@SD">SWR Fernsehen BW</channel>
+  <channel site="teleboy.ch" site_id="346" lang="en" xmltv_id="ITV1.uk@London">ITV</channel>
+  <channel site="teleboy.ch" site_id="348" lang="de" xmltv_id="5Plus.ch@SD">5+</channel>
+  <channel site="teleboy.ch" site_id="350" lang="de" xmltv_id="3Plus.ch@SD">3+</channel>
+  <channel site="teleboy.ch" site_id="351" lang="de" xmltv_id="4Plus.ch@SD">4+</channel>
+  <channel site="teleboy.ch" site_id="354" lang="de" xmltv_id="ProSiebenSchweiz.ch@SD">ProSieben Schweiz</channel>
+  <channel site="teleboy.ch" site_id="356" lang="de" xmltv_id="RTL.de@SD">RTL</channel>
+  <channel site="teleboy.ch" site_id="357" lang="de" xmltv_id="RTLZwei.de@SD">RTLZWEI</channel>
+  <channel site="teleboy.ch" site_id="362" lang="de" xmltv_id="PulsAcht.ch@SD">Puls 8</channel>
+  <channel site="teleboy.ch" site_id="364" lang="de" xmltv_id="TV25.ch@SD">TV25</channel>
+  <channel site="teleboy.ch" site_id="365" lang="fr" xmltv_id="Carac1.ch@SD">CARAC 1 HD</channel>
+  <channel site="teleboy.ch" site_id="373" lang="fr" xmltv_id="LEquipe.fr@SD">L&apos;Équipe 21</channel>
+  <channel site="teleboy.ch" site_id="384" lang="fr" xmltv_id="TV8MontBlanc.fr@SD">TV8 Mont Blanc</channel>
+  <channel site="teleboy.ch" site_id="385" lang="fr" xmltv_id="TVM3.ch@SD">TVM3</channel>
+  <channel site="teleboy.ch" site_id="386" lang="de" xmltv_id="">wetter.tv</channel>
+  <channel site="teleboy.ch" site_id="388" lang="de" xmltv_id="QS24tv.ch@SD">QS24</channel>
+  <channel site="teleboy.ch" site_id="389" lang="de" xmltv_id="BlueZoomD.ch@SD">blue Zoom de</channel>
+  <channel site="teleboy.ch" site_id="390" lang="de" xmltv_id="6Plus.ch@SD">6+</channel>
+  <channel site="teleboy.ch" site_id="398" lang="ar" xmltv_id="BBCArabic.uk@SD">BBC Arabic</channel>
+  <channel site="teleboy.ch" site_id="399" lang="en" xmltv_id="BBCFour.uk@UK">BBC Four</channel>
+  <channel site="teleboy.ch" site_id="400" lang="en" xmltv_id="BBCNews.uk@UK">BBC News</channel>
+  <channel site="teleboy.ch" site_id="402" lang="fr" xmltv_id="Carac5.ch@SD">beCuriousTV</channel>
+  <channel site="teleboy.ch" site_id="407" lang="nl" xmltv_id="BVN.nl@SD">BVN</channel>
+  <channel site="teleboy.ch" site_id="408" lang="fr" xmltv_id="Canal9.ch@SD">Canal9</channel>
+  <channel site="teleboy.ch" site_id="409" lang="it" xmltv_id="CanaleItalia.it@SD">Canale Italia</channel>
+  <channel site="teleboy.ch" site_id="418" lang="it" xmltv_id="ClassTVModa.it@SD">Class TV Moda</channel>
+  <channel site="teleboy.ch" site_id="426" lang="en" xmltv_id="DW.de@English">Deutsche Welle en</channel>
+  <channel site="teleboy.ch" site_id="427" lang="ar" xmltv_id="DW.de@Arabic">Deutsche Welle ar</channel>
+  <channel site="teleboy.ch" site_id="428" lang="es" xmltv_id="DW.de@Espanol">Deutsche Welle es</channel>
+  <channel site="teleboy.ch" site_id="441" lang="en" xmltv_id="GODTV.uk@SD">GOD Channel</channel>
+  <channel site="teleboy.ch" site_id="444" lang="de" xmltv_id="hrfernsehen.de@SD">hr-fernsehen</channel>
+  <channel site="teleboy.ch" site_id="447" lang="de" xmltv_id="HSETrend.de@SD">HSE24 Trend</channel>
+  <channel site="teleboy.ch" site_id="486" lang="de" xmltv_id="rbbFernsehen.de@SD">rbb Berlin</channel>
+  <channel site="teleboy.ch" site_id="499" lang="en" xmltv_id="SBNTVInternational.us@SD">SONLife</channel>
+  <channel site="teleboy.ch" site_id="509" lang="it" xmltv_id="UniNettunoUniversityTV.it@SD">UniNettuno University TV</channel>
+  <channel site="teleboy.ch" site_id="517" lang="fr" xmltv_id="BlueZoomF.ch@SD">blue Zoom fr</channel>
+  <channel site="teleboy.ch" site_id="519" lang="de" xmltv_id="TeleZ.ch@SD">Tele Z</channel>
+  <channel site="teleboy.ch" site_id="520" lang="fr" xmltv_id="Carac3.ch@SD">CARAC 3 HD</channel>
+  <channel site="teleboy.ch" site_id="521" lang="fr" xmltv_id="Carac2.ch@SD">CARAC 2 CH HD</channel>
+  <channel site="teleboy.ch" site_id="525" lang="fr" xmltv_id="CanalAlphaJura.ch@SD">Canal Alpha Jura</channel>
+  <channel site="teleboy.ch" site_id="528" lang="de" xmltv_id="HelvetiaOneTV.ch@SD">Helvetia One TV</channel>
+  <channel site="teleboy.ch" site_id="531" lang="de" xmltv_id="TVOberwallis.ch@SD">TV Oberwallis</channel>
+  <channel site="teleboy.ch" site_id="534" lang="tr" xmltv_id="CNNTurk.tr@SD">CNN Türk</channel>
+  <channel site="teleboy.ch" site_id="536" lang="tr" xmltv_id="EuroD.tr@SD">Euro D</channel>
+  <channel site="teleboy.ch" site_id="538" lang="tr" xmltv_id="HaberturkTV.tr@SD">Haber Turk</channel>
+  <channel site="teleboy.ch" site_id="540" lang="tr" xmltv_id="Kanal7Avrupa.tr@SD">Kanal 7 Avrupa</channel>
+  <channel site="teleboy.ch" site_id="544" lang="tr" xmltv_id="ShowTurk.tr@SD">Show Turk</channel>
+  <channel site="teleboy.ch" site_id="549" lang="it" xmltv_id="RadioTicinoChannel.it@SD">RADIO TICINO CHANNEL</channel>
+  <channel site="teleboy.ch" site_id="552" lang="it" xmltv_id="BoingPlus.it@SD">Boing Plus</channel>
+  <channel site="teleboy.ch" site_id="558" lang="de" xmltv_id="AuftankenTV.ch@SD">auftanken.tv</channel>
+  <channel site="teleboy.ch" site_id="559" lang="de" xmltv_id="SchaffhauserFernsehen.ch@SD">Schaffhauser Fernsehen</channel>
+  <channel site="teleboy.ch" site_id="560" lang="de" xmltv_id="TeleD.ch@SD">Tele D</channel>
+  <channel site="teleboy.ch" site_id="565" lang="en" xmltv_id="BloombergQuicktake.us@SD">Bloomberg Quicktake HD</channel>
+  <channel site="teleboy.ch" site_id="581" lang="uk" xmltv_id="1Plus1.ua@SD">1+1</channel>
+  <channel site="teleboy.ch" site_id="585" lang="uk" xmltv_id="EspresoTV.ua@SD">Espreso TV</channel>
+  <channel site="teleboy.ch" site_id="586" lang="uk" xmltv_id="FREEDOM.ua@SD">UATV</channel>
+  <channel site="teleboy.ch" site_id="589" lang="kr" xmltv_id="ArirangWorld.kr@SD">Arirang TV</channel>
+  <channel site="teleboy.ch" site_id="590" lang="kr" xmltv_id="KBSWorld.kr@SD">KBS World</channel>
+  <channel site="teleboy.ch" site_id="591" lang="ja" xmltv_id="NHKWorldJapan.jp@SD">NHK World</channel>
+  <channel site="teleboy.ch" site_id="594" lang="de" xmltv_id="SwissSportTV.ch@SD">Swiss Sport TV</channel>
+  <channel site="teleboy.ch" site_id="598" lang="de" xmltv_id="Filmgold.de@HD">Filmgold</channel>
+  <channel site="teleboy.ch" site_id="600" lang="en" xmltv_id="DMAX.uk@UK">DMAX UK</channel>
+  <channel site="teleboy.ch" site_id="611" lang="de" xmltv_id="Naruto.us@Germany">Naruto</channel>
+  <channel site="teleboy.ch" site_id="612" lang="de" xmltv_id="TOPTRUECRIME.de@HD">Top True Crime</channel>
+  <channel site="teleboy.ch" site_id="615" lang="de" xmltv_id="CuriosityNOW.de@DE">Curiosity Now</channel>
+  <channel site="teleboy.ch" site_id="618" lang="de" xmltv_id="SpiegelTV.de@HD">SPIEGEL TV Konflikt</channel>
+  <channel site="teleboy.ch" site_id="620" lang="de" xmltv_id="TerraMaterWILD.de@German">Terra Mater Wild</channel>
+  <channel site="teleboy.ch" site_id="621" lang="en" xmltv_id="RedBullTV.at@EUMENA">Red Bull TV (engl.)</channel>
+  <channel site="teleboy.ch" site_id="622" lang="de" xmltv_id="MySportsOne.ch@SD">MySports Eins</channel>
+  <channel site="teleboy.ch" site_id="623" lang="fr" xmltv_id="MySportsOneFrench.ch@SD">MySports Un</channel>
+  <channel site="teleboy.ch" site_id="624" lang="de" xmltv_id="MySports2.ch@SD">MySports 2</channel>
+  <channel site="teleboy.ch" site_id="625" lang="de" xmltv_id="MySports3.ch@SD">MySports 3</channel>
+  <channel site="teleboy.ch" site_id="626" lang="de" xmltv_id="MySports4.ch@SD">MySports 4</channel>
+  <channel site="teleboy.ch" site_id="627" lang="de" xmltv_id="MySports5.ch@SD">MySports 5</channel>
+  <channel site="teleboy.ch" site_id="628" lang="de" xmltv_id="MySports6.ch@SD">MySports 6</channel>
+  <channel site="teleboy.ch" site_id="629" lang="de" xmltv_id="MySports7.ch@SD">MySports 7</channel>
+  <channel site="teleboy.ch" site_id="630" lang="de" xmltv_id="MySports8.ch@SD">MySports 8</channel>
+  <channel site="teleboy.ch" site_id="631" lang="de" xmltv_id="MySports9.ch@SD">MySports 9</channel>
+  <channel site="teleboy.ch" site_id="633" lang="de" xmltv_id="">MySports EDGE</channel>
+  <channel site="teleboy.ch" site_id="635" lang="de" xmltv_id="MotorvisionPlus.de@SD">Motorvision+</channel>
+</channels>

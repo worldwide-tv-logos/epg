@@ -68,7 +68,10 @@ countries = ["qa"]
 ```
 
 The channel list is a copy of the grabber's `<site>.channels.xml`, keeping only the channels that give
-programmes. Measure it as in step 2 after grabbing it locally (in a clone of iptv-org/epg at the commit of the
+programmes and that are worth the time of the pass (one request per channel and per day): channels of the
+registry without a guide elsewhere, or of the source's countries. The grabbers write iptv-org IDs with their feed
+(`SRF1.ch@SD`): `@SD` and `@HD` map to the channel itself, any other feed only to a registry channel with that
+exact ID. Measure it as in step 2 after grabbing it locally (in a clone of iptv-org/epg at the commit of the
 workflow, `npm ci`):
 
 ```bash
