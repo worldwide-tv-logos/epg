@@ -3,7 +3,8 @@
   sources            list the feeds of sources/, in the order they are used
   grabs              the feeds read by an iptv-org grabber: `<feed id> <channel list>`, one per line (workflow)
   run               one pass: download, map, merge, publish (see docs/architecture.md)
-  check              checks on a published folder: freshness, coverage, size, state of each feed
+  check              checks on a published folder: freshness, coverage, size, state of each feed, feeds that
+                     disagree on a channel
 """
 import argparse
 import json
@@ -15,7 +16,7 @@ from pathlib import Path
 
 from worldwide_tv_epg import checks, config, sources
 from worldwide_tv_epg.net import Downloader
-from worldwide_tv_epg.pipeline import mapping, merge, window
+from worldwide_tv_epg.pipeline import consistency, mapping, merge, window
 from worldwide_tv_epg.publish import files
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -60,14 +61,18 @@ def cmd_run(args) -> int:
     for fid, n in merged.mapped.items():
         status[fid].update(mapped=n, chosen=chosen[fid])
     print(f'merged: {len(merged.programmes)} registry channels with a guide')
+    pairs = consistency.check(merged.candidates, merged.chosen, now)
+    disagreements = [{**p.to_dict(), 'name': reg.channels[p.channel].get('name', '')} for p in pairs if p.disagrees]
+    print(f'consistency: {len(pairs)} pairs of feeds compared, {len(disagreements)} disagreements')
 
     archive = Path(args.archive)
     archived = {day: window.read_day(archive / day.isoformat()) for day in days if (archive / day.isoformat()).is_dir()}
     combined = window.combine(window.by_day(merged.programmes), archived, days)
 
     index = files.write(Path(args.out), Path(args.releases), reg, combined, merged.chosen, now)
-    (Path(args.out) / 'status.json').write_text(json.dumps({'generated': index['generated'], 'sources': status},
-                                                           indent=1), encoding='utf-8')
+    (Path(args.out) / 'status.json').write_text(json.dumps({
+        'generated': index['generated'], 'sources': status,
+        'consistency': {'compared': len(pairs), 'disagreements': disagreements}}, indent=1), encoding='utf-8')
     print(f'published: {len(index["channels"])} channels, {len(index["countries"])} countries, '
           f'{files.size(Path(args.out)) / 1e6:.0f} MB')
     return 0

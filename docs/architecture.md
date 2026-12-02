@@ -30,9 +30,26 @@ This repository never changes the registry: it reads `channels.json` and `guides
 5. **Publish** from 7 days ago to 7 days ahead, one XMLTV guide and one JSON guide per country and per UTC day
    (`<cc>/<YYYY-MM-DD>.xml.gz`, `<cc>/<YYYY-MM-DD>.json`), `index.json`, `status.json`; **check** (channels with
    programmes today, today's file of each country, published size under the alert threshold before the 1 GB limit
-   of GitHub Pages).
+   of GitHub Pages), and the **consistency** of the feeds: see below.
 6. **Release** each day (tag `<YYYY-MM-DD>`, `<cc>.xml.gz` and `<cc>.json.gz`): only the country guides that
    changed are uploaded; releases older than 30 days are deleted. Then **deploy** on GitHub Pages.
+
+## Consistency of the feeds (`pipeline/consistency.py`)
+
+When several feeds map to one channel, the chosen feed is compared with each other one over the next 48 hours:
+every 30 minutes, the title on air in the chosen feed is looked for among the other feed's titles around that time
+(20 minutes either way; words of one title within the other's, or half of them shared). The same distinctive slot
+(same start and stop, not a 30 or 60 minute slot on the hour or half hour) also agrees, as titles differ between
+languages. A feed with fewer than 3 different titles in the window ("No Data", "Programmvorschau") gives no
+verdict. A pair is a **disagreement** when:
+
+- under 60 % agreement, its titles agree (over 80 %) once the other feed's times are moved by 1 or 2 hours: a
+  time offset in one of the two feeds;
+- otherwise, under 30 % agreement: one of the two feeds is mapped to another channel (a wrong guide alias in the
+  registry) or gives another edition (UHD, another country's).
+
+Disagreements are listed in `status.json` (`consistency`) and in the summary of `epg check`. They never fail a
+pass: the fix is a guide alias in `database` or a correction in a provider file.
 
 Nothing is committed: each deployment replaces the previous site and the archives are the daily releases, so the
 repository holds only the code.
@@ -48,11 +65,12 @@ repository holds only the code.
 | `sources/fixes.py` | corrections declared for a provider (time offset) |
 | `sources/__init__.py` | readers by kind (`READERS`), `read(feed, raw)` |
 | `pipeline/mapping.py` | channels and guide IDs of the registry, mapping of a guide channel |
-| `pipeline/merge.py` | one guide per channel, channels mapped and chosen per feed |
+| `pipeline/merge.py` | one guide per channel, channels mapped and chosen per feed, every feed of a channel |
+| `pipeline/consistency.py` | feeds that disagree on a channel (wrong mapping, other edition, time offset) |
 | `pipeline/window.py` | window of days, past days read back from the daily releases |
 | `publish/xmltv.py`, `publish/guide_json.py` | writers of a guide |
 | `publish/files.py` | guides per country and per day (site and releases), `index.json` |
-| `checks.py` | checks of a published folder |
+| `checks.py` | checks of a published folder, report of the disagreements |
 | `cli.py` | `epg sources`, `epg grabs` (feeds of the grabbers, for the workflow), `epg run`, `epg check` |
 
 Tests follow the same split (`tests/test_<module>.py`); `tests/fixtures/` holds a small real extract of each
