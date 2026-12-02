@@ -14,6 +14,8 @@ class Merged:
     programmes: dict[str, list[Programme]] = field(default_factory=dict)   # channel id -> programmes
     chosen: dict[str, str] = field(default_factory=dict)                   # channel id -> feed id
     mapped: dict[str, int] = field(default_factory=dict)                   # feed id -> its channels mapped
+    # channel id -> feed id -> programmes: every feed that gives the channel (compared by consistency.py)
+    candidates: dict[str, dict[str, list[Programme]]] = field(default_factory=dict)
 
 
 def coverage(programmes: list[Programme], start: datetime, end: datetime) -> float:
@@ -49,9 +51,13 @@ def merge(guides: list[tuple[Feed, Guide]], registry: Registry, now: datetime,
                 continue
             mapped += 1
             progs = clean(progs)
-            key = (feed.role == 'main', coverage(progs, now, end), -order)
+            hours = coverage(progs, now, end)
+            key = (feed.role == 'main', hours, -order)
             if cid not in best or key > best[cid][0]:
                 best[cid] = (key, feed.id, progs)
+            mine = out.candidates.setdefault(cid, {})
+            if feed.id not in mine or hours > coverage(mine[feed.id], now, end):
+                mine[feed.id] = progs       # two IDs of one feed for a channel ("X@SD", "X@HD"): the fuller one
         out.mapped[feed.id] = mapped
     out.programmes = {cid: v[2] for cid, v in best.items()}
     out.chosen = {cid: v[1] for cid, v in best.items()}

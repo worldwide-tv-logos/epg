@@ -1,11 +1,32 @@
 """Checks on a published folder: channels with programmes today, today's file of each country, published size,
-and the state of each feed (read, mapped, chosen). A failed check fails the run before deployment."""
+and the state of each feed (read, mapped, chosen), and the feeds that disagree on a channel. A failed check fails
+the run before deployment."""
 import json
 from datetime import UTC, datetime
 from pathlib import Path
 
 from worldwide_tv_epg import config
 from worldwide_tv_epg.publish.files import size
+
+
+def disagreements(consistency: dict | None) -> list[str]:
+    """The feeds that disagree on a channel (pipeline/consistency.py): reported, never a failure (the fix is in the
+    registry or in a provider file, the guides of the other channels are still published)."""
+    if not consistency:
+        return []
+    found = sorted(consistency['disagreements'], key=lambda d: (d['shift'] == 0, d['chosen'], d['other'], d['name']))
+    lines = ['', '## Feeds that disagree', '',
+             f'{consistency["compared"]} pairs of feeds compared on the same channel, **{len(found)} disagreements** '
+             '(a time offset in one of the two feeds, or a feed mapped to another channel or edition).']
+    if found:
+        lines += ['', '| Channel | Chosen feed | Other feed | Agreement | Verdict |', '|---|---|---|---|---|']
+        for d in found:
+            verdict = (f'times {abs(d["shift"])} h apart (other feed {"earlier" if d["shift"] > 0 else "later"})'
+                       if d['shift']
+                       else 'different programmes')
+            lines.append(f'| {d["name"]} `{d["channel"]}` | {d["chosen"]} | {d["other"]} | '
+                         f'{d["agree"]}/{d["samples"]} | {verdict} |')
+    return lines
 
 
 def check(out: Path, today: str | None = None) -> tuple[str, bool]:
@@ -28,6 +49,7 @@ def check(out: Path, today: str | None = None) -> tuple[str, bool]:
         state = (f'ok, {s["channels"]} channels read, {s.get("mapped", "?")} mapped, {s.get("chosen", "?")} chosen'
                  if s['ok'] else f'FAILED: {s["error"]}')
         lines.append(f'| {fid} | {s.get("provider", "")} | {state} |')
+    lines += disagreements(status.get('consistency'))
     if not with_today:
         failed = True
         lines.append('\n**No channel has programmes today.**')
