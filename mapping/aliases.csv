@@ -39,6 +39,7 @@ epgshare01-fr,CNBC.Europe.fr,ch_vy5ac4a2nh
 epgshare01-fr,Canal.Q.fr,ch_k80jk0kpr6
 epgshare01-fr,Chasse.et.Pêche.fr,ch_sebbc5n432
 epgshare01-fr,DAZN.1.fr,ch_rrvystdkbm
+epgshare01-fr,DW-TV.fr,ch_27cr2st4xk
 epgshare01-fr,E!.Entertainment.fr,ch_0x7tvwanrw
 epgshare01-fr,France.2..fr,none
 epgshare01-fr,France.2.fr,none
@@ -61,9 +62,17 @@ epgshare01-fr,France.info.fr,none
 epgshare01-fr,LCP-AN-PS.fr,ch_zdafcss4pz
 epgshare01-fr,La.chaine.l’Équipe.fr,ch_8wmbgzc1xb
 epgshare01-fr,Le.Figaro.TV.fr,ch_f24q54kfsh
+epgshare01-fr,NHK.WORLD-JAPAN.fr,ch_dww42fsm5q
 epgshare01-fr,RTL.Television.fr,ch_pgyhrnv238
+epgshare01-fr,RTL9.fr,ch_d4hn2qsvpz
+epgshare01-fr,Rai.Uno.fr,ch_szzva81910
 epgshare01-fr,Science.et.Vie.TV.fr,ch_jfa3rh3p3r
+epgshare01-fr,TELE.MADRID.fr,ch_rrpjqmeezp
+epgshare01-fr,TVP.Polonia.fr,ch_yr22yhkqhr
 epgshare01-fr,franceinfo:.fr,none
+epgshare01-fr,i24.News.Arabe.fr,ch_p8msaafx5f
+epgshare01-fr,i24.news.fr,ch_09v4h3m2ps
+epgshare01-me,Chada.TV.ae,none
 epgshare01-pl,HOME.4K.pl,none
 epgshare01-pl,wPolsce.pl.HD.pl,ch_78sxseaw0q
 epgshare01-us,RETRO.us2,none
@@ -432,6 +441,7 @@ iptv-epg-fr,BFMMARSEILLEPROVENCE.fr,ch_e9rm6c099b
 iptv-epg-fr,BFMNORMANDIE.fr,ch_43grxq37fn
 iptv-epg-fr,BFMParis.fr,ch_skt0n7mnbm
 iptv-epg-fr,BFMTOULONVAR.fr,ch_3qgjqkmn04
+iptv-epg-fr,BenficaTV.fr,ch_52s08dgrzf
 iptv-epg-fr,C+SPORT.fr,ch_mqhrw22jw3
 iptv-epg-fr,CANAL+.fr,ch_vrnr6p9aj5
 iptv-epg-fr,CANAL+BOXOFFICE.fr,ch_fmtwc9zr43
@@ -481,6 +491,7 @@ iptv-epg-fr,Cine+Frisson.fr,ch_0getekra0s
 iptv-epg-fr,Cine+OCS.fr,ch_jgm7k377wv
 iptv-epg-fr,Cine+Premier.fr,ch_ghmn7fq5kk
 iptv-epg-fr,DREAMWORKS.fr,ch_z0p82xabs8
+iptv-epg-fr,DW-TV.fr,ch_27cr2st4xk
 iptv-epg-fr,DiscoveryInvestigation.fr,ch_3dzq5jm448
 iptv-epg-fr,E!.fr,ch_0x7tvwanrw
 iptv-epg-fr,ERETV.fr,ch_76abm6c7pk
@@ -517,6 +528,7 @@ iptv-epg-fr,France3-Rhone-Alpes.fr,ch_895ycjfq3x
 iptv-epg-fr,France3NouvelleAquitaine.fr,ch_frct59pzyv
 iptv-epg-fr,FranceTVSeries,ch_9dr7f34yjv
 iptv-epg-fr,Histoire.fr,ch_ybj9p3w666
+iptv-epg-fr,I24NEWSARABIC.fr,ch_p8msaafx5f
 iptv-epg-fr,INFOSPORT+.fr,ch_jymnrzm7sk
 iptv-epg-fr,Ligue1+.fr,ch_56egv4am3d
 iptv-epg-fr,Ligue1+7.fr,ch_7espps7jp9
@@ -532,6 +544,7 @@ iptv-epg-fr,MUSEUMTV.fr,ch_4zjxanm4n9
 iptv-epg-fr,MaisonAndTravauxTV.fr,ch_mz7afq2rxz
 iptv-epg-fr,MensUpTV.fr,ch_wdh6ze4vf3
 iptv-epg-fr,MyZentv.fr,ch_hq8prabeqs
+iptv-epg-fr,NHKWORLD-JAPAN.fr,ch_dww42fsm5q
 iptv-epg-fr,NOVELASTV.fr,ch_whk4cp3tfh
 iptv-epg-fr,NickelodeonTeen.fr,ch_wx96ehrzz8
 iptv-epg-fr,PIWI+.fr,ch_2x5et5zgnb
@@ -552,6 +565,7 @@ iptv-epg-fr,RMCWOW.fr,ch_ge7051gpc6
 iptv-epg-fr,RTFRANCE.fr,ch_jdnrhvsrax
 iptv-epg-fr,RTL9.fr,ch_d4hn2qsvpz
 iptv-epg-fr,RTLTelevision.fr,ch_pgyhrnv238
+iptv-epg-fr,RaiUno.fr,ch_szzva81910
 iptv-epg-fr,SEASONS.fr,ch_3ebyykyt2k
 iptv-epg-fr,SERIECLUB.fr,ch_xgfay675vj
 iptv-epg-fr,ScienceetVieTV.fr,ch_jfa3rh3p3r
@@ -1048,6 +1062,7 @@ xmltvfr,France3CorseViaStella.fr,ch_0806pggh2p
 xmltvfr,France3Languedoc.fr,ch_2fxz2crt9y
 xmltvfr,France3NouvelleAquitaine.fr,ch_frct59pzyv
 xmltvfr,France3PaysDeLaLoire.fr,ch_xjb7q0wnrt
+xmltvfr,I24news.fr,ch_09v4h3m2ps
 xmltvfr,LEquipe21.fr,ch_8wmbgzc1xb
 xmltvfr,NatGeoWild.fr,ch_r71nkdckz5
 xmltvfr,PLANETEJustice.fr,ch_pa2nwa8cfb
