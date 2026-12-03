@@ -26,6 +26,7 @@ no_guide = [
     "Aucune diffusion n'est prévue pour le moment",
     "Geen uitzending op dit ogenblik",
     "Brak danych",
+    "Arte HD en version allemande",           # xmltvfr Arte.de: 3-hour blocks instead of the German programmes
 ]
 
 # The channel is off air: the programme is kept (it is true), but covers no hours when the feed of a channel is

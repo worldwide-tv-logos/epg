@@ -8,7 +8,7 @@ worldwide-tv-epg is one of the aggregators of the organisation:
 | **epg** (this one) | TV guides of the registry channels |
 | [website](https://github.com/worldwide-tv-logos/website) | website and API, on Vercel, under a single domain |
 
-This repository never changes the registry: it reads `channels.json` and `guides.json` published by `database`.
+`database` holds the channels (IDs, names, countries, logos); this repository holds the guide sources **and their mapping to the channels**, and reads only `channels.json` of `database`. The only link between the two is the channel ID `ch_…`: the guides are published by it, and the mapping in `mapping.json` (below).
 
 ## One pass (every 6 hours, `.github/workflows/run.yml`)
 
@@ -24,10 +24,15 @@ This repository never changes the registry: it reads `channels.json` and `guides
    programmes starting at the same time the longest is kept; a programme running past the next one's start ends
    there. Off-air programmes ("Sendepause", "Fin des programmes", also in `rules/normalize.toml`) are kept but
    cover no hours when a feed is chosen. What was changed is counted per feed in `status.json` (`normalised`).
-3. **Map** each guide channel to a registry channel: its guide ID in `guides.json` (score of at least 0.9, one best
-   channel), else its guide ID when it is the iptv-org ID of a registry channel, else a name (or alias, country
-   prefix such as "UK - " dropped) unique among the registry channels of the source's countries. An ambiguous
-   name maps to nothing: nothing is guessed.
+3. **Map** each guide channel to a registry channel (`pipeline/mapping.py`): its alias in `mapping/aliases.csv`
+   (source, guide ID, channel: set by review or proven by the programmes; `none` for a guide channel that must map
+   to nothing, a filler or another channel than its ID says), else its guide ID when it is one of the
+   iptv-org IDs of a registry channel (`iptv_ids` of `channels.json`), else a name unique among the registry
+   channels of the source's countries: the main name first (quality marks kept: "Cinemax West" and "Cinemax West
+   HD" are two channels), then word by word without quality marks or a final "TV" ("Bloomberg TV" / "Bloomberg"),
+   then another name. A name shared by several channels maps to nothing, and a timeshift ("TF1 +1") is never its
+   channel: nothing is guessed. Every guide channel of every feed, mapped (with how) or not, is published in
+   `mapping.json`; a missing or wrong mapping is fixed by an alias here.
 4. **Archives**: the guides already published for the window are downloaded from the daily releases (the sources
    do not give the past days back).
 5. **Merge**, per channel: a main feed before a fallback one, then the feed covering the most hours of the next
@@ -71,6 +76,7 @@ repository holds only the code.
 | `sources/fixes.py` | corrections declared for a provider (time offset) |
 | `sources/__init__.py` | readers by kind (`READERS`), `read(feed, raw)` |
 | `pipeline/normalize.py` | the same normalisation of every feed (titles without a guide, duplicates, overlaps) |
+| `mapping/aliases.csv` | guide aliases: source, guide ID, channel ID |
 | `pipeline/mapping.py` | channels and guide IDs of the registry, mapping of a guide channel |
 | `pipeline/merge.py` | one guide per channel, channels mapped and chosen per feed, every feed of a channel |
 | `pipeline/consistency.py` | feeds that disagree on a channel (wrong mapping, other edition, time offset) |

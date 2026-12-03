@@ -2,7 +2,8 @@
 
   sources            list the feeds of sources/, in the order they are used
   grabs              the feeds read by an iptv-org grabber: `<feed id> <channel list>`, one per line (workflow)
-  run                one pass: download, normalise, map, merge, publish (see docs/architecture.md)
+  run                one pass: download, normalise, map (mapping/aliases.csv), merge, publish (see
+                     docs/architecture.md)
   check              checks on a published folder: freshness, coverage, size, state of each feed, feeds that
                      disagree on a channel
 """
@@ -42,8 +43,9 @@ def cmd_run(args) -> int:
     rules = normalize.load(Path(args.rules))
     downloader = Downloader(Path(args.cache) if args.cache else None)
     reg = mapping.load(downloader, args.registry)
-    print(f'registry: {len(reg.channels)} channels, {len(reg.by_guide)} guide IDs mapped')
-    guides, status = [], {}
+    print(f'registry: {len(reg.channels)} channels; mapping: {len(reg.aliases)} aliases'
+          + (f', {len(reg.dead_aliases)} to no active channel' if reg.dead_aliases else ''))
+    guides, status, mapped = [], {}, {}
     for feed in feeds:
         try:
             key = f'feeds/{feed.id}'
@@ -56,6 +58,7 @@ def cmd_run(args) -> int:
             continue
         guide, changed = normalize.guide(read, rules)
         guides.append((feed, guide))
+        mapped[feed.id] = mapping.feed_mapping(reg, feed, read)
         status[feed.id] = {'ok': True, 'provider': feed.provider, 'channels': len(read.programmes),
                            'normalised': dict(sorted(changed.items()))}
         print(f'{feed.id}: {len(read.programmes)} channels' + (f', normalised {dict(changed)}' if changed else ''))
@@ -73,6 +76,9 @@ def cmd_run(args) -> int:
     combined = window.combine(window.by_day(merged.programmes), archived, days)
 
     index = files.write(Path(args.out), Path(args.releases), reg, combined, merged.chosen, now)
+    (Path(args.out) / 'mapping.json').write_text(json.dumps({
+        'generated': index['generated'], 'dead_aliases': [list(a) for a in reg.dead_aliases], 'feeds': mapped},
+        ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     (Path(args.out) / 'status.json').write_text(json.dumps({
         'generated': index['generated'], 'sources': status,
         'consistency': {'compared': len(pairs), 'disagreements': disagreements}}, indent=1), encoding='utf-8')

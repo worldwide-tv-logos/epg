@@ -2,6 +2,7 @@
 and the state of each feed (read, mapped, chosen), and the feeds that disagree on a channel. A failed check fails
 the run before deployment."""
 import json
+from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -29,6 +30,20 @@ def disagreements(consistency: dict | None) -> list[str]:
     return lines
 
 
+def mapping_summary(mapping: dict | None) -> list[str]:
+    """Guide channels mapped to the registry, by how (pipeline/mapping.py), and aliases to no active channel."""
+    if not mapping:
+        return []
+    how = Counter(h for f in mapping['feeds'].values() for _, h in f['mapped'].values())
+    unmapped = sum(len(f['unmapped']) for f in mapping['feeds'].values())
+    lines = ['', '## Mapping', '', f'Guide channels mapped: **{sum(how.values())}** ('
+             + ', '.join(f'{h} {n}' for h, n in how.most_common()) + f'), not mapped: {unmapped}.']
+    if mapping.get('dead_aliases'):
+        lines.append(f'\nAliases of `mapping/aliases.csv` to no active channel ({len(mapping["dead_aliases"])}): '
+                     + ', '.join(f'{s}:{g} -> {c}' for s, g, c in mapping['dead_aliases']))
+    return lines
+
+
 def check(out: Path, today: str | None = None) -> tuple[str, bool]:
     """The report (Markdown) and whether a check failed."""
     index = json.loads((out / 'index.json').read_text(encoding='utf-8'))
@@ -49,6 +64,8 @@ def check(out: Path, today: str | None = None) -> tuple[str, bool]:
         state = (f'ok, {s["channels"]} channels read, {s.get("mapped", "?")} mapped, {s.get("chosen", "?")} chosen'
                  if s['ok'] else f'FAILED: {s["error"]}')
         lines.append(f'| {fid} | {s.get("provider", "")} | {state} |')
+    path = out / 'mapping.json'
+    lines += mapping_summary(json.loads(path.read_text(encoding='utf-8')) if path.is_file() else None)
     lines += disagreements(status.get('consistency'))
     if not with_today:
         failed = True

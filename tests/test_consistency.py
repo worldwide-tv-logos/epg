@@ -71,3 +71,11 @@ def test_the_report_lists_the_disagreements_time_offsets_first():
     assert lines[-2:] == ['| France 3 `ch_y` | a | c | 30/96 | times 1 h apart (other feed earlier) |',
                           '| Dark `ch_x` | a | b | 0/20 | different programmes |']
     assert checks.disagreements(None) == []
+
+
+def test_the_report_sums_up_the_mapping():
+    mapping = {'feeds': {'a': {'mapped': {'x': ['ch_1', 'alias'], 'y': ['ch_2', 'name']}, 'unmapped': {'z': 'Z'}}},
+               'dead_aliases': [['a', 'old', 'ch_9']]}
+    lines = checks.mapping_summary(mapping)
+    assert lines[3] == 'Guide channels mapped: **2** (alias 1, name 1), not mapped: 1.'
+    assert lines[4].endswith('a:old -> ch_9') and checks.mapping_summary(None) == []

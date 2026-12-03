@@ -15,6 +15,7 @@ One XMLTV guide and one JSON guide per country and per UTC day, with the same co
 | `<country>/<YYYY-MM-DD>.xml.gz` | XMLTV guide of a country for one day (e.g. `fr/2026-11-25.xml.gz`), for IPTV players |
 | `<country>/<YYYY-MM-DD>.json` | the same guide in JSON, for applications |
 | `index.json` | countries, days and channels published, and the source chosen for each channel |
+| `mapping.json` | every guide channel of every source: the registry channel it maps to and how (alias, iptv-org ID, name), or nothing |
 | `status.json` | state of each source at the last run (what its normalisation changed), feeds that disagree on a channel (`consistency`) |
 
 Base URL: `https://worldwide-tv-logos.github.io/epg/` (a single public domain later), from 7 days ago to 7 days
@@ -37,8 +38,9 @@ of worldwide-tv-logos (`channels.json`): one ID gives both the logo and the guid
 
 See [docs/architecture.md](docs/architecture.md). In short: every feed declared in [sources/](sources) (one file
 per provider) is downloaded and normalised the same way (placeholder titles such as "No Data" removed, duplicates
-and overlaps fixed: [rules/normalize.toml](rules/normalize.toml)), each guide channel is mapped to a registry channel (by its guide ID in the registry's
-`guides.json`, else by a name unique in the source's countries), the feed covering the most of the coming days wins
+and overlaps fixed: [rules/normalize.toml](rules/normalize.toml)), each guide channel is mapped to a registry channel (by its alias in
+[mapping/aliases.csv](mapping/aliases.csv), else by its iptv-org ID, else by a name unique in the source's
+countries), the feed covering the most of the coming days wins
 for each channel, and the result is published on GitHub Pages and in the daily releases, which also give back the
 past days. To add a source: [docs/adding-a-source.md](docs/adding-a-source.md).
 
