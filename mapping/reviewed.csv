@@ -1,0 +1,40 @@
+key,reason,date
+d:ch_3jy0s0scwa:iptv-epg-es:epgshare01-es,"doubt: same Somos films, 2-3 h apart; could not find which feed is on time (no current Somos listing found on the web)",2026-12-03
+d:ch_56egv4am3d:xmltvfr:iptv-epg-fr,iptv-epg-fr is sparse (mostly empty); where it has programmes they fit Ligue 1+; doubt: nothing proves a wrong feed,2026-12-03
+d:ch_ff1t28shrc:xmltvfr:epgshare01-be,doubt: live sport schedules differ and epgshare01-be is mostly a VOO SportClub filler; could not check on the web,2026-12-03
+d:ch_hy9wwy8k3r:xmltvfr:blue-ch,"both feeds give only a tagline for the whole day, no real programmes to compare",2026-12-03
+d:ch_hy9wwy8k3r:xmltvfr:epgshare01-ch,"both feeds give only a tagline for the whole day, no real programmes to compare",2026-12-03
+d:ch_hy9wwy8k3r:xmltvfr:iptv-epg-ch,"both feeds give only a tagline for the whole day (De / Fr vs TB2 - Der zweisprachige Sender), no real programmes to compare",2026-12-03
+d:ch_nf21ay5hja:xmltvfr:blue-ch,same programmes in both feeds (case and spelling differ); not provable which is more exact,2026-12-03
+d:ch_nf21ay5hja:xmltvfr:iptv-epg-ch,"same programmes in both feeds (case and spelling differ); the long filler in xmltvfr is a single film slot, not provable",2026-12-03
+d:ch_ngtd56129h:xmltvfr:iptv-epg-fr,"both feeds are the same channel (MarmitonTV), same titles, only the episode labels and the granularity differ",2026-12-03
+d:ch_pq84fpnhnj:xmltvfr:blue-ch,same programmes Thu 14-23 UTC in both feeds; they only differ in the night loop,2026-12-03
+d:ch_pq84fpnhnj:xmltvfr:epgshare01-ch,same programmes Thu 14-23 UTC in both feeds; they only differ in the night loop,2026-12-03
+d:ch_pq84fpnhnj:xmltvfr:iptv-epg-ch,same programmes Thu 14-23 UTC in both feeds; they only differ in the night loop,2026-12-03
+d:ch_z7vw05c4qh:iptv-epg-es:epgshare01-es,"doubt: same AMC Living titles, epgshare01-es 2 h apart; no current listing found on the web to tell which is right",2026-12-03
+u:epgshare01-fr:CANAL+.UHD.HDR.fr,doubt: not one of the candidates; simulcast of Canal+ but no proof the registry Canal+ is the same,2026-12-03
+u:epgshare01-fr:CNN.International.fr,not in the registry as a fr edition (find gives only us editions); candidates are other channels,2026-12-03
+u:epgshare01-fr:Canal.21.fr,not in the registry (no French Canal 21 from find; candidates are other channels),2026-12-03
+u:epgshare01-fr:Nickelodeon+1.fr,"timeshift +1, never its channel",2026-12-03
+u:iptv-epg-fr:CNNInternational.fr,not in the registry as a fr edition (find gives only us editions); candidates are other channels,2026-12-03
+u:iptv-epg-fr:Canal21.fr,not in the registry (no French Canal 21 from find; candidates are other channels),2026-12-03
+u:iptv-epg-fr:I24NEWSENGLISH.fr,doubt: registry only has i24NEWS English World (il); not proven same,2026-12-03
+u:iptv-epg-fr:Nickelodeon+1.fr,"timeshift +1, never its channel",2026-12-03
+u:xmltvfr:AntenneReunionRadio.fr,"radio programmes, the registry channel is the TV Antenne Reunion",2026-12-03
+u:xmltvfr:BBlack.fr,"doubt: several Bblack! channels possible, none proven",2026-12-03
+u:xmltvfr:Bloomberg.uk,doubt: only candidates are Bloomberg (be) with no ID and BNN Bloomberg (ca); no uk edition in the registry,2026-12-03
+u:xmltvfr:Canal21.fr,not in the registry (no French Canal 21 from find; candidates are other channels),2026-12-03
+u:xmltvfr:CanalPlus.ch,duplicate of the line above,2026-12-03
+u:xmltvfr:CanalPlusCinema.ch,"doubt: Swiss-suffixed ID, no ch edition in the registry; same programmes as the .fr guide already aliased",2026-12-03
+u:xmltvfr:CanalPlusEllesCentre.af,not in the registry (find Canal+ Magic: nothing),2026-12-03
+u:xmltvfr:CanalSavoir.ca,not in the registry (find Canal Savoir: nothing),2026-12-03
+u:xmltvfr:CinePlusFrisson.ch,doubt: .ch ID but no ch edition; fr and be editions both possible,2026-12-03
+u:xmltvfr:DisneyXD.fr,"not in the registry as fr/be edition (find gives pl, us, in)",2026-12-03
+u:xmltvfr:LaPremiere.be,not in the registry: RTBF radio La Premiere (find: nothing); candidate Paris Premiere is a different channel,2026-12-03
+u:xmltvfr:LudikidsOi.af,"doubt: Indian Ocean variant of Ludikids, not proven to be the registry's fr channel",2026-12-03
+u:xmltvfr:Nickelodeonplus1.fr,"timeshift +1, never its channel",2026-12-03
+u:xmltvfr:RTLPlus.de,"doubt: RTL Plus programmes are RTL (de) but registry RTL has no proof it is the same feed; candidates (RTL Plug, RTL Club) are wrong",2026-12-03
+u:xmltvfr:TV5MondeVoyage.fr,not in the registry (find TV5 Monde Voyage: nothing),2026-12-03
+u:xmltvfr:TraceTropical.fr,not in the registry (find: nothing); candidates are other Trace channels,2026-12-03
+u:xmltvfr:VEDIA.ch,"doubt: .ch ID, registry Vedia is be; not proven",2026-12-03
+u:xmltvfr:ZTele.ca,not in the registry (find Z Tele: nothing),2026-12-03
