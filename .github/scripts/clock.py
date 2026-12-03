@@ -16,8 +16,9 @@ cancelled one, by any event) is older than its last slot. Slots:
 `title`: only the runs whose title holds it are that workflow's runs (one workflow started in several modes, its
 `run-name` saying the mode). `older_than`: due when the `generated` time of that published file is that old, checked
 at each slot (a pass 6 hours after the last publication, whatever started it). A workflow with a run still running
-or waiting is never started again (GitHub would cancel the waiting run). The `schedule` of each workflow stays as a fallback, and the clock itself has an hourly
-schedule that starts it again if its chain breaks. Uses the GitHub CLI (GH_TOKEN) only.
+or waiting is never started again (GitHub would cancel the waiting run). The `schedule` of each workflow stays as a
+fallback, and the clock itself has an hourly schedule that starts it again if its chain breaks. Uses the GitHub CLI
+(GH_TOKEN) only.
 """
 from __future__ import annotations
 
