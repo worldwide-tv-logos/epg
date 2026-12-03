@@ -27,6 +27,7 @@ no_guide = [
     "Geen uitzending op dit ogenblik",
     "Brak danych",
     "Arte HD en version allemande",           # xmltvfr Arte.de: 3-hour blocks instead of the German programmes
+    "Informação Não Disponibilizada Pelo Canal",  # Sport TV2/TV3 in iptv-epg-pt, 2026-12-03: fills every hour after the schedule ends, text says the channel did not provide information
 ]
 
 # The channel is off air: the programme is kept (it is true), but covers no hours when the feed of a channel is
@@ -46,4 +47,5 @@ off_air = [
     "Geen uitzending",
     "Sem Emissão",
     "Fora de Horas",
+    "Pausa na programação",  # Sport TV2/TV3 in epgshare01-pt, 2026-12-03: fills hours after the live schedule ends, a pause in programming
 ]
