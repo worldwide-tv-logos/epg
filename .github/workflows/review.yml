@@ -1,0 +1,61 @@
+# Every day: the mapping reviewed by Claude, with nobody after it (CLAUDE.md, "Daily review of the mapping").
+# The cases come from the last successful pass (artifact `review`, worldwide_tv_epg/review.py): feeds that disagree
+# on a channel, and guide channels with a real guide mapped to nothing. Claude settles each one (mapping/aliases.csv,
+# rules/normalize.toml, mapping/reviewed.csv); the change is merged when Claude says ready and the tests pass, and
+# used by the next pass.
+name: review
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '50 2 * * *'       # after the pass of 00:17
+permissions:
+  actions: read                # the artifact of the last pass
+  contents: write
+  pull-requests: write
+  id-token: write
+concurrency: review
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HAS_CLAUDE: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.3.3
+      - run: uv sync
+      - name: cases of the last pass
+        id: cases
+        run: |
+          id=$(gh run list -R "$GITHUB_REPOSITORY" -w run -s success -L 1 --json databaseId --jq '.[0].databaseId')
+          gh run download "$id" -R "$GITHUB_REPOSITORY" -n review -D review
+          uv run epg review --data review --out temp/review
+      - name: review by Claude
+        id: claude
+        if: steps.cases.outputs.cases != '0' && env.HAS_CLAUDE == 'true'
+        continue-on-error: true      # Claude unavailable (usage limit...): the cases come back tomorrow
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            You review the mapping of ${{ github.repository }}, following CLAUDE.md ("Daily review of the mapping").
+            The cases of the day are in temp/review/summary.md: settle EVERY one of them yourself, nobody reviews
+            after you. Check on the web whatever the summary alone does not prove. Finish with exactly one
+            `uv run epg verdict ready "<report>"`, the report listing every case, its decision and its proof.
+          claude_args: |
+            --permission-mode default
+            --max-turns 400
+            --allowedTools "Read,Glob,Grep,WebFetch,WebSearch,Bash(uv run epg find:*),Bash(uv run epg alias:*),Bash(uv run epg dismiss:*),Bash(uv run epg title:*),Bash(uv run epg verdict:*)"
+      - name: why Claude stopped
+        if: steps.claude.outcome == 'failure'
+        run: jq -r '.[] | select(.type == "result") | .result // .subtype' "$RUNNER_TEMP/claude-execution-output.json" || true
+      - name: pull request, merged when Claude says ready and the tests pass
+        if: steps.cases.outputs.cases != '0'
+        run: bash .github/scripts/review.sh
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.cases.outputs.cases != '0'
+        with:
+          name: review-summary
+          path: temp/review/summary.md
+          retention-days: 30

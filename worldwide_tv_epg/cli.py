@@ -6,19 +6,30 @@
                      docs/architecture.md)
   check              checks on a published folder: freshness, coverage, size, state of each feed, feeds that
                      disagree on a channel
+
+Daily review of the mapping by Claude (review.py, .github/workflows/review.yml):
+  review             the day's cases (review.json of the last pass) -> temp/review/summary.md
+  alias              set the channel of a guide channel in mapping/aliases.csv (`none`: map it to nothing)
+  dismiss            a case with nothing to change, or not provable: not proposed again for 90 days
+  find               registry channels by name or ID
+  title              add a title to rules/normalize.toml (`no_guide` or `off_air`)
+  verdict            the reviewer's decision for the workflow (temp/verdict.json)
 """
 import argparse
+import csv
 import json
 import os
+import re
 import sys
 from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
 
-from worldwide_tv_epg import checks, config, sources
+from worldwide_tv_epg import checks, config, review, sources
 from worldwide_tv_epg.net import Downloader
 from worldwide_tv_epg.pipeline import consistency, mapping, merge, normalize, window
 from worldwide_tv_epg.publish import files
+from worldwide_tv_epg.text import match_key
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -70,6 +81,10 @@ def cmd_run(args) -> int:
     pairs = consistency.check(merged.candidates, merged.chosen, now, rules=rules)
     disagreements = [{**p.to_dict(), 'name': reg.channels[p.channel].get('name', '')} for p in pairs if p.disagrees]
     print(f'consistency: {len(pairs)} pairs of feeds compared, {len(disagreements)} disagreements')
+    cases = review.collect(reg, guides, mapped, merged.candidates, pairs, now, rules)
+    review.write(cases, Path(args.review))
+    print(f'review: {len(cases["disagreements"])} disagreements, {len(cases["unmapped"])} unmapped guide channels '
+          f'with a candidate, {len(cases["closed"])} guide channels of a closed channel')
 
     archive = Path(args.archive)
     archived = {day: window.read_day(archive / day.isoformat()) for day in days if (archive / day.isoformat()).is_dir()}
@@ -96,6 +111,93 @@ def cmd_check(args) -> int:
     return 1 if failed else 0
 
 
+def _registry(args) -> dict:
+    return json.loads(Downloader(None).get('registry/channels.json', f'{args.registry}/channels.json'))
+
+
+def cmd_review(args) -> int:
+    data = review.read(Path(args.data))
+    day = review.select(data, review.read_reviewed(), datetime.now(UTC).date())
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / 'summary.md').write_text(review.summary(day), encoding='utf-8')
+    n = len(day['disagreements']) + len(day['unmapped'])
+    print(f'cases: {n}')
+    if os.environ.get('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as fh:
+            fh.write(f'cases={n}\n')
+    return 0
+
+
+def cmd_alias(args) -> int:
+    channels = {c['id']: c for c in _registry(args)['channels']}
+    cid = args.channel.strip().lower()
+    if cid != mapping.NONE and channels.get(cid, {}).get('status') != 'active':
+        print(f'{cid}: not an active channel of the registry (`epg find` gives the IDs)', file=sys.stderr)
+        return 1
+    rows = {(s, g): c for s, g, c in mapping.read_aliases(mapping.ALIASES)}
+    before = rows.get((args.source, args.guide_id))
+    rows[(args.source, args.guide_id)] = cid
+    with mapping.ALIASES.open('w', encoding='utf-8', newline='') as f:
+        w = csv.writer(f, lineterminator='\n')
+        w.writerow(['source', 'guide_id', 'channel'])
+        w.writerows([s, g, c] for (s, g), c in sorted(rows.items()))
+    name = channels.get(cid, {}).get('name', 'nothing')
+    print(f'{args.source}:{args.guide_id} -> {cid} ({name})' + (f', was {before}' if before else ''))
+    return 0
+
+
+def cmd_dismiss(args) -> int:
+    review.dismiss(args.key, args.reason, datetime.now(UTC).date())
+    print(f'{args.key}: dismissed for {review.KEEP_DAYS} days')
+    return 0
+
+
+def cmd_find(args) -> int:
+    key = match_key(args.text)
+    found = 0
+    for c in _registry(args)['channels']:
+        if args.country and c.get('country') != args.country.lower():
+            continue
+        names = [c.get('name', ''), *(c.get('aliases') or []), *(c.get('iptv_ids') or [])]
+        if c['id'] == args.text.lower() or any(key and key in match_key(n) for n in names):
+            found += 1
+            print(f'{c["id"]}  {c.get("name", "")}  ({c.get("country", "")}, {c.get("status", "")})'
+                  + (f'  iptv-org {",".join(c["iptv_ids"])}' if c.get('iptv_ids') else '')
+                  + (f'  edition of {c["parent"]}' if c.get('parent') else '')
+                  + (f'  other names: {"; ".join(c["aliases"])}' if c.get('aliases') else ''))
+            if found >= args.limit:
+                break
+    if not found:
+        print('nothing found')
+    return 0
+
+
+def cmd_title(args) -> int:
+    path = Path(args.rules)
+    text = path.read_text(encoding='utf-8')
+    if normalize.title_key(args.title) in getattr(normalize.load(path), args.kind):
+        print(f'already in {args.kind}')
+        return 0
+    start = re.search(rf'^{args.kind} = \[\n', text, re.M).end()
+    end = text.index('\n]', start - 1)
+    line = '    ' + json.dumps(args.title, ensure_ascii=False) + ','
+    if args.reason:
+        line += f'  # {args.reason.strip()}'
+    path.write_text(text[:end] + '\n' + line + text[end:], encoding='utf-8')
+    normalize.load(path)                # still valid
+    print(f'{args.kind}: added {args.title!r}')
+    return 0
+
+
+def cmd_verdict(args) -> int:
+    out = Path('temp') / 'verdict.json'
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(json.dumps({'state': args.state, 'text': args.text.strip()}, ensure_ascii=False), encoding='utf-8')
+    print(f'verdict: {args.state}')
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog='epg', description='TV guides keyed by worldwide-tv-logos channel IDs')
     p.add_argument('--sources', default=str(ROOT / 'sources'), help='folder of the provider files')
@@ -110,10 +212,40 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument('--out', default='public', help='folder published on GitHub Pages')
     r.add_argument('--grabbed', default='grabbed', help='guides written by the iptv-org grabbers, `<feed id>.xml`')
     r.add_argument('--cache',help='folder of downloaded files: reused when present (replay), saved otherwise')
+    r.add_argument('--review', default='review', help='cases for the daily review (review.json), never published')
     r.set_defaults(func=cmd_run)
     c = sub.add_parser('check', help='freshness, coverage, size and feeds of a published folder')
     c.add_argument('--out', default='public')
     c.set_defaults(func=cmd_check)
+    v = sub.add_parser('review', help="the day's cases to review -> temp/review/summary.md")
+    v.add_argument('--data', default='review', help='folder of review.json (artifact of the last pass)')
+    v.add_argument('--out', default='temp/review')
+    v.set_defaults(func=cmd_review)
+    a = sub.add_parser('alias', help='set the channel of a guide channel (mapping/aliases.csv)')
+    a.add_argument('source', help='feed ID, e.g. iptv-epg-fr')
+    a.add_argument('guide_id')
+    a.add_argument('channel', help='registry channel ID (ch_...), or none: the guide channel maps to nothing')
+    a.add_argument('--registry', default=config.REGISTRY_URL)
+    a.set_defaults(func=cmd_alias)
+    d = sub.add_parser('dismiss', help=f'nothing to change for a case: not proposed again for {review.KEEP_DAYS} days')
+    d.add_argument('key')
+    d.add_argument('--reason', required=True)
+    d.set_defaults(func=cmd_dismiss)
+    f = sub.add_parser('find', help='registry channels by name, other name, iptv-org ID or our ID')
+    f.add_argument('text')
+    f.add_argument('--country')
+    f.add_argument('--limit', type=int, default=20)
+    f.add_argument('--registry', default=config.REGISTRY_URL)
+    f.set_defaults(func=cmd_find)
+    t = sub.add_parser('title', help='add a title read by the normalisation (rules/normalize.toml)')
+    t.add_argument('kind', choices=['no_guide', 'off_air'])
+    t.add_argument('title')
+    t.add_argument('--reason', default='')
+    t.set_defaults(func=cmd_title)
+    w = sub.add_parser('verdict', help='the reviewer decision: ready (merged) or hold (left open)')
+    w.add_argument('state', choices=['ready', 'hold'])
+    w.add_argument('text')
+    w.set_defaults(func=cmd_verdict)
     args = p.parse_args(argv)
     return args.func(args)
 

@@ -61,7 +61,17 @@ def test_a_timeshift_is_never_its_channel(reg):
 def test_the_published_mapping_of_a_feed(reg):
     feed = Feed('xmltvfr', 'https://x', ('fr',), 'fr', 'xmltvfr', 'xmltvfr', 'xmltv', 1, 'main', 0.0)
     guide = Guide(names={'a': ['France 2'], 'b': ['Nobody']}, programmes={'a': [], 'b': []})
-    assert mapping.feed_mapping(reg, feed, guide) == {'mapped': {'a': ['ch_fr2', 'name']}, 'unmapped': {'b': 'Nobody'}}
+    assert mapping.feed_mapping(reg, feed, guide) == {'mapped': {'a': ['ch_fr2', 'name']}, 'unmapped': {'b': 'Nobody'},
+                                                      'closed': {}}
+
+
+def test_a_guide_channel_of_a_closed_channel_is_reported(reg):
+    feed = Feed('iptv-epg-fr', 'https://x', ('fr',), 'fr', 'iptv-epg', 'iptv-epg', 'xmltv', 1, 'main', 0.0)
+    guide = Guide(names={'Gone.fr': ['Gone'], 'o': ['OLD'], 'x': ['Old +1']},
+                  programmes={'Gone.fr': [], 'o': [], 'x': []})
+    m = mapping.feed_mapping(reg, feed, guide)
+    assert m['closed'] == {'Gone.fr': 'ch_old', 'o': 'ch_old'}       # by its dead alias, by its main name
+    assert set(m['unmapped']) == {'Gone.fr', 'o', 'x'}
 
 
 def test_the_aliases_of_the_repository_are_read():
