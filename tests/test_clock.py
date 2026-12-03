@@ -49,6 +49,9 @@ def test_a_running_workflow_is_never_started_again_and_a_publication_has_an_age(
     daily = {'daily': '03:00'}
     waiting = dict(run('2026-12-03T17:47:00'), status='pending')
     assert not clock.due(daily, [waiting, run('2026-12-01T03:00:00')], NOW)       # it would cancel the waiting run
+    hunting = dict(run('2026-12-03T10:00:00', 'harvest (hunt)'), status='in_progress')
+    harvest = {'weekly': 'thu 04:00', 'title': '(harvest)'}
+    assert clock.due(harvest, [hunting, run('2026-11-26T04:00:00', 'harvest (harvest)')], NOW)  # another mode runs
     passes = {'every_hours': 1, 'at': '00:17', 'older_than': {'url': 'x', 'hours': 5.5}}
     assert clock.due(passes, [run('2026-12-03T16:00:00')], NOW, age=lambda url, now: 6.1)
     assert not clock.due(passes, [], NOW, age=lambda url, now: 1.7)
