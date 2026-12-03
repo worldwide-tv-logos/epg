@@ -9,7 +9,7 @@
     time_offset = 0          # hours to add to the times of its files (a source whose times are wrong), default 0
 
     [[feed]]
-    id = "iptv-epg-fr"       # the source name of the registry's guides.json, so that its guide IDs are mapped
+    id = "iptv-epg-fr"       # the source of its guide aliases (mapping/aliases.csv): never changed
     url = "https://iptv-epg.org/files/epg-fr.xml.gz"
     countries = ["fr"]       # where its channels are looked for when matching by name
     language = "fr"          # optional

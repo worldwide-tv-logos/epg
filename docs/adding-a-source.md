@@ -19,14 +19,14 @@ language = "fr"         # default language of titles and descriptions
 time_offset = 0         # hours to add to its times, for a source whose times are wrong
 
 [[feed]]
-id = "example-fr"       # the source name of the registry's guides.json when the registry maps its guide IDs
+id = "example-fr"       # the source name of its guide aliases in mapping/aliases.csv
 url = "https://example.org/epg-fr.xml.gz"
 countries = ["fr"]      # where its channels are looked for when matching by name
 ```
 
 | Setting | Rule |
 |---|---|
-| `id` | lowercase, unique across all files; equal to the registry's source name (`guides.json` of `database`) when the registry maps its guide IDs, otherwise its channels are mapped by iptv-org ID or by name only |
+| `id` | lowercase, unique across all files; never changed once published: it is the source of its guide aliases in `mapping/aliases.csv` (its channels are also mapped by iptv-org ID and by name) |
 | `rank` | a provider that is better (longer horizon, more details) gets a smaller rank; feeds of the same rank keep the order of their file names |
 | `role` | `fallback` for a copy of another source or a source we only want when the main ones fail (it never replaces a main feed for a channel) |
 | `time_offset` | only when the times are measured wrong by a constant offset (compare with another source on the same channels) |
