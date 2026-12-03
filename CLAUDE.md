@@ -23,7 +23,7 @@ are in English.
   description; for a code change that should not change the output, a replay on the same `--cache` folder before
   and after, files compared.
 
-## Daily review of the mapping (autonomous)
+## Daily review of the guides (autonomous)
 
 `.github/workflows/review.yml` gives you every day the cases of the last pass (`worldwide_tv_epg/review.py`):
 `temp/review/summary.md`. Nobody reviews after you: what you decide is merged. Settle **every** case, then finish
@@ -36,11 +36,28 @@ Your tools:
 - `uv run epg alias <feed> <guide ID> <channel ID>`: the guide channel is this registry channel;
   `uv run epg alias <feed> <guide ID> none`: it is no channel of ours, or its guide is wrong (another channel's
   programmes, a time offset, a filler): it maps to nothing and another feed is chosen for the channel.
+  `uv run epg unalias <feed> <guide ID>`: remove an alias (the guide channel is then mapped by ID or name again).
+- `uv run epg offset <feed> <hours> --reason "<proof>"`: the whole feed is that many hours wrong (0 removes it).
+- `uv run epg missing <feed> <guide ID> --name "<name>" --country <cc> [--website <url>]`: a real TV channel,
+  checked on the web, that is not in the registry: `database` adds it, then the guide channel is mapped by name.
 - `uv run epg title no_guide "<title>" --reason "<where seen>"`: a title that only says the source has no guide
   ("No Data", "Programme non communiqué"); `off_air` for one that says the channel is off air. Never a real
   programme's title.
 - `uv run epg dismiss <key> --reason "<why>"`: nothing to change (both feeds right), or not provable: the case
   comes back in 90 days. A doubt is dismissed as `doubt: <what could not be checked>`, never guessed.
+- `Edit` on a file of `sources/` only, for a failed feed (below); `uv run epg sources` checks the files.
+
+**Failed feeds** (the download or the grabber failed at the last pass). Look at the error and at the address
+(`curl -sI <url>`): a file moved by the provider (the new address found on its site) is fixed in `sources/`; a site
+down or a grabber that failed once: dismiss (it comes back if it still fails). Never remove a feed.
+
+**Feeds with a suspected time offset** (a whole number of hours apart from the other feeds on most channels they
+share). Check two or three of the channels listed against their own schedule on the web, converted to UTC: when the
+feed is wrong by the same offset on all of them, `epg offset`; then the aliases set to `none` only because of that
+offset (on that feed's guide IDs) are removed with `epg unalias`. Some channels only: no offset, `none` on those.
+
+**Dead aliases** (an alias to a channel no longer active). Closed channel: `unalias` (the guide channel is reported
+again if it still has programmes); merged into another: `alias` to it; otherwise `unalias`.
 
 **Disagreements** (two feeds of one channel, the title on air in each, every hour, UTC). Find which feed is wrong:
 the channel's own schedule on the web (its website, or a TV listings site of its country) for a few of the hours
@@ -53,8 +70,10 @@ shift is a wrong time offset in that feed: `none` on it when the other feed cove
 sure: same channel, same country edition (a feed serving several countries, such as xmltvfr for fr, be, ch and ca,
 gives the edition of its main country unless its ID or programmes say otherwise), programmes that fit the channel
 (checked on the web when the name alone is not enough). A timeshift ("+1") is never its channel; a quality version
-(HD, 4K) is. Not one of the candidates nor any channel `find` gives (not in the registry), or several possible:
-dismiss with the reason (`not in the registry`, `doubt: ...`).
+(HD, 4K) is. Several channels possible: dismiss as `doubt: ...`. Not one of the candidates nor any channel `find`
+gives: a real TV channel (its website or another page shows it, with programmes that fit) is reported with
+`epg missing`; a radio, a pay-per-view or event slot, a channel that no longer exists or one you cannot check is
+dismissed with the reason.
 
 The report of the verdict lists every case with its decision and its proof (one short line each, the page that
 showed it). Use `hold` only if the change itself is broken.

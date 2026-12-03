@@ -85,3 +85,57 @@ def test_the_commands_of_the_reviewer(tmp_path, monkeypatch, capsys):
     assert 'ch_f3a' in capsys.readouterr().out
     assert cli.main(['verdict', 'ready', 'all done']) == 0
     assert json.loads((tmp_path / 'temp' / 'verdict.json').read_text(encoding='utf-8'))['state'] == 'ready'
+
+
+def test_failed_feeds_dead_aliases_and_feeds_shifted(reg):
+    # epgshare01-fr is an hour early against xmltvfr and iptv-epg-fr; xmltvfr is shifted against epgshare01-fr only
+    pairs = [consistency.Pair(f'ch_{i}', 'xmltvfr', 'epgshare01-fr', 2, 40, 1) for i in range(3)]
+    pairs += [consistency.Pair(f'ch_{i}', 'iptv-epg-fr', 'epgshare01-fr', 2, 40, 1) for i in range(3, 5)]
+    pairs.append(consistency.Pair('ch_5', 'xmltvfr', 'epgshare01-fr', 38, 40, 0))
+    pairs += [consistency.Pair(f'ch_{i}', 'xmltvfr', 'iptv-epg-fr', 38, 40, 0) for i in range(6, 9)]
+    shifts = review.shifted_feeds(pairs, {})
+    assert [(s['feed'], s['hours'], s['shifted'], s['shared'], s['against']) for s in shifts] == [
+        ('epgshare01-fr', 1, 5, 6, ['iptv-epg-fr', 'xmltvfr'])]
+    two = review.shifted_feeds(pairs[:3], {})                       # two feeds only: both are shown, Claude decides
+    assert {s['feed'] for s in two} == {'epgshare01-fr', 'xmltvfr'}
+    status = {'a': {'ok': True}, 'b': {'ok': False, 'error': 'HTTP 404'}}
+    cases = review.collect(reg, [], {}, {}, [], NOW, status=status, feeds=[feed('b')])
+    assert cases['failed'] == [{'key': 'f:b', 'feed': 'b', 'error': 'HTTP 404', 'provider': 'b', 'url': 'https://x',
+                                'grabbed': False}]
+    assert cases['dead'] == [{'key': 'a:iptv-epg-fr:Gone.fr', 'source': 'iptv-epg-fr', 'guide_id': 'Gone.fr',
+                              'channel': 'ch_old', 'state': 'closed (Old)'}]
+
+
+def test_channels_reported_missing_leave_the_review_and_are_published(tmp_path):
+    path = tmp_path / 'missing.csv'
+    review.add_missing({'feed': 'f', 'guide_id': 'X', 'name': 'Canal X', 'country': 'fr', 'website': '',
+                        'date': '2026-12-03'}, path)
+    u = [{'key': f'u:f:{g}', 'feed': 'f', 'guide_id': g, 'name': g, 'countries': ['fr'], 'programmes': [],
+          'candidates': []} for g in ('X', 'Y')]
+    day = review.select({'disagreements': [], 'unmapped': u}, {}, date(2026, 12, 3), review.read_missing(path))
+    assert [x['guide_id'] for x in day['unmapped']] == ['Y']
+    mapped = {'f': {'mapped': {}, 'unmapped': {'X': 'Canal X'}, 'closed': {}}}
+    assert review.published_missing(mapped, 'now', path)['channels'][0]['name'] == 'Canal X'
+    mapped['f']['unmapped'] = {}                                         # added to the registry, then mapped
+    assert review.published_missing(mapped, 'now', path)['channels'] == []
+
+
+def test_offset_unalias_and_missing_commands(tmp_path, monkeypatch):
+    src = tmp_path / 'sources'
+    src.mkdir()
+    (src / 'p.toml').write_text('[provider]\nname = "P"\nkind = "xmltv"\nrank = 1\n\n[[feed]]\nid = "p-fr"\n'
+                                'url = "https://x/fr.xml"\ncountries = ["fr"]\n\n[[feed]]\nid = "p-be"\n'
+                                'url = "https://x/be.xml"\ncountries = ["be"]\n', encoding='utf-8')
+    assert cli.main(['--sources', str(src), 'offset', 'p-fr', '1', '--reason', 'France 2 news at 18:00']) == 0
+    feeds = {f.id: f for f in cli.sources.load(src)}
+    assert (feeds['p-fr'].time_offset, feeds['p-be'].time_offset) == (1.0, 0.0)
+    assert cli.main(['--sources', str(src), 'offset', 'p-fr', '0']) == 0
+    assert cli.sources.load(src)[0].time_offset == 0.0
+    aliases = tmp_path / 'aliases.csv'
+    aliases.write_text('source,guide_id,channel\na,x,ch_fr2\nb,y,none\n', encoding='utf-8')
+    monkeypatch.setattr(mapping, 'ALIASES', aliases)
+    assert cli.main(['unalias', 'a', 'x']) == 0 and cli.main(['unalias', 'a', 'x']) == 1
+    assert aliases.read_text(encoding='utf-8') == 'source,guide_id,channel\nb,y,none\n'
+    monkeypatch.setattr(review, 'MISSING', tmp_path / 'missing.csv')
+    assert cli.main(['missing', 'a', 'Z', '--name', 'Canal Z', '--country', 'fr']) == 0
+    assert review.read_missing()[0]['name'] == 'Canal Z'

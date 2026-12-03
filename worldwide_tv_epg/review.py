@@ -1,22 +1,28 @@
-"""Daily review of the mapping by Claude (.github/workflows/review.yml), without anyone after it.
+"""Daily review of the guides by Claude (.github/workflows/review.yml), with nobody after it.
 
 Each pass (`epg run`) writes the cases to review in `review/review.json` (an artifact of the run, never published):
 
+- **failed**: feeds that could not be read (download refused, file moved, grabber failed);
+- **shifts**: feeds whose programmes are a whole number of hours apart from the other feeds on most of the channels
+  they share (a wrong time offset of the whole feed: `time_offset` of the feed);
 - **disagreements**: two feeds of one channel that disagree (pipeline/consistency.py), with the title on air in each
   every hour: one of them is mapped to the wrong channel, gives another edition, or has a time offset;
+- **dead aliases**: aliases of mapping/aliases.csv to a channel that is no longer active in the registry;
 - **unmapped**: guide channels with a real guide (MIN_TITLES titles at least in the coming HOURS) mapped to nothing,
-  that look like one or a few registry channels (CANDIDATES): an alias may be missing;
-- **closed**: guide channels with a real guide that stand for a channel the registry says is closed (also published
-  in mapping.json, where worldwide-tv-logos/database checks the channel's status).
+  with the registry channels of similar names (candidates, maybe none);
+- **closed**: guide channels with a real guide that stand for a channel the registry says is closed (published in
+  mapping.json, where worldwide-tv-logos/database checks the channel's status).
 
 `epg review` picks the day's cases (LIMITS, the target countries first: PRIORITY), leaving out the ones dismissed
-less than KEEP_DAYS ago (`mapping/reviewed.csv`), and writes them for Claude (temp/review/summary.md). Claude settles
-each one with `epg alias` (mapping/aliases.csv), `epg title` (rules/normalize.toml) or `epg dismiss` (nothing to
-change, or not provable: the case comes back after KEEP_DAYS), then `epg verdict`."""
+less than KEEP_DAYS ago (mapping/reviewed.csv) and the channels already reported missing (mapping/missing.csv), and
+writes them for Claude (temp/review/summary.md). Claude settles each one with `epg alias`, `epg unalias`,
+`epg offset`, `epg title`, `epg missing` (a channel to add to the registry: published in missing.json, where
+database adds it) or `epg dismiss` (nothing to change, or not provable: back after KEEP_DAYS), then `epg verdict`."""
 import csv
 import json
 import re
 import unicodedata
+from collections import Counter
 from datetime import date, datetime, timedelta
 from difflib import SequenceMatcher
 from pathlib import Path
@@ -27,22 +33,26 @@ from worldwide_tv_epg.pipeline.mapping import _PREFIX, ROOT, Registry
 from worldwide_tv_epg.pipeline.normalize import NO_RULES, Rules
 
 REVIEWED = ROOT / 'mapping' / 'reviewed.csv'
+MISSING = ROOT / 'mapping' / 'missing.csv'
+MISSING_FIELDS = ['feed', 'guide_id', 'name', 'country', 'website', 'date']
 HOURS = 48              # window looked at, from now
 TABLE_HOURS = 24        # hours shown for a disagreement
 SAMPLE = 8              # programmes shown for a guide channel
 KEEP_DAYS = 90          # a dismissed case comes back after this
 CANDIDATES = 0.6        # similarity of names (0-1) for a registry channel to be shown as a candidate
+SHIFT_PAIRS = 3         # a feed is suspected of a wrong offset from this many channels shifted the same way...
+SHIFT_SHARE = 0.5       # ... being at least this share of the channels it shares with other feeds
 LIMITS = {'disagreements': 30, 'unmapped': 80}
 # the countries looked at first (target countries of the applications), then every other one
 PRIORITY = ('fr', 'be', 'ch', 'lu', 'mc', 'ca', 'ma', 'dz', 'tn', 'sn', 'es', 'pt', 'it', 'de', 'at', 'nl', 'uk', 'ie',
             'us', 'ar', 'br', 'cl', 'co', 'mx', 'pe', 'uy', 'ec')
+_COMMON = {'tv', 'the', 'channel', 'de', 'la', 'le', 'les', 'el', 'and', 'plus', 'hd', 'one', 'radio', 'live'}
+
+
 def plain(name: str) -> str:
     """A name in lower-case ASCII words."""
     s = unicodedata.normalize('NFKD', name or '').encode('ascii', 'ignore').decode().lower()
     return ' '.join(re.findall(r'[a-z0-9]+', s.replace('&', ' and ').replace('+', ' plus ')))
-
-
-_COMMON = {'tv', 'the', 'channel', 'de', 'la', 'le', 'les', 'el', 'and', 'plus', 'hd', 'one', 'radio', 'live'}
 
 
 def ahead(progs: list[Programme], now: datetime, rules: Rules = NO_RULES, hours: int = HOURS) -> list[Programme]:
@@ -106,11 +116,44 @@ def _on_air_table(chosen: list[Programme], other: list[Programme], now: datetime
     return rows
 
 
+def shifted_feeds(pairs: list, names: dict[str, str]) -> list[dict]:
+    """Feeds that are a whole number of hours apart from the other feeds on most of the channels they share. A pair
+    shifted by h says: the other feed is h hours early, or the chosen one h hours late."""
+    shared: Counter = Counter()
+    shifted: dict[tuple[str, int], list[str]] = {}
+    against: dict[tuple[str, int], set[str]] = {}
+    for p in pairs:
+        shared[p.chosen] += 1
+        shared[p.other] += 1
+        if p.shift:
+            for fid, hours, other in ((p.other, p.shift, p.chosen), (p.chosen, -p.shift, p.other)):
+                shifted.setdefault((fid, hours), []).append(p.channel)
+                against.setdefault((fid, hours), set()).add(other)
+    found = {k: v for k, v in shifted.items() if len(v) >= SHIFT_PAIRS and len(v) >= SHIFT_SHARE * shared[k[0]]}
+    out = []
+    for (fid, hours), channels in found.items():
+        # each shifted pair flags both feeds: the wrong one is shifted against more feeds than the ones it is
+        # shifted against (epgshare01-fr against xmltvfr and iptv-epg-fr, xmltvfr against epgshare01-fr only)
+        rivals = [len(against.get((o, -hours), ())) for o in against[(fid, hours)] if (o, -hours) in found]
+        if rivals and all(r > len(against[(fid, hours)]) for r in rivals):
+            continue
+        out.append({'key': f's:{fid}:{hours:+d}', 'feed': fid, 'hours': hours, 'shifted': len(channels),
+                    'shared': shared[fid], 'against': sorted(against[(fid, hours)]),
+                    'channels': sorted(names.get(c, c) for c in channels)[:20]})
+    return sorted(out, key=lambda s: (-s['shifted'], s['feed']))
+
+
 def collect(reg: Registry, guides: list[tuple], mapped: dict, candidates: dict, pairs: list, now: datetime,
-            rules: Rules = NO_RULES) -> dict:
+            rules: Rules = NO_RULES, status: dict | None = None, feeds: list | None = None) -> dict:
     """The cases of a pass (review.json). `guides`: [(feed, normalised Guide)], `mapped`: feed id -> feed_mapping(),
-    `candidates`: Merged.candidates, `pairs`: consistency.check(). The `closed` entries of `mapped` without a real
-    guide are removed (they are published)."""
+    `candidates`: Merged.candidates, `pairs`: consistency.check(), `status`: feed id -> state of the pass, `feeds`:
+    every feed. The `closed` entries of `mapped` without a real guide are removed (they are published)."""
+    by_id = {f.id: f for f in feeds or []}
+    failed = [{'key': f'f:{fid}', 'feed': fid, 'error': s.get('error', ''),
+               'provider': by_id[fid].provider if fid in by_id else s.get('provider', ''),
+               'url': by_id[fid].url if fid in by_id else '',
+               'grabbed': by_id[fid].grabbed if fid in by_id else False}
+              for fid, s in (status or {}).items() if not s.get('ok')]
     ids: dict[tuple[str, str], list[str]] = {}
     for fid, m in mapped.items():
         for gid, (cid, how) in m['mapped'].items():
@@ -126,6 +169,9 @@ def collect(reg: Registry, guides: list[tuple], mapped: dict, candidates: dict, 
             'country': c.get('country', ''), 'chosen_ids': ids.get((p.chosen, p.channel), []),
             'other_ids': ids.get((p.other, p.channel), []),
             'table': _on_air_table(progs[p.chosen], progs[p.other], now, rules)})
+    dead = [{'key': f'a:{s}:{g}', 'source': s, 'guide_id': g, 'channel': cid,
+             'state': f'closed ({reg.closed[cid].get("name", "")})' if cid in reg.closed else 'not in the registry'}
+            for s, g, cid in reg.dead_aliases]
     names = Names(reg)
     unmapped, closed = [], []
     for feed, guide in guides:
@@ -145,49 +191,86 @@ def collect(reg: Registry, guides: list[tuple], mapped: dict, candidates: dict, 
             progs = guide.programmes.get(gid, [])
             if gid in m['closed'] or not real(progs, now, rules):
                 continue
-            found = names.candidates(name or gid.rsplit('.', 1)[0], feed.countries)
-            if found:
-                unmapped.append({'key': f'u:{feed.id}:{gid}', 'feed': feed.id, 'guide_id': gid, 'name': name,
-                                 'countries': list(feed.countries), 'programmes': _sample(progs, now, rules),
-                                 'candidates': found})
-    return {'generated': now.isoformat(), 'disagreements': disagreements, 'unmapped': unmapped, 'closed': closed}
+            unmapped.append({'key': f'u:{feed.id}:{gid}', 'feed': feed.id, 'guide_id': gid, 'name': name,
+                             'countries': list(feed.countries), 'programmes': _sample(progs, now, rules),
+                             'candidates': names.candidates(name or gid.rsplit('.', 1)[0], feed.countries)})
+    channel_names = {cid: c.get('name', cid) for cid, c in reg.channels.items()}
+    return {'generated': now.isoformat(), 'failed': failed, 'shifts': shifted_feeds(pairs, channel_names),
+            'disagreements': disagreements, 'dead': dead, 'unmapped': unmapped, 'closed': closed}
 
 
 # --- decisions -----------------------------------------------------------------------------------------------------
 
-def read_reviewed(path: Path | None = None) -> dict[str, dict]:
-    path = path or REVIEWED
+def _read_csv(path: Path) -> list[dict]:
     if not path.is_file():
-        return {}
+        return []
     with path.open(encoding='utf-8', newline='') as f:
-        return {r['key']: r for r in csv.DictReader(f)}
+        return list(csv.DictReader(f))
+
+
+def _write_csv(path: Path, fields: list[str], rows: list[dict]) -> None:
+    with path.open('w', encoding='utf-8', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=fields, lineterminator='\n')
+        w.writeheader()
+        w.writerows(rows)
+
+
+def read_reviewed(path: Path | None = None) -> dict[str, dict]:
+    return {r['key']: r for r in _read_csv(path or REVIEWED)}
 
 
 def dismiss(key: str, reason: str, today: date, path: Path | None = None) -> None:
     path = path or REVIEWED
     rows = read_reviewed(path)
     rows[key] = {'key': key, 'reason': reason.strip(), 'date': today.isoformat()}
-    with path.open('w', encoding='utf-8', newline='') as f:
-        w = csv.DictWriter(f, fieldnames=['key', 'reason', 'date'], lineterminator='\n')
-        w.writeheader()
-        w.writerows(sorted(rows.values(), key=lambda r: r['key']))
+    _write_csv(path, ['key', 'reason', 'date'], sorted(rows.values(), key=lambda r: r['key']))
+
+
+def read_missing(path: Path | None = None) -> list[dict]:
+    return _read_csv(path or MISSING)
+
+
+def add_missing(row: dict, path: Path | None = None) -> None:
+    """A guide channel of a channel that is not in the registry yet (checked on the web): database adds it."""
+    path = path or MISSING
+    rows = {(r['feed'], r['guide_id']): r for r in read_missing(path)}
+    rows[(row['feed'], row['guide_id'])] = {k: row.get(k, '') for k in MISSING_FIELDS}
+    _write_csv(path, MISSING_FIELDS, sorted(rows.values(), key=lambda r: (r['country'], r['name'], r['feed'])))
+
+
+def published_missing(mapped: dict, generated: str, path: Path | None = None) -> dict:
+    """missing.json: the channels reported missing whose guide channel still maps to nothing (once database has
+    added the channel, the next pass maps it by name and it leaves the list)."""
+    rows = [r for r in read_missing(path) if r['guide_id'] in mapped.get(r['feed'], {}).get('unmapped', {})]
+    return {'generated': generated, 'channels': rows}
 
 
 def _rank(countries) -> int:
     return min((PRIORITY.index(c) for c in countries if c in PRIORITY), default=len(PRIORITY))
 
 
-def select(data: dict, reviewed: dict[str, dict], today: date) -> dict:
-    """The day's cases: not dismissed in the last KEEP_DAYS, the target countries first, LIMITS of each kind."""
+def select(data: dict, reviewed: dict[str, dict], today: date, missing: list[dict] = ()) -> dict:
+    """The day's cases: not dismissed in the last KEEP_DAYS nor reported missing, the target countries first, the
+    unmapped guide channels with candidates before the others, LIMITS of disagreements and unmapped channels."""
+    reported = {f'u:{r["feed"]}:{r["guide_id"]}' for r in missing}
+
     def fresh(case):
         r = reviewed.get(case['key'])
-        return r is None or date.fromisoformat(r['date']) < today - timedelta(days=KEEP_DAYS)
+        return case['key'] not in reported and (r is None or date.fromisoformat(r['date']) < today - timedelta(
+            days=KEEP_DAYS))
     dis = sorted(filter(fresh, data['disagreements']), key=lambda d: (_rank([d['country']]), d['share']))
     unm = sorted(filter(fresh, data['unmapped']),
-                 key=lambda u: (_rank(u['countries']), -u['candidates'][0]['score'], u['feed'], u['guide_id']))
-    return {'disagreements': dis[:LIMITS['disagreements']], 'unmapped': unm[:LIMITS['unmapped']],
+                 key=lambda u: (_rank(u['countries']), not u['candidates'],
+                                -(u['candidates'][0]['score'] if u['candidates'] else 0), u['feed'], u['guide_id']))
+    return {'failed': list(filter(fresh, data.get('failed', []))),
+            'shifts': list(filter(fresh, data.get('shifts', []))), 'dead': list(filter(fresh, data.get('dead', []))),
+            'disagreements': dis[:LIMITS['disagreements']], 'unmapped': unm[:LIMITS['unmapped']],
             'left': {'disagreements': max(0, len(dis) - LIMITS['disagreements']),
                      'unmapped': max(0, len(unm) - LIMITS['unmapped'])}}
+
+
+def count(day: dict) -> int:
+    return sum(len(day[k]) for k in ('failed', 'shifts', 'dead', 'disagreements', 'unmapped'))
 
 
 def _cell(text: str) -> str:
@@ -195,10 +278,24 @@ def _cell(text: str) -> str:
 
 
 def summary(day: dict) -> str:
-    """The day's cases in Markdown, for Claude and for the pull request."""
-    out = ['# Mapping review', '',
-           f'{len(day["disagreements"])} disagreements and {len(day["unmapped"])} unmapped guide channels to review'
-           f' (left for the next days: {day["left"]["disagreements"]} and {day["left"]["unmapped"]}).']
+    """The day's cases in Markdown, for Claude."""
+    out = ['# Guide review', '',
+           f'{len(day["failed"])} failed feeds, {len(day["shifts"])} feeds with a suspected offset, '
+           f'{len(day["disagreements"])} disagreements, {len(day["dead"])} dead aliases and {len(day["unmapped"])} '
+           f'unmapped guide channels to review (left for the next days: {day["left"]["disagreements"]} '
+           f'disagreements and {day["left"]["unmapped"]} unmapped guide channels).']
+    if day['failed']:
+        out += ['', '## Failed feeds', '']
+    for i, f in enumerate(day['failed'], 1):
+        where = 'grabbed by the iptv-org/epg grabber' if f['grabbed'] else f'downloaded from {f["url"]}'
+        out += [f'### F{i}. `{f["feed"]}` (sources/{f["provider"]}.toml)', '', f'- key `{f["key"]}`, {where}',
+                f'- error: {f["error"]}', '']
+    if day['shifts']:
+        out += ['', '## Feeds with a suspected time offset', '']
+    for i, s in enumerate(day['shifts'], 1):
+        out += [f'### S{i}. `{s["feed"]}`: {s["hours"]:+d} h on {s["shifted"]} of the {s["shared"]} channels it shares',
+                '', f'- key `{s["key"]}`: its times agree with the other feeds once {s["hours"]:+d} h is added to them',
+                '- channels: ' + ', '.join(s['channels']), '']
     if day['disagreements']:
         out += ['', '## Disagreements', '']
     for i, d in enumerate(day['disagreements'], 1):
@@ -211,13 +308,16 @@ def summary(day: dict) -> str:
                 f'| UTC | {d["chosen"]} | {d["other"]} |', '|---|---|---|']
         out += [f'| {t} | {_cell(a)} | {_cell(b)} |' for t, a, b in d['table']]
         out.append('')
+    if day['dead']:
+        out += ['', '## Dead aliases', '']
+    for i, a in enumerate(day['dead'], 1):
+        out += [f'- A{i}. key `{a["key"]}`: `{a["source"]}` `{a["guide_id"]}` -> `{a["channel"]}`, {a["state"]}']
     if day['unmapped']:
         out += ['', '## Unmapped guide channels', '']
     for i, u in enumerate(day['unmapped'], 1):
+        cands = ', '.join(f'`{c["channel"]}` {c["name"]} ({c["country"]}, {c["score"]})' for c in u['candidates'])
         out += [f'### U{i}. `{u["guide_id"]}` "{u["name"]}" in `{u["feed"]}` ({", ".join(u["countries"])})', '',
-                f'- key `{u["key"]}`',
-                '- candidates: ' + ', '.join(f'`{c["channel"]}` {c["name"]} ({c["country"]}, {c["score"]})'
-                                             for c in u['candidates']),
+                f'- key `{u["key"]}`', '- candidates: ' + (cands or 'none (`epg find` to look further)'),
                 '- programmes: ' + '; '.join(f'{t} {_cell(x)}' for t, x in u['programmes']), '']
     return '\n'.join(out) + '\n'
 
