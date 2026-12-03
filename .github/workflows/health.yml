@@ -1,23 +1,43 @@
 name: health
-# Every day: what needs a maintainer (a workflow whose last run failed, guides not published for too long, a pull
-# request of the bot left open), in one issue labelled `health`, closed when all is clear. GitHub sends a
-# notification for that issue: nothing else has to be watched. See .github/scripts/health.py.
+# Every day: what went wrong (a workflow whose last run failed, guides not published for 8 hours, a feed that
+# failed, a pull request of the bot left open), listed by .github/scripts/health.py, then fixed by Claude in the same run (CLAUDE.md, "Health
+# check"): nobody is waited for. One issue labelled `health` keeps the last list and what Claude did; it is closed
+# when all is clear.
 on:
   workflow_dispatch:
   schedule:
     - cron: '30 8 * * *'
 permissions:
-  actions: read
-  contents: read
+  actions: write               # runs a failed workflow again, starts a workflow
+  contents: write              # a fix of the code, on a branch
   issues: write
-  pull-requests: read
+  pull-requests: write
+  id-token: write
 concurrency: health
 jobs:
   health:
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
+      HAS_CLAUDE: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v7
-      - run: python3 .github/scripts/health.py
+      - uses: astral-sh/setup-uv@v10.3.3
+      - run: uv sync
+      - id: check
+        run: python3 .github/scripts/health.py
+      - name: fixed by Claude
+        if: steps.check.outputs.problems != '0' && env.HAS_CLAUDE == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            You keep ${{ github.repository }} running with nobody after you, following CLAUDE.md ("Health check").
+            The problems found today are in temp/health.md. Fix every one of them, then write what you did, one
+            line per problem, as a comment on the issue labelled `health`
+            (`gh issue list --label health --state open`).
+          claude_args: |
+            --max-turns 120
+            --allowedTools "Read,Edit,Write,Glob,Grep,WebFetch,WebSearch,Bash(gh run view:*),Bash(gh run list:*),Bash(gh run rerun:*),Bash(gh workflow run:*),Bash(gh pr view:*),Bash(gh pr list:*),Bash(gh pr diff:*),Bash(gh pr close:*),Bash(gh pr edit:*),Bash(gh pr create:*),Bash(gh pr checks:*),Bash(gh pr merge:*),Bash(gh issue view:*),Bash(gh issue list:*),Bash(gh issue comment:*),Bash(gh issue edit:*),Bash(gh issue close:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git switch:*),Bash(git add:*),Bash(git commit:*),Bash(git push:*),Bash(uv run pytest:*),Bash(uv run ruff:*),Bash(uv run epg:*)"

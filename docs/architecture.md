@@ -86,18 +86,17 @@ and channels already reported missing left out). Claude checks them on the web a
 it) or `epg dismiss` (`mapping/reviewed.csv`). The change is merged when Claude says ready, the tests pass and the
 check.yml passes on its branch (started by the review: a pull request of the workflow starts no workflow); the next pass uses it. Nobody reviews after Claude.
 
-## Running on time and watching (`run.yml`, `health.yml`, `claude.yml`)
+## Running on time and watching (`clock.yml`, `health.yml`, `claude.yml`)
 
-GitHub delays or drops scheduled runs when it is busy (one or two passes a day were measured instead of four).
-So each pass, once published, starts the timer `next.yml`, which waits until 6 hours after the publication and
-starts `run.yml` by `workflow_dispatch` (such a start is not dropped). The hourly schedule of `run.yml` is only a
-fallback if that chain breaks. A start by the timer or the schedule runs a pass only when the last publication
-(`generated` of `status.json`) is 5.5 hours old; a start by hand always runs one. `health.yml` opens (or closes) every day one issue
-labelled `health` when a workflow failed, the guides were not published for 8 hours, a feed failed or a pull request
-of the bot is left open. `claude.yml`: a maintainer writes `@claude` in an issue or a pull request.
-
-Nothing is committed: each deployment replaces the previous site and the archives are the daily releases, so the
-repository holds only the code.
+GitHub delays or drops scheduled runs when it is busy (one or two passes a day were measured instead of four). The
+`clock` workflow (`.github/scripts/clock.py`, `.github/clock.json`) starts every workflow that did not start since its
+last slot (a pass every 6 hours, the review at 02:50, the health check at 08:30) by `workflow_dispatch`, which is not
+dropped, then waits until the next slot and starts itself again; one clock at a time, its hourly schedule restarts
+the chain if it broke, and each workflow keeps a schedule as a fallback. A start by the clock or the schedule runs a
+pass only when the last publication (`generated` of `status.json`) is 5.5 hours old; a start by hand always runs one.
+`health.yml` lists every day what went wrong (a workflow failed, guides not published for 8 hours, a feed failed, a
+pull request of the bot left open) and has Claude fix it in the same run; one issue labelled `health` keeps what it
+did. `claude.yml`: a maintainer writes `@claude` in an issue or a pull request.
 
 ## Code
 

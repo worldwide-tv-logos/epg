@@ -1,21 +1,25 @@
-"""Health check (workflow `health`, every day): what needs a maintainer, in one issue labelled `health`.
+"""Health check (workflow `health`, every day): what went wrong, for Claude to fix it in the same workflow.
 
 - the last run on main of a workflow failed (in the last eight days);
-- the guides were last published more than STALE hours ago (status.json on GitHub Pages);
-- a pull request labelled `needs:maintainer`, or opened by the bot more than seven days ago and still open;
-- an issue labelled `needs:maintainer`.
+- the guides were last published more than STALE hours ago, or a feed failed (status.json);
+- a pull request of the bot still open after two days, or labelled review:redo for more than a day (redo.sh did not
+  manage to do it again), or labelled needs:maintainer (an old label);
+- an issue labelled needs:maintainer (an old label).
 
-Something found: the issue is opened, or updated. Nothing: it is closed. Uses the GitHub CLI (GH_TOKEN) only.
+The list is written to temp/health.md (and the number to the workflow output `problems`); one issue labelled
+`health` keeps the last list and what Claude did, and is closed when all is clear. Uses the GitHub CLI (GH_TOKEN).
 """
 from __future__ import annotations
 
 import datetime
 import json
+import os
 import subprocess
 import sys
 import urllib.request
+from pathlib import Path
 
-TITLE = 'Health check: a maintainer is needed'
+TITLE = 'Health check'
 LABEL = 'health'
 IGNORED = {'pages-build-deployment'}
 STATUS_URL = 'https://worldwide-tv-logos.github.io/epg/status.json'
@@ -61,20 +65,27 @@ def problems(now: datetime.datetime) -> list[str]:
     for p in json.loads(gh('pr', 'list', '--state', 'open', '--limit', '100', '--json',
                            'number,title,labels,author,createdAt,url')):
         labels = {x['name'] for x in p['labels']}
+        days = ago(p['createdAt'], now)
         if 'needs:maintainer' in labels:
-            out.append(f'- pull request #{p["number"]} waits for a maintainer: {p["title"]}')
-        elif p['author'].get('login', '').startswith(('github-actions', 'app/github-actions')) \
-                and ago(p['createdAt'], now) > 7:
-            out.append(f'- pull request #{p["number"]} open for {ago(p["createdAt"], now):.0f} days: {p["title"]}')
+            out.append(f'- pull request #{p["number"]} labelled needs:maintainer (old label): {p["title"]}')
+        elif 'review:redo' in labels and days > 1:
+            out.append(f'- pull request #{p["number"]} labelled review:redo for {days:.0f} days: {p["title"]}')
+        elif p['author'].get('login', '').startswith(('github-actions', 'app/github-actions')) and days > 2:
+            out.append(f'- pull request #{p["number"]} of the bot open for {days:.0f} days: {p["title"]}')
     for i in json.loads(gh('issue', 'list', '--state', 'open', '--label', 'needs:maintainer', '--limit', '100',
                            '--json', 'number,title')):
-        out.append(f'- issue #{i["number"]} waits for a maintainer: {i["title"]}')
+        out.append(f'- issue #{i["number"]} labelled needs:maintainer (old label): {i["title"]}')
     return out
 
 
 def main() -> int:
     now = datetime.datetime.now(datetime.UTC)
     found = problems(now)
+    Path('temp').mkdir(exist_ok=True)
+    Path('temp/health.md').write_text('\n'.join(found) + '\n', encoding='utf-8')
+    if os.environ.get('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
+            f.write(f'problems={len(found)}\n')
     issues = json.loads(gh('issue', 'list', '--state', 'open', '--label', LABEL, '--limit', '5', '--json', 'number'))
     number = issues[0]['number'] if issues else None
     if not found:
@@ -82,14 +93,18 @@ def main() -> int:
             gh('issue', 'close', str(number), '--comment', f'All clear on {now:%Y-%m-%d}: closed.')
         print('all clear')
         return 0
-    body = (f'Checked on {now:%Y-%m-%d %H:%M} UTC by the `health` workflow (updated every day, closed when all is '
-            'clear).\n\n' + '\n'.join(found) + '\n')
+    body = (f'Checked on {now:%Y-%m-%d %H:%M} UTC by the `health` workflow (every day; Claude fixes what is listed in '
+            'the same run and comments here; closed when all is clear).\n\n' + '\n'.join(found) + '\n')
     if number:
         gh('issue', 'edit', str(number), '--body', body)
     else:
         subprocess.run(['gh', 'label', 'create', LABEL, '--color', 'd93f0b', '--description',
-                        'something needs a maintainer'], capture_output=True, check=False)
-        gh('issue', 'create', '--title', TITLE, '--label', LABEL, '--body', body)
+                        'something went wrong: fixed by Claude in the health workflow'],
+                       capture_output=True, check=False)
+        number = gh('issue', 'create', '--title', TITLE, '--label', LABEL, '--body', body).strip().rsplit('/', 1)[-1]
+    if os.environ.get('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
+            f.write(f'issue={number}\n')
     print('\n'.join(found))
     return 0
 

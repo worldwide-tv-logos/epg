@@ -1,0 +1,27 @@
+name: clock
+# Starts the workflows that are due (.github/clock.json), then waits until the next one is due and starts itself
+# again (.github/scripts/clock.py): GitHub drops or delays scheduled runs, not starts by workflow_dispatch. One
+# clock at a time: a start while another one runs does nothing. The hourly schedule starts the chain again only if
+# it broke; each workflow keeps its own schedule as a fallback.
+on:
+  workflow_dispatch:
+    inputs:
+      previous:
+        description: 'the clock run that started this one (set by the clock itself)'
+        required: false
+  schedule:
+    - cron: '7 * * * *'
+permissions:
+  actions: write
+  contents: read
+jobs:
+  clock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      CLOCK_PREVIOUS: ${{ inputs.previous }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 .github/scripts/clock.py
