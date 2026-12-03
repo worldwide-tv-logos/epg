@@ -4,7 +4,8 @@ TV guides (EPG) aggregated from public XMLTV sources and channel websites, publi
 [worldwide-tv-logos](https://github.com/worldwide-tv-logos/database): one ID per channel gives both its logo and
 its guide.
 
-Updated every 6 hours, from 7 days ago to 7 days ahead.
+Updated every 6 hours, from 7 days ago to 7 days ahead. Browse the guide of each channel on the
+[website](https://website-theta-topaz-e8s557dw3w.vercel.app) (search a channel, open its page; the page of a country links its files for every day).
 
 ## Files
 
@@ -19,7 +20,7 @@ One XMLTV guide and one JSON guide per country and per UTC day, with the same co
 | `missing.json` | channels that a guide gives and that are not in the registry yet (checked by Claude), for `database` to add |
 | `status.json` | state of each source at the last run (what its normalisation changed), feeds that disagree on a channel (`consistency`) |
 
-Base URL: `https://worldwide-tv-logos.github.io/epg/` (a single public domain later), from 7 days ago to 7 days
+Base URL: `https://worldwide-tv-logos.github.io/epg/`, from 7 days ago to 7 days
 ahead. The [releases](https://github.com/worldwide-tv-logos/epg/releases) keep 30 days: one release per day
 (`2026-11-25`), with `<country>.xml.gz` and `<country>.json.gz`.
 
