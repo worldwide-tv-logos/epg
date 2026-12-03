@@ -45,6 +45,15 @@ def test_a_workflow_is_due_when_it_did_not_start_since_its_last_slot():
     assert not clock.due(hunt, [run('2026-12-03T03:16:00', 'harvest')], NOW)      # a run before run-name was set
 
 
+def test_a_running_workflow_is_never_started_again_and_a_publication_has_an_age():
+    daily = {'daily': '03:00'}
+    waiting = dict(run('2026-12-03T17:47:00'), status='pending')
+    assert not clock.due(daily, [waiting, run('2026-12-01T03:00:00')], NOW)       # it would cancel the waiting run
+    passes = {'every_hours': 1, 'at': '00:17', 'older_than': {'url': 'x', 'hours': 5.5}}
+    assert clock.due(passes, [run('2026-12-03T16:00:00')], NOW, age=lambda url, now: 6.1)
+    assert not clock.due(passes, [], NOW, age=lambda url, now: 1.7)
+
+
 def test_one_clock_at_a_time():
     runs = [{'status': 'in_progress', 'databaseId': 1}, {'status': 'in_progress', 'databaseId': 2},
             {'status': 'completed', 'databaseId': 3}]

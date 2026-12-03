@@ -90,7 +90,7 @@ check.yml passes on its branch (started by the review: a pull request of the wor
 
 GitHub delays or drops scheduled runs when it is busy (one or two passes a day were measured instead of four). The
 `clock` workflow (`.github/scripts/clock.py`, `.github/clock.json`) starts every workflow that did not start since its
-last slot (a pass every 6 hours, the review at 02:50, the health check at 08:30) by `workflow_dispatch`, which is not
+last slot (a pass as soon as the last publication is 5.5 hours old, checked every hour; the review at 02:50; the health check at 08:30) by `workflow_dispatch`, which is not
 dropped, then waits until the next slot and starts itself again; one clock at a time, its hourly schedule restarts
 the chain if it broke, and each workflow keeps a schedule as a fallback. A start by the clock or the schedule runs a
 pass only when the last publication (`generated` of `status.json`) is 5.5 hours old; a start by hand always runs one.
