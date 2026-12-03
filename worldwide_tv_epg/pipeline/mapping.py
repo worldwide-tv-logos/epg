@@ -68,6 +68,24 @@ class Registry:
     by_bare: dict[tuple[str, str], set[str]] = field(default_factory=dict)   # (country, bare main name key)
     by_other: dict[tuple[str, str], set[str]] = field(default_factory=dict)  # (country, other name key)
     dead_aliases: list[tuple[str, str, str]] = field(default_factory=list)   # aliases to no active channel
+    # closed channels of the registry, found only by a sure way (alias, iptv-org ID, main name): a guide channel that
+    # still has programmes for one of them is reported (mapping.json `closed`), the registry may be wrong
+    closed: dict[str, dict] = field(default_factory=dict)
+    closed_by_key: dict[tuple[str, str], set[str]] = field(default_factory=dict)  # ('', iptv id) or (country, name)
+    closed_aliases: dict[tuple[str, str], str] = field(default_factory=dict)
+
+    def closed_match(self, source: str, guide_id: str, names: list[str], countries: tuple[str, ...]) -> str | None:
+        """The closed channel a guide channel mapped to nothing stands for, when only one is found."""
+        if found := self.closed_aliases.get((source, guide_id)):
+            return found
+        ids = (self.closed_by_key.get(('', guide_id.lower()), set())
+               | self.closed_by_key.get(('', _MAIN_FEED.sub('', guide_id).lower()), set()))
+        if not ids:
+            for n in names:
+                k = match_key(_PREFIX.sub('', n), keep_quality=True)
+                for cc in countries:
+                    ids |= self.closed_by_key.get((cc, k), set()) if k else set()
+        return next(iter(ids)) if len(ids) == 1 else None
 
     def how(self, source: str, guide_id: str, names: list[str], countries: tuple[str, ...]) -> tuple[str, str] | None:
         """(channel, how it was found) for a guide channel, or None."""
@@ -98,14 +116,18 @@ class Registry:
 
 def feed_mapping(reg: Registry, feed, guide) -> dict:
     """The mapping of every guide channel of a feed, as published (mapping.json): {mapped: {guide ID: [channel, how]},
-    unmapped: {guide ID: name}}."""
-    out: dict = {'mapped': {}, 'unmapped': {}}
+    unmapped: {guide ID: name}, closed: {guide ID: closed channel}} (`closed`: unmapped guide channels that stand
+    for a closed channel of the registry)."""
+    out: dict = {'mapped': {}, 'unmapped': {}, 'closed': {}}
     for gid in sorted(guide.programmes):
         names = guide.names.get(gid, [])
         if found := reg.how(feed.id, gid, names, feed.countries):
             out['mapped'][gid] = list(found)
         else:
             out['unmapped'][gid] = names[0] if names else ''
+            if reg.aliases.get((feed.id, gid)) != NONE and (cid := reg.closed_match(feed.id, gid, names,
+                                                                                    feed.countries)):
+                out['closed'][gid] = cid
     return out
 
 
@@ -121,7 +143,14 @@ def build(channels_json: dict, aliases: list[tuple[str, str, str]] = ()) -> Regi
     by_name: dict[tuple[str, str], set[str]] = defaultdict(set)
     by_bare: dict[tuple[str, str], set[str]] = defaultdict(set)
     by_other: dict[tuple[str, str], set[str]] = defaultdict(set)
+    closed_by_key: dict[tuple[str, str], set[str]] = defaultdict(set)
     for c in every.values():
+        if c.get('status') == 'closed':
+            reg.closed[c['id']] = c
+            for ident in c.get('iptv_ids') or ([c['iptv']] if c.get('iptv') else []):
+                closed_by_key[('', ident.lower())].add(c['id'])
+            if k := match_key(c.get('name', ''), keep_quality=True):
+                closed_by_key[(c.get('country', ''), k)].add(c['id'])
         if c.get('status') != 'active':
             continue
         reg.channels[c['id']] = c
@@ -140,6 +169,7 @@ def build(channels_json: dict, aliases: list[tuple[str, str, str]] = ()) -> Regi
                 by_other[(cc, k)].add(c['id'])
     reg.by_iptv = {k: next(iter(v)) for k, v in by_iptv.items() if len(v) == 1}
     reg.by_name, reg.by_bare, reg.by_other = dict(by_name), dict(by_bare), dict(by_other)
+    reg.closed_by_key = dict(closed_by_key)
     for source, guide_id, cid in aliases:
         seen = set()
         while cid in every and every[cid].get('status') == 'merged' and every[cid].get('parent') and cid not in seen:
@@ -149,6 +179,8 @@ def build(channels_json: dict, aliases: list[tuple[str, str, str]] = ()) -> Regi
             reg.aliases[(source, guide_id)] = cid
         else:
             reg.dead_aliases.append((source, guide_id, cid))
+            if cid in reg.closed:
+                reg.closed_aliases[(source, guide_id)] = cid
     return reg
 
 

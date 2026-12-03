@@ -46,8 +46,14 @@ jobs:
           done < grabs.txt
       - name: guides already published for the window (past days, and a source that fails keeps its channels)
         run: bash .github/scripts/releases.sh download archive "$(date -u -d '-7 days' +%F)" "$(date -u -d '+7 days' +%F)"
-      - run: uv run epg run --grabbed grabbed --archive archive --releases releases --out public
+      - run: uv run epg run --grabbed grabbed --archive archive --releases releases --out public --review review
       - run: uv run epg check --out public
+      - name: cases for the daily review by Claude (review.yml), never published
+        uses: actions/upload-artifact@v4
+        with:
+          name: review
+          path: review/review.json
+          retention-days: 3
       - name: daily releases (new or changed country guides), releases older than 30 days deleted
         run: bash .github/scripts/releases.sh upload releases archive 30
       - uses: actions/upload-pages-artifact@v5

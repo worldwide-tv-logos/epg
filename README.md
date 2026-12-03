@@ -15,7 +15,7 @@ One XMLTV guide and one JSON guide per country and per UTC day, with the same co
 | `<country>/<YYYY-MM-DD>.xml.gz` | XMLTV guide of a country for one day (e.g. `fr/2026-11-25.xml.gz`), for IPTV players |
 | `<country>/<YYYY-MM-DD>.json` | the same guide in JSON, for applications |
 | `index.json` | countries, days and channels published, and the source chosen for each channel |
-| `mapping.json` | every guide channel of every source: the registry channel it maps to and how (alias, iptv-org ID, name), or nothing |
+| `mapping.json` | every guide channel of every source: the registry channel it maps to and how (alias, iptv-org ID, name), or nothing; `closed`: guide channels with a real guide that stand for a channel the registry says is closed |
 | `status.json` | state of each source at the last run (what its normalisation changed), feeds that disagree on a channel (`consistency`) |
 
 Base URL: `https://worldwide-tv-logos.github.io/epg/` (a single public domain later), from 7 days ago to 7 days

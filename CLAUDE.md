@@ -22,3 +22,39 @@ are in English.
   `uv run epg run --cache cache` and the channels read, mapped and chosen per feed (`status.json`) in the
   description; for a code change that should not change the output, a replay on the same `--cache` folder before
   and after, files compared.
+
+## Daily review of the mapping (autonomous)
+
+`.github/workflows/review.yml` gives you every day the cases of the last pass (`worldwide_tv_epg/review.py`):
+`temp/review/summary.md`. Nobody reviews after you: what you decide is merged. Settle **every** case, then finish
+with exactly one `uv run epg verdict ready "<report>"`.
+
+Your tools:
+
+- `uv run epg find <name or ID> [--country cc]`: registry channels (ID, name, country, status, iptv-org IDs,
+  editions). Use only channel IDs given by the summary or by `find`, never one you made up.
+- `uv run epg alias <feed> <guide ID> <channel ID>`: the guide channel is this registry channel;
+  `uv run epg alias <feed> <guide ID> none`: it is no channel of ours, or its guide is wrong (another channel's
+  programmes, a time offset, a filler): it maps to nothing and another feed is chosen for the channel.
+- `uv run epg title no_guide "<title>" --reason "<where seen>"`: a title that only says the source has no guide
+  ("No Data", "Programme non communiqué"); `off_air` for one that says the channel is off air. Never a real
+  programme's title.
+- `uv run epg dismiss <key> --reason "<why>"`: nothing to change (both feeds right), or not provable: the case
+  comes back in 90 days. A doubt is dismissed as `doubt: <what could not be checked>`, never guessed.
+
+**Disagreements** (two feeds of one channel, the title on air in each, every hour, UTC). Find which feed is wrong:
+the channel's own schedule on the web (its website, or a TV listings site of its country) for a few of the hours
+shown, converted to UTC. Then fix the wrong feed's guide ID (listed with how it was mapped): an alias to the channel
+whose programmes it really gives (another channel, another edition: `find`), or `none` (time offset, filler, no
+channel of ours). Both right (a regional edition, live sport rescheduled in one source only): dismiss. A whole-hour
+shift is a wrong time offset in that feed: `none` on it when the other feed covers the channel.
+
+**Unmapped guide channels** (a real guide, mapped to nothing, with candidates of similar names). Alias it only when
+sure: same channel, same country edition (a feed serving several countries, such as xmltvfr for fr, be, ch and ca,
+gives the edition of its main country unless its ID or programmes say otherwise), programmes that fit the channel
+(checked on the web when the name alone is not enough). A timeshift ("+1") is never its channel; a quality version
+(HD, 4K) is. Not one of the candidates nor any channel `find` gives (not in the registry), or several possible:
+dismiss with the reason (`not in the registry`, `doubt: ...`).
+
+The report of the verdict lists every case with its decision and its proof (one short line each, the page that
+showed it). Use `hold` only if the change itself is broken.

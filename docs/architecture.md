@@ -60,7 +60,23 @@ channel's name all day) gives no verdict. A pair is a **disagreement** when:
   registry) or gives another edition (UHD, another country's).
 
 Disagreements are listed in `status.json` (`consistency`) and in the summary of `epg check`. They never fail a
-pass: the fix is a guide alias in `database` or a correction in a provider file.
+pass: the fix is an alias in `mapping/aliases.csv` or a correction in a provider file.
+
+## Daily review by Claude (`review.py`, `.github/workflows/review.yml`)
+
+Each pass also writes the cases to review (`review/review.json`, an artifact of the run, never published):
+
+- the **disagreements** above, with the title on air in each feed every hour;
+- the **unmapped** guide channels with a real guide (three titles at least in the coming 48 hours) whose name looks
+  like registry channels of the feed's countries (the candidates);
+- the guide channels with a real guide that stand for a channel the registry says is **closed** (by a dead alias,
+  an iptv-org ID or the main name): also published in `mapping.json` (`closed` of each feed), where `database`
+  checks the channel's status.
+
+Once a day, `review.yml` gives Claude the day's share (`epg review`: 30 disagreements and 80 unmapped channels at
+most, the target countries first, cases dismissed less than 90 days ago left out: `mapping/reviewed.csv`). Claude
+checks them on the web and settles each one with `epg alias`, `epg title` or `epg dismiss` (CLAUDE.md); the change is
+merged when Claude says ready and the tests pass, and the next pass uses it. Nobody reviews after Claude.
 
 Nothing is committed: each deployment replaces the previous site and the archives are the daily releases, so the
 repository holds only the code.
@@ -76,7 +92,8 @@ repository holds only the code.
 | `sources/fixes.py` | corrections declared for a provider (time offset) |
 | `sources/__init__.py` | readers by kind (`READERS`), `read(feed, raw)` |
 | `pipeline/normalize.py` | the same normalisation of every feed (titles without a guide, duplicates, overlaps) |
-| `mapping/aliases.csv` | guide aliases: source, guide ID, channel ID |
+| `mapping/aliases.csv` | guide aliases: source, guide ID, channel ID (or `none`) |
+| `mapping/reviewed.csv` | cases of the daily review dismissed (nothing to change, or not provable), with the reason |
 | `pipeline/mapping.py` | channels and guide IDs of the registry, mapping of a guide channel |
 | `pipeline/merge.py` | one guide per channel, channels mapped and chosen per feed, every feed of a channel |
 | `pipeline/consistency.py` | feeds that disagree on a channel (wrong mapping, other edition, time offset) |
@@ -84,7 +101,8 @@ repository holds only the code.
 | `publish/xmltv.py`, `publish/guide_json.py` | writers of a guide |
 | `publish/files.py` | guides per country and per day (site and releases), `index.json` |
 | `checks.py` | checks of a published folder, report of the disagreements |
-| `cli.py` | `epg sources`, `epg grabs` (feeds of the grabbers, for the workflow), `epg run`, `epg check` |
+| `review.py` | cases of the daily review by Claude, the day's share, dismissed cases |
+| `cli.py` | `epg sources`, `epg grabs` (feeds of the grabbers, for the workflow), `epg run`, `epg check`; the reviewer's commands `epg review`, `find`, `alias`, `dismiss`, `title`, `verdict` |
 
 Tests follow the same split (`tests/test_<module>.py`); `tests/fixtures/` holds a small real extract of each
 provider's file.
