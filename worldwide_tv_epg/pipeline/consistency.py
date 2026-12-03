@@ -11,14 +11,15 @@ Two kinds of disagreement:
   (the UHD feed, another country's).
 
 Nothing is decided here: disagreements are reported (status.json, `epg check`) and fixed in the registry or in the
-provider file. A feed without a real guide in the window (fewer than MIN_TITLES titles: "No Data", "Programmvorschau",
-the channel's name all day) gives no verdict."""
+provider file. Off-air programmes are not compared (the feeds are normalised before: normalize.py). A feed without
+a real guide in the window (fewer than MIN_TITLES titles: the channel's name all day) gives no verdict."""
 import re
 import unicodedata
 from dataclasses import asdict, dataclass, replace
 from datetime import datetime, timedelta
 
 from worldwide_tv_epg.model import Programme
+from worldwide_tv_epg.pipeline.normalize import NO_RULES, Rules
 
 HOURS = 48                          # compared window, from now
 STEP = timedelta(minutes=30)
@@ -33,10 +34,6 @@ SHIFTS = (1, -1, 2, -2)             # hours added to the other feed's times (tit
 SHIFT_AGREE = 0.8                   # agreement once shifted over this share: a time offset (the best shift)
 
 _WORD = re.compile(r'[a-z0-9]+')
-# titles that say there is no guide: such programmes are not compared
-_FILLER = re.compile(r'^\W*(no data|no information|no programme information|channel off ?air|off ?air|sign off'
-                     r'|to be announced|tba|programme not available|program not available|this is .+|closedown)\W*$',
-                     re.I)
 
 
 @dataclass(frozen=True)
@@ -80,10 +77,10 @@ def same_slot(p: Programme, q: Programme) -> bool:
     return p.start.minute % 30 != 0 or p.stop - p.start not in (timedelta(minutes=30), timedelta(minutes=60))
 
 
-def window(progs: list[Programme], start: datetime, end: datetime) -> list[Programme]:
-    """The programmes (sorted) that may be on air in [start - TOLERANCE, end], fillers left out."""
+def window(progs: list[Programme], start: datetime, end: datetime, rules: Rules = NO_RULES) -> list[Programme]:
+    """The programmes (sorted) that may be on air in [start - TOLERANCE, end], off-air ones left out."""
     a, b = start - TOLERANCE - timedelta(hours=12), end + TOLERANCE
-    return [p for p in progs if a <= p.start <= b and not _FILLER.match(p.title or '')]
+    return [p for p in progs if a <= p.start <= b and not rules.is_off_air(p.title)]
 
 
 def on_air(progs: list[Programme], t: datetime) -> Programme | None:
@@ -110,12 +107,12 @@ def shifted(progs: list[Programme], hours: int) -> list[Programme]:
 
 
 def compare(chosen: list[Programme], other: list[Programme], now: datetime, hours: int = HOURS,
-            slots: bool = True) -> tuple[int, int]:
+            slots: bool = True, rules: Rules = NO_RULES) -> tuple[int, int]:
     """(times where the titles agree, times compared): only times where both feeds have a programme. `slots`:
     the same distinctive slot also agrees."""
     agree = samples = 0
     t, end = now, now + timedelta(hours=hours)
-    chosen, other = window(chosen, now, end), window(other, now, end)
+    chosen, other = window(chosen, now, end, rules), window(other, now, end, rules)
     if min(len({p.title for p in chosen}), len({p.title for p in other})) < MIN_TITLES:
         return 0, 0
     while t < end:
@@ -130,15 +127,15 @@ def compare(chosen: list[Programme], other: list[Programme], now: datetime, hour
 
 
 def pair(cid: str, main: str, fid: str, chosen: list[Programme], other: list[Programme], now: datetime,
-         hours: int = HOURS) -> Pair | None:
-    agree, samples = compare(chosen, other, now, hours)
+         hours: int = HOURS, rules: Rules = NO_RULES) -> Pair | None:
+    agree, samples = compare(chosen, other, now, hours, rules=rules)
     if samples < MIN_SAMPLES:
         return None
     out = Pair(cid, main, fid, agree, samples)
     if out.share < SHIFT_CHECK:
         best, shift = SHIFT_AGREE, 0
         for h in SHIFTS:
-            a, n = compare(chosen, shifted(other, h), now, hours, slots=False)
+            a, n = compare(chosen, shifted(other, h), now, hours, slots=False, rules=rules)
             if n >= MIN_SAMPLES and a / n > best:
                 best, shift = a / n, h
         if shift:
@@ -147,7 +144,7 @@ def pair(cid: str, main: str, fid: str, chosen: list[Programme], other: list[Pro
 
 
 def check(candidates: dict[str, dict[str, list[Programme]]], chosen: dict[str, str], now: datetime,
-          hours: int = HOURS) -> list[Pair]:
+          hours: int = HOURS, rules: Rules = NO_RULES) -> list[Pair]:
     """The chosen feed of every channel given by several feeds, compared with each other feed (pairs with enough
     compared times)."""
     pairs = []
@@ -156,6 +153,6 @@ def check(candidates: dict[str, dict[str, list[Programme]]], chosen: dict[str, s
         if main is None or len(feeds) < 2:
             continue
         for fid, progs in feeds.items():
-            if fid != main and (p := pair(cid, main, fid, feeds[main], progs, now, hours)):
+            if fid != main and (p := pair(cid, main, fid, feeds[main], progs, now, hours, rules)):
                 pairs.append(p)
     return pairs

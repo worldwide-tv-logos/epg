@@ -1,0 +1,48 @@
+# Titles read by the normalisation of every feed (worldwide_tv_epg/pipeline/normalize.py), in any language.
+# A title matches when it is the same once lower-cased, accents and anything but letters and digits removed
+# ("*** Keine Informationen vorhanden ***" and "keine informationen vorhanden" are the same title).
+# Found in the feeds: titles given to many channels or for whole days, that say nothing about the programme.
+
+# The source has no guide for the time: the programme is removed (a gap is truer than a placeholder, and another
+# feed of the channel can then be chosen).
+no_guide = [
+    "No Data",
+    "No information",
+    "No programme information",
+    "No program available",
+    "No programme available",
+    "To Be Announced",
+    "TBA",
+    "No Event Today",
+    "No Game Today",
+    "No Match Today",
+    "No Fixtures Today",
+    "Channel No Longer Available",
+    "Canal no disponible",
+    "Programmvorschau",
+    "*** Keine Informationen vorhanden ***",
+    "myTeamTV: Momentan kein Programm",
+    "Aktuell keine UHD-Sendung im Programm",
+    "Aucune diffusion n'est prévue pour le moment",
+    "Geen uitzending op dit ogenblik",
+    "Brak danych",
+]
+
+# The channel is off air: the programme is kept (it is true), but covers no hours when the feed of a channel is
+# chosen and is not compared between feeds.
+off_air = [
+    "Off Air",
+    "Channel Off Air",
+    "Sign Off",
+    "Signing Off",
+    "Closedown",
+    "Sendepause",
+    "Sendepause(lang=)",
+    "Sendeschluss",
+    "Fin des programmes",
+    "Fin des émissions",
+    "Interruption des programmes",
+    "Geen uitzending",
+    "Sem Emissão",
+    "Fora de Horas",
+]
