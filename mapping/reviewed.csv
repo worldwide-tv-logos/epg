@@ -26,6 +26,8 @@ d:ch_pq84fpnhnj:xmltvfr:blue-ch,same programmes Thu 14-23 UTC in both feeds; the
 d:ch_pq84fpnhnj:xmltvfr:epgshare01-ch,same programmes Thu 14-23 UTC in both feeds; they only differ in the night loop,2026-12-03
 d:ch_pq84fpnhnj:xmltvfr:iptv-epg-ch,same programmes Thu 14-23 UTC in both feeds; they only differ in the night loop,2026-12-03
 d:ch_qj6pbas0cq:iptv-epg-uk:epgshare01-uk,doubt: both plausible Food Network schedules; not checked,2026-12-03
+d:ch_tt9qvy1qcq:epgshare01-us:iptv-epg-us,"both right: same Estrella News programming where both have it (24 horas, Alarma TV); Pluto feed only has gaps and a filler title",2026-12-03
+d:ch_v8r33eerr6:iptv-epg-es:epgshare01-fr,"doubt: epgshare01-fr shows Canal Sur main-channel programmes, iptv-epg-es shows thematic ones; could not confirm which is Andalucía Televisión's schedule on the web",2026-12-03
 d:ch_xkzytra6ch:xmltvfr:iptv-epg-ch,"doubt: feeds differ (channel-name-like titles in iptv-epg-ch), not checked on the web",2026-12-03
 d:ch_z7vw05c4qh:iptv-epg-es:epgshare01-es,"doubt: same AMC Living titles, epgshare01-es 2 h apart; no current listing found on the web to tell which is right",2026-12-03
 u:epgshare01-fr:ATV.Avrupa.fr,doubt: ATV Avrupa is a separate edition of ATV (tr); not checked,2026-12-03
@@ -38,8 +40,14 @@ u:epgshare01-fr:Boomerang.+1.fr,timeshift (+1) is never its channel,2026-12-03
 u:epgshare01-fr:CANAL+.UHD.HDR.fr,doubt: not one of the candidates; simulcast of Canal+ but no proof the registry Canal+ is the same,2026-12-03
 u:epgshare01-fr:CHERIFLA.TV.fr,"doubt: small channel, not in registry nor checked on the web",2026-12-03
 u:epgshare01-fr:CNN.International.fr,not in the registry as a fr edition (find gives only us editions); candidates are other channels,2026-12-03
+u:epgshare01-fr:CRTV.fr,"doubt: Cameroon channel CRTV, not in registry search; not checked on the web",2026-12-03
 u:epgshare01-fr:Canal.21.fr,not in the registry (no French Canal 21 from find; candidates are other channels),2026-12-03
+u:epgshare01-fr:Canal2.fr,doubt: no registry candidate; not checked,2026-12-03
 u:epgshare01-fr:Discovery.Investigation.fr,doubt: no Investigation Discovery for fr in registry; candidates TLC/Discovery wrong,2026-12-03
+u:epgshare01-fr:DocuBox.HD.fr,doubt: no registry candidate; not checked,2026-12-03
+u:epgshare01-fr:Drive.in.movie.channel.fr,doubt: no registry candidate; not checked,2026-12-03
+u:epgshare01-fr:FashionBox.HD.fr,doubt: no registry candidate; not checked,2026-12-03
+u:epgshare01-fr:FilmBox.Arthouse.fr,doubt: no registry candidate; not checked,2026-12-03
 u:epgshare01-fr:France.2..fr,"doubt: deliberate none in aliases.csv for epgshare01-fr main channels, covered by other feeds; the two IDs of this name differ by 1 h, not checkable on the web",2026-12-03
 u:epgshare01-fr:France.2.fr,"doubt: deliberate none in aliases.csv for epgshare01-fr main channels, covered by other feeds; the two IDs of this name differ by 1 h, not checkable on the web",2026-12-03
 u:epgshare01-fr:France.3..fr,"doubt: deliberate none in aliases.csv for epgshare01-fr main channels, covered by other feeds; the two IDs of this name differ by 1 h, not checkable on the web",2026-12-03
@@ -50,17 +58,76 @@ u:epgshare01-fr:France.5..fr,"doubt: deliberate none in aliases.csv for epgshare
 u:epgshare01-fr:France.5.fr,"doubt: deliberate none in aliases.csv for epgshare01-fr main channels, covered by other feeds; the two IDs of this name differ by 1 h, not checkable on the web",2026-12-03
 u:epgshare01-fr:France.TV.Docs.fr,"doubt: France TV Docs not in registry (candidates wrong), not checked on the web",2026-12-03
 u:epgshare01-fr:France.info.fr,"doubt: deliberate none in aliases.csv for epgshare01-fr main channels, covered by iptv-epg-fr alias; IDs of this name differ by 1 h, not checkable on the web",2026-12-03
+u:epgshare01-fr:KANAL.7.AVRUPA.fr,doubt: no registry candidate; not checked,2026-12-03
+u:epgshare01-fr:La.1ère.fr,doubt: several La 1ère regional channels possible,2026-12-03
+u:epgshare01-fr:Lang.Lab.fr,doubt: no registry candidate; not checked,2026-12-03
+u:epgshare01-fr:Lingo.Toons.fr,doubt: no registry candidate; not checked,2026-12-03
+u:epgshare01-fr:Lucky.Jack.fr,doubt: no registry candidate; not checked,2026-12-03
+u:epgshare01-fr:Luxe.TV.fr,doubt: no registry candidate; not checked,2026-12-03
+u:epgshare01-fr:Maboke.TV.fr,doubt: no registry candidate; not checked,2026-12-03
+u:epgshare01-fr:N-TV.fr,doubt: no registry candidate; not checked,2026-12-03
+u:epgshare01-fr:NCI.fr,doubt: no registry candidate; not checked,2026-12-03
+u:epgshare01-fr:NHK.World.Premium.fr,doubt: no registry candidate; not checked,2026-12-03
+u:epgshare01-fr:NTD.fr,doubt: no registry candidate; not checked,2026-12-03
 u:epgshare01-fr:Nickelodeon+1.fr,"timeshift +1, never its channel",2026-12-03
+u:epgshare01-fr:ON.TV.fr,"filler: only 'ON TV' titles, no real programmes",2026-12-03
+u:epgshare01-fr:ORTM.fr,doubt: no registry candidate; not checked,2026-12-03
+u:epgshare01-fr:Phoenix.CNE.fr,doubt: no registry candidate; not checked,2026-12-03
+u:epgshare01-fr:Pulaagu.fr,doubt: no registry candidate; not checked,2026-12-03
+u:epgshare01-fr:RAI.STORIA.fr,doubt: no registry candidate; not checked,2026-12-03
+u:epgshare01-fr:RTPI.fr,doubt: no registry candidate; not checked,2026-12-03
+u:epgshare01-fr:RTS.1.fr,doubt: Senegal vs Swiss RTS 1 not checked,2026-12-03
+u:epgshare01-fr:Rai.Italia.fr,doubt: not checked,2026-12-03
+u:epgshare01-fr:SUNU.YEUF.fr,doubt: no registry candidate; not checked,2026-12-03
+u:epgshare01-fr:Super.RTL.fr,doubt: French-language feed of Super RTL; edition not checked,2026-12-03
+u:epgshare01-fr:TEST2.fr,doubt: not checked,2026-12-03
+u:epgshare01-fr:TGCOM24.fr,doubt: no registry candidate; not checked,2026-12-03
+u:epgshare01-fr:TV.MONACO.fr,doubt: no registry candidate; not checked,2026-12-03
+u:epgshare01-fr:TV.RENNES.35.fr,doubt: no registry candidate; not checked,2026-12-03
+u:epgshare01-fr:TVE.fr,doubt: several TVE channels possible,2026-12-03
+u:epgshare01-fr:TVG.EUROPA.fr,doubt: not checked,2026-12-03
+u:epgshare01-fr:TVMonaco.fr,doubt: no registry candidate; not checked,2026-12-03
+u:epgshare01-fr:TinyTeen.fr,doubt: no registry candidate; not checked,2026-12-03
+u:epgshare01-fr:Téléfilms.Romance.24/24.fr,doubt: no registry candidate; not checked,2026-12-03
+u:epgshare01-fr:VIA.Mirabelle.fr,doubt: no registry candidate; not checked,2026-12-03
+u:epgshare01-fr:VOX.fr,doubt: not checked,2026-12-03
+u:epgshare01-fr:Val.de.Loire.TV.fr,doubt: no registry candidate; not checked,2026-12-03
 u:epgshare01-fr:Vox.Africa.fr,doubt: Vox Africa only a uk channel in registry; edition not checked,2026-12-03
 u:epgshare01-fr:franceinfo:.fr,"doubt: deliberate none in aliases.csv for epgshare01-fr main channels, covered by iptv-epg-fr alias; IDs of this name differ by 1 h, not checkable on the web",2026-12-03
+u:epgshare01-fr:france·tv.slash.fr,doubt: no registry candidate; not checked,2026-12-03
+u:epgshare01-fr:i24.News.Anglais.fr,doubt: several i24NEWS English editions,2026-12-03
+u:iptv-epg-fr:24HTVE.fr,doubt: no registry candidate; not checked,2026-12-03
+u:iptv-epg-fr:2MMaroc.fr,doubt: no registry candidate; not checked,2026-12-03
+u:iptv-epg-fr:2STV.fr,doubt: no registry candidate; not checked,2026-12-03
+u:iptv-epg-fr:ABOLATV.fr,doubt: no registry candidate; not checked,2026-12-03
 u:iptv-epg-fr:AlJazeeraEnglish.fr,doubt: only registry entry is a be edition without iptv-org ID,2026-12-03
+u:iptv-epg-fr:AutoPlusTV.fr,doubt: no registry candidate; not checked,2026-12-03
+u:iptv-epg-fr:BBCWorldNews.fr,doubt: no registry channel found by find,2026-12-03
+u:iptv-epg-fr:BEINMOVIES.fr,"doubt: Turkish programmes, edition not checked",2026-12-03
+u:iptv-epg-fr:BloombergPAN-European.fr,doubt: no registry candidate for the pan-European edition,2026-12-03
 u:iptv-epg-fr:Boomerang+1.fr,timeshift (+1) is never its channel,2026-12-03
 u:iptv-epg-fr:CNNInternational.fr,not in the registry as a fr edition (find gives only us editions); candidates are other channels,2026-12-03
+u:iptv-epg-fr:CRTV.fr,doubt: no registry candidate; not checked,2026-12-03
 u:iptv-epg-fr:CSTARHITS.fr,doubt: named C-STAR HITS but programmes are Europe 2 Pop TV ones; unclear,2026-12-03
+u:iptv-epg-fr:Canal2.fr,doubt: no registry candidate; not checked,2026-12-03
 u:iptv-epg-fr:Canal21.fr,not in the registry (no French Canal 21 from find; candidates are other channels),2026-12-03
 u:iptv-epg-fr:FranceTVDocs.fr,"doubt: France TV Docs not in registry (candidates wrong), not checked on the web",2026-12-03
+u:iptv-epg-fr:Ginx.fr,doubt: no registry candidate; not checked,2026-12-03
 u:iptv-epg-fr:I24NEWSENGLISH.fr,doubt: registry only has i24NEWS English World (il); not proven same,2026-12-03
+u:iptv-epg-fr:IDF1.fr,doubt: no registry candidate; not checked,2026-12-03
+u:iptv-epg-fr:KANAL7AVRUPA.fr,doubt: no registry candidate; not checked,2026-12-03
+u:iptv-epg-fr:LuckyJack.fr,doubt: no registry candidate; not checked,2026-12-03
+u:iptv-epg-fr:LuxeTV.fr,doubt: no registry candidate; not checked,2026-12-03
+u:iptv-epg-fr:N-TV.fr,doubt: no registry candidate; not checked,2026-12-03
+u:iptv-epg-fr:NTD.fr,doubt: no registry candidate; not checked,2026-12-03
 u:iptv-epg-fr:Nickelodeon+1.fr,"timeshift +1, never its channel",2026-12-03
+u:iptv-epg-fr:ORTM.fr,doubt: no registry candidate; not checked,2026-12-03
+u:iptv-epg-fr:PhoenixCNE.fr,doubt: no registry candidate; not checked,2026-12-03
+u:iptv-epg-fr:RAISTORIA.fr,doubt: no registry candidate; not checked,2026-12-03
+u:iptv-epg-fr:RTPI.fr,doubt: no registry candidate; not checked,2026-12-03
+u:iptv-epg-fr:RTS1.fr,doubt: Senegal vs Swiss RTS 1 not checked,2026-12-03
+u:iptv-epg-fr:STINGRAYCLASSICA.fr,doubt: no matching registry channel via find,2026-12-03
+u:iptv-epg-fr:StingrayDjazz.fr,doubt: no matching registry channel via find,2026-12-03
 u:iptv-epg-fr:VoxAfrica.fr,doubt: Vox Africa only a uk channel in registry; edition not checked,2026-12-03
 u:xmltvfr:AntenneReunionRadio.fr,"radio programmes, the registry channel is the TV Antenne Reunion",2026-12-03
 u:xmltvfr:BBlack.fr,"doubt: several Bblack! channels possible, none proven",2026-12-03
@@ -75,6 +142,7 @@ u:xmltvfr:CinePlusFrisson.ch,doubt: .ch ID but no ch edition; fr and be editions
 u:xmltvfr:CinePlusPremier.ch,"doubt: guide named OCS (Suisse); Cine+ Premier exists only for fr and be, only candidate M6 is wrong",2026-12-03
 u:xmltvfr:Classica.fr,"doubt: Dutch-language programmes, candidate Stingray Classica is a ca edition",2026-12-03
 u:xmltvfr:DisneyJunior.be,doubt: registry marks Disney Jr. fr closed yet the feed has programmes; no be channel; database to revisit,2026-12-03
+u:xmltvfr:DisneyJunior.fr,doubt: registry has only a closed Disney Jr. fr and other-country editions; not proven,2026-12-03
 u:xmltvfr:DisneyXD.fr,"not in the registry as fr/be edition (find gives pl, us, in)",2026-12-03
 u:xmltvfr:EurosportInternational1.fr,doubt: French programmes may be Eurosport 1 France but guide says International 1; not checked,2026-12-03
 u:xmltvfr:FranceTVDocs.fr,"doubt: France TV Docs not in registry (candidates wrong), not checked on the web",2026-12-03
