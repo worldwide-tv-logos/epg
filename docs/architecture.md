@@ -84,7 +84,7 @@ and channels already reported missing left out). Claude checks them on the web a
 (`rules/normalize.toml`), a fix of a feed's address (`sources/`), `epg missing` (a real channel not in the registry:
 `mapping/missing.csv`, published in `missing.json` while its guide channel maps to nothing, where `database` adds
 it) or `epg dismiss` (`mapping/reviewed.csv`). The change is merged when Claude says ready, the tests pass and the
-checks of the pull request pass; the next pass uses it. Nobody reviews after Claude.
+check.yml passes on its branch (started by the review: a pull request of the workflow starts no workflow); the next pass uses it. Nobody reviews after Claude.
 
 ## Running on time and watching (`run.yml`, `health.yml`, `claude.yml`)
 

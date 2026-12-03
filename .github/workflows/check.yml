@@ -1,7 +1,10 @@
+# A pull request opened by a workflow starts no workflow: the daily review starts this one on its branch
+# (workflow_dispatch) and merges only when it passes.
 name: check
 on:
   push:
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
