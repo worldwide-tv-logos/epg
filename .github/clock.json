@@ -1,5 +1,6 @@
 [
-  {"workflow": "run.yml", "every_hours": 6, "at": "00:17", "inputs": {"due_only": "true"}},
+  {"workflow": "run.yml", "every_hours": 1, "at": "00:17", "inputs": {"due_only": "true"},
+   "older_than": {"url": "https://worldwide-tv-logos.github.io/epg/status.json", "hours": 5.5}},
   {"workflow": "review.yml", "daily": "02:50"},
   {"workflow": "health.yml", "daily": "08:30"}
 ]

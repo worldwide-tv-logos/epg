@@ -10,10 +10,15 @@ cancelled one, by any event) is older than its last slot. Slots:
     {"workflow": "harvest.yml", "weekly": "sun 04:00", "title": "(hunt)", "inputs": {"mode": "hunt"}}
     {"workflow": "retry.yml", "every_hours": 3, "at": "00:45"}
     {"workflow": "report.yml", "monthly": "1 07:00"}
+    {"workflow": "run.yml", "every_hours": 1, "at": "00:17",
+     "older_than": {"url": "https://.../status.json", "hours": 5.5}}
 
 `title`: only the runs whose title holds it are that workflow's runs (one workflow started in several modes, its
-`run-name` saying the mode). The `schedule` of each workflow stays as a fallback, and the clock itself has an hourly
-schedule that starts it again if its chain breaks. Uses the GitHub CLI (GH_TOKEN) only.
+`run-name` saying the mode). `older_than`: due when the `generated` time of that published file is that old, checked
+at each slot (a pass 6 hours after the last publication, whatever started it). A workflow with a run still running
+or waiting is never started again (GitHub would cancel the waiting run). The `schedule` of each workflow stays as a
+fallback, and the clock itself has an hourly schedule that starts it again if its chain breaks. Uses the GitHub CLI
+(GH_TOKEN) only.
 """
 from __future__ import annotations
 
@@ -93,15 +98,36 @@ def last_start(runs: list[dict], spec: dict) -> dt.datetime | None:
     return None
 
 
-def due(spec: dict, runs: list[dict], now: dt.datetime) -> bool:
+RUNNING = ('queued', 'waiting', 'pending', 'requested', 'in_progress')
+
+
+def published_age(url: str, now: dt.datetime) -> float:
+    """Hours since the `generated` time of a published JSON file (a very large age when it cannot be read)."""
+    import urllib.request
+    try:
+        with urllib.request.urlopen(url, timeout=60) as r:
+            generated = dt.datetime.fromisoformat(json.load(r)['generated'])
+    except Exception as exc:  # noqa: BLE001 - unreadable: the workflow is started, it publishes it again
+        print(f'{url} unreadable ({exc})')
+        return 1e9
+    return (now - generated).total_seconds() / 3600
+
+
+def due(spec: dict, runs: list[dict], now: dt.datetime, age=published_age) -> bool:
+    """Due: not started since its last slot (with `older_than`, rather: what it publishes is older than that many
+    hours), and no run of that workflow still running or waiting (a second start would cancel the waiting one: GitHub
+    keeps one waiting run per concurrency group)."""
+    if any(r.get('status') in RUNNING for r in runs):
+        return False
+    if 'older_than' in spec:
+        return age(spec['older_than']['url'], now) >= spec['older_than']['hours']
     started = last_start(runs, spec)
     return started is None or started < last_slot(spec, now)
 
 
 def alive(runs: list[dict], me: str, previous: str) -> list[dict]:
     """The other clocks running or about to run (the one that started this one aside: it is ending)."""
-    return [r for r in runs if r['status'] in ('queued', 'waiting', 'pending', 'requested', 'in_progress')
-            and str(r['databaseId']) not in (me, previous)]
+    return [r for r in runs if r['status'] in RUNNING and str(r['databaseId']) not in (me, previous)]
 
 
 def main() -> int:
