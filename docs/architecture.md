@@ -66,17 +66,33 @@ pass: the fix is an alias in `mapping/aliases.csv` or a correction in a provider
 
 Each pass also writes the cases to review (`review/review.json`, an artifact of the run, never published):
 
+- the **failed** feeds (download refused, file moved, grabber failed);
+- the feeds with a suspected **time offset**: a whole number of hours apart from the other feeds on most of the
+  channels they share, and shifted against more feeds than the feeds they are shifted against;
 - the **disagreements** above, with the title on air in each feed every hour;
-- the **unmapped** guide channels with a real guide (three titles at least in the coming 48 hours) whose name looks
-  like registry channels of the feed's countries (the candidates);
+- the **dead aliases** (to a channel no longer active);
+- the **unmapped** guide channels with a real guide (three titles at least in the coming 48 hours), with the registry
+  channels of similar names in the feed's countries (the candidates, maybe none);
 - the guide channels with a real guide that stand for a channel the registry says is **closed** (by a dead alias,
-  an iptv-org ID or the main name): also published in `mapping.json` (`closed` of each feed), where `database`
-  checks the channel's status.
+  an iptv-org ID or the main name): published in `mapping.json` (`closed` of each feed), where `database` checks the
+  channel's status.
 
-Once a day, `review.yml` gives Claude the day's share (`epg review`: 30 disagreements and 80 unmapped channels at
-most, the target countries first, cases dismissed less than 90 days ago left out: `mapping/reviewed.csv`). Claude
-checks them on the web and settles each one with `epg alias`, `epg title` or `epg dismiss` (CLAUDE.md); the change is
-merged when Claude says ready and the tests pass, and the next pass uses it. Nobody reviews after Claude.
+Once a day, `review.yml` gives Claude the day's share (`epg review`: every failed feed, offset and dead alias, 30
+disagreements and 80 unmapped channels at most, the target countries first, cases dismissed less than 90 days ago
+and channels already reported missing left out). Claude checks them on the web and settles each one (CLAUDE.md):
+`epg alias` / `unalias` (`mapping/aliases.csv`), `epg offset` (`time_offset` of a feed), `epg title`
+(`rules/normalize.toml`), a fix of a feed's address (`sources/`), `epg missing` (a real channel not in the registry:
+`mapping/missing.csv`, published in `missing.json` while its guide channel maps to nothing, where `database` adds
+it) or `epg dismiss` (`mapping/reviewed.csv`). The change is merged when Claude says ready, the tests pass and the
+checks of the pull request pass; the next pass uses it. Nobody reviews after Claude.
+
+## Running on time and watching (`run.yml`, `health.yml`, `claude.yml`)
+
+GitHub delays or drops scheduled runs when it is busy (one or two passes a day were measured instead of four).
+`run.yml` is therefore started every hour, and a pass runs only when the last publication (`generated` of
+`status.json`) is 5.5 hours old: a dropped start costs an hour. `health.yml` opens (or closes) every day one issue
+labelled `health` when a workflow failed, the guides were not published for 8 hours, a feed failed or a pull request
+of the bot is left open. `claude.yml`: a maintainer writes `@claude` in an issue or a pull request.
 
 Nothing is committed: each deployment replaces the previous site and the archives are the daily releases, so the
 repository holds only the code.

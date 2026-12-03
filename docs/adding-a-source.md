@@ -29,7 +29,7 @@ countries = ["fr"]      # where its channels are looked for when matching by nam
 | `id` | lowercase, unique across all files; never changed once published: it is the source of its guide aliases in `mapping/aliases.csv` (its channels are also mapped by iptv-org ID and by name) |
 | `rank` | a provider that is better (longer horizon, more details) gets a smaller rank; feeds of the same rank keep the order of their file names |
 | `role` | `fallback` for a copy of another source or a source we only want when the main ones fail (it never replaces a main feed for a channel) |
-| `time_offset` | only when the times are measured wrong by a constant offset (compare with another source on the same channels) |
+| `time_offset` | only when the times are measured wrong by a constant offset (compare with another source on the same channels); in `[provider]` for every feed, or in one `[[feed]]` for that feed only |
 
 ## 2. Measure it
 

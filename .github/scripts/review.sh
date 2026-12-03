@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # The decisions of the daily review (review.yml) as a pull request, merged when the reviewer said `ready`
-# (temp/verdict.json) and the tests pass. Only mapping/ and rules/ are committed.
+# (temp/verdict.json), the tests pass here and the checks of the pull request pass. Only mapping/, rules/ and
+# sources/ are committed. Not merged: left open, with the reason, and reported by the health workflow.
 set -euo pipefail
 git config user.name 'github-actions[bot]'
 git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 
-git add mapping rules
+git add mapping rules sources
 if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
 
 state=hold
@@ -15,7 +16,7 @@ if [ -s temp/verdict.json ]; then
   report=$(python3 -c 'import json; print(json.load(open("temp/verdict.json"))["text"])')
 fi
 checks=passed
-uv run ruff check . && uv run pytest -q || { checks=failed; state=hold; }
+uv run ruff check . && uv run pytest -q && uv run epg sources > /dev/null || { checks=failed; state=hold; }
 
 day=$(date -u +%F)
 branch="review/$day"
@@ -44,6 +45,11 @@ else
   gh pr edit "$number" --body-file temp/pr-body.md > /dev/null
 fi
 echo "pull request #$number, review: $state, checks: $checks"
-if [ "$state" = ready ]; then
-  gh pr merge "$number" --squash --delete-branch
+[ "$state" = ready ] || { gh pr comment "$number" --body "Not merged: review $state, tests $checks."; exit 1; }
+# the checks of the pull request (check.yml), when GitHub starts them, must pass before the merge
+sleep 30
+if [ -n "$(gh pr checks "$number" --json name --jq '.[].name' 2>/dev/null)" ]; then
+  gh pr checks "$number" --watch --interval 15 || {
+    gh pr comment "$number" --body "Not merged: the checks of the pull request failed."; exit 1; }
 fi
+gh pr merge "$number" --squash --delete-branch

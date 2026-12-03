@@ -13,6 +13,7 @@
     url = "https://iptv-epg.org/files/epg-fr.xml.gz"
     countries = ["fr"]       # where its channels are looked for when matching by name
     language = "fr"          # optional
+    time_offset = 1          # optional: this feed's own offset (a feed of the provider whose times are wrong)
 
 A provider of kind "iptv-org" is a website read by a grabber of iptv-org/epg in the workflow: each feed gives
 `channels`, the channel list given to the grabber (`grabbers/<feed id>.channels.xml`), instead of `url`; the
@@ -96,10 +97,13 @@ def _provider(path: Path) -> list[Feed]:
         raise SourceError(f'{path.name}: time_offset must be a number of hours between -24 and 24')
     feeds = []
     for i, f in enumerate(data.get('feed', []), 1):
-        unknown = set(f) - {'id', 'url', 'channels', 'countries', 'language'}
+        unknown = set(f) - {'id', 'url', 'channels', 'countries', 'language', 'time_offset'}
         if unknown:
             raise SourceError(f'{path.name}: feed #{i}: unknown setting {sorted(unknown)}')
         fid, countries = f.get('id', ''), f.get('countries', [])
+        feed_offset = f.get('time_offset', offset)
+        if not isinstance(feed_offset, int | float) or isinstance(feed_offset, bool) or abs(feed_offset) > 24:
+            raise SourceError(f'{fid}: time_offset must be a number of hours between -24 and 24')
         if not _ID.match(fid):
             raise SourceError(f'{path.name}: feed #{i}: invalid id {fid!r}')
         url, channels = _where(fid, p['kind'], f, path.parent.parent)
@@ -107,7 +111,7 @@ def _provider(path: Path) -> list[Feed]:
             raise SourceError(f'{fid}: countries must be lowercase two-letter codes')
         feeds.append(Feed(id=fid, url=url, countries=tuple(countries),
                           language=f.get('language', p.get('language', '')), provider=key, name=p['name'],
-                          kind=p['kind'], rank=rank, role=role, time_offset=float(offset), channels=channels))
+                          kind=p['kind'], rank=rank, role=role, time_offset=float(feed_offset), channels=channels))
     if not feeds:
         raise SourceError(f'{path.name}: no feed ([[feed]])')
     return feeds

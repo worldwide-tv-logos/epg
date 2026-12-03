@@ -7,9 +7,12 @@
   check              checks on a published folder: freshness, coverage, size, state of each feed, feeds that
                      disagree on a channel
 
-Daily review of the mapping by Claude (review.py, .github/workflows/review.yml):
+Daily review of the guides by Claude (review.py, .github/workflows/review.yml):
   review             the day's cases (review.json of the last pass) -> temp/review/summary.md
   alias              set the channel of a guide channel in mapping/aliases.csv (`none`: map it to nothing)
+  unalias            remove an alias of mapping/aliases.csv
+  offset             set the time offset of a feed (sources/<provider>.toml)
+  missing            a guide channel of a channel not in the registry yet (mapping/missing.csv -> missing.json)
   dismiss            a case with nothing to change, or not provable: not proposed again for 90 days
   find               registry channels by name or ID
   title              add a title to rules/normalize.toml (`no_guide` or `off_air`)
@@ -81,10 +84,11 @@ def cmd_run(args) -> int:
     pairs = consistency.check(merged.candidates, merged.chosen, now, rules=rules)
     disagreements = [{**p.to_dict(), 'name': reg.channels[p.channel].get('name', '')} for p in pairs if p.disagrees]
     print(f'consistency: {len(pairs)} pairs of feeds compared, {len(disagreements)} disagreements')
-    cases = review.collect(reg, guides, mapped, merged.candidates, pairs, now, rules)
+    cases = review.collect(reg, guides, mapped, merged.candidates, pairs, now, rules, status, feeds)
     review.write(cases, Path(args.review))
-    print(f'review: {len(cases["disagreements"])} disagreements, {len(cases["unmapped"])} unmapped guide channels '
-          f'with a candidate, {len(cases["closed"])} guide channels of a closed channel')
+    print(f'review: {len(cases["failed"])} failed feeds, {len(cases["shifts"])} feeds shifted, '
+          f'{len(cases["disagreements"])} disagreements, {len(cases["dead"])} dead aliases, '
+          f'{len(cases["unmapped"])} unmapped guide channels, {len(cases["closed"])} of a closed channel')
 
     archive = Path(args.archive)
     archived = {day: window.read_day(archive / day.isoformat()) for day in days if (archive / day.isoformat()).is_dir()}
@@ -94,6 +98,9 @@ def cmd_run(args) -> int:
     (Path(args.out) / 'mapping.json').write_text(json.dumps({
         'generated': index['generated'], 'dead_aliases': [list(a) for a in reg.dead_aliases], 'feeds': mapped},
         ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    missing = review.published_missing(mapped, index['generated'])
+    (Path(args.out) / 'missing.json').write_text(json.dumps(missing, ensure_ascii=False, indent=1), encoding='utf-8')
+    print(f'missing: {len(missing["channels"])} channels to add to the registry')
     (Path(args.out) / 'status.json').write_text(json.dumps({
         'generated': index['generated'], 'sources': status,
         'consistency': {'compared': len(pairs), 'disagreements': disagreements}}, indent=1), encoding='utf-8')
@@ -117,11 +124,11 @@ def _registry(args) -> dict:
 
 def cmd_review(args) -> int:
     data = review.read(Path(args.data))
-    day = review.select(data, review.read_reviewed(), datetime.now(UTC).date())
+    day = review.select(data, review.read_reviewed(), datetime.now(UTC).date(), review.read_missing())
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / 'summary.md').write_text(review.summary(day), encoding='utf-8')
-    n = len(day['disagreements']) + len(day['unmapped'])
+    n = review.count(day)
     print(f'cases: {n}')
     if os.environ.get('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as fh:
@@ -144,6 +151,54 @@ def cmd_alias(args) -> int:
         w.writerows([s, g, c] for (s, g), c in sorted(rows.items()))
     name = channels.get(cid, {}).get('name', 'nothing')
     print(f'{args.source}:{args.guide_id} -> {cid} ({name})' + (f', was {before}' if before else ''))
+    return 0
+
+
+def cmd_unalias(args) -> int:
+    rows = {(s, g): c for s, g, c in mapping.read_aliases(mapping.ALIASES)}
+    if rows.pop((args.source, args.guide_id), None) is None:
+        print(f'{args.source}:{args.guide_id}: no alias', file=sys.stderr)
+        return 1
+    with mapping.ALIASES.open('w', encoding='utf-8', newline='') as f:
+        w = csv.writer(f, lineterminator='\n')
+        w.writerow(['source', 'guide_id', 'channel'])
+        w.writerows([s, g, c] for (s, g), c in sorted(rows.items()))
+    print(f'{args.source}:{args.guide_id}: alias removed')
+    return 0
+
+
+def cmd_offset(args) -> int:
+    """`time_offset` of one feed, in the [[feed]] block of its provider file."""
+    for path in sorted(Path(args.sources).glob('*.toml')):
+        text = path.read_text(encoding='utf-8')
+        m = re.search(rf'^id = "{re.escape(args.feed)}"[^\n]*\n', text, re.M)
+        if not m:
+            continue
+        end = text.find('\n[', m.end())
+        end = len(text) if end < 0 else end
+        block = text[m.end():end]
+        value = f'{args.hours:g}'
+        line = f'time_offset = {value}' + (f'          # {args.reason.strip()}' if args.reason else '') + '\n'
+        old = re.search(r'^time_offset = [^\n]*\n', block, re.M)
+        block = block[:old.start()] + line + block[old.end():] if old else line + block
+        if args.hours == 0:
+            block = block.replace(line, '')
+        path.write_text(text[:m.end()] + block + text[end:], encoding='utf-8')
+        sources.load(Path(args.sources))                # still valid
+        print(f'{args.feed}: time_offset {value} h ({path.name})')
+        return 0
+    print(f'{args.feed}: no such feed in {args.sources}', file=sys.stderr)
+    return 1
+
+
+def cmd_missing(args) -> int:
+    if not re.match(r'^[a-z]{2}$', args.country):
+        print('--country: a two-letter code', file=sys.stderr)
+        return 1
+    review.add_missing({'feed': args.feed, 'guide_id': args.guide_id, 'name': args.name.strip(),
+                        'country': args.country, 'website': args.website or '',
+                        'date': datetime.now(UTC).date().isoformat()})
+    print(f'{args.feed}:{args.guide_id}: {args.name} ({args.country}) to add to the registry')
     return 0
 
 
@@ -227,6 +282,22 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument('channel', help='registry channel ID (ch_...), or none: the guide channel maps to nothing')
     a.add_argument('--registry', default=config.REGISTRY_URL)
     a.set_defaults(func=cmd_alias)
+    u = sub.add_parser('unalias', help='remove an alias of mapping/aliases.csv')
+    u.add_argument('source')
+    u.add_argument('guide_id')
+    u.set_defaults(func=cmd_unalias)
+    o = sub.add_parser('offset', help='set the time offset of a feed, in hours (0 removes it)')
+    o.add_argument('feed')
+    o.add_argument('hours', type=float)
+    o.add_argument('--reason', default='')
+    o.set_defaults(func=cmd_offset)
+    m = sub.add_parser('missing', help='a guide channel of a channel not in the registry yet: database adds it')
+    m.add_argument('feed')
+    m.add_argument('guide_id')
+    m.add_argument('--name', required=True, help='the channel name, as the channel itself writes it')
+    m.add_argument('--country', required=True, help='two-letter code of the country it is made for')
+    m.add_argument('--website', default='', help='the channel website, when it has one')
+    m.set_defaults(func=cmd_missing)
     d = sub.add_parser('dismiss', help=f'nothing to change for a case: not proposed again for {review.KEEP_DAYS} days')
     d.add_argument('key')
     d.add_argument('--reason', required=True)

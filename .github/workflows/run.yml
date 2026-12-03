@@ -2,14 +2,45 @@
 # merged and published: one XMLTV and one JSON guide per country and per day, on GitHub Pages (J-7 to J+7) and in
 # one release per day (kept 30 days, also the archives of the past days).
 # Nothing is committed: the repository holds only the code.
+# GitHub delays or drops scheduled runs when it is busy (measured: one or two passes a day instead of four), so the
+# workflow is started every hour and a pass runs when the last publication is DUE hours old: a dropped start costs
+# an hour, not six.
 name: run
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '17 * * * *'
 concurrency: run
 jobs:
+  due:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.age.outputs.run }}
+    steps:
+      - id: age
+        env:
+          EVENT: ${{ github.event_name }}
+          DUE: '5.5'
+        run: |
+          python3 - <<'EOF'
+          import json, os, urllib.request
+          from datetime import UTC, datetime
+          run, why = True, 'started by hand'
+          if os.environ['EVENT'] == 'schedule':
+              try:
+                  with urllib.request.urlopen('https://worldwide-tv-logos.github.io/epg/status.json', timeout=60) as r:
+                      generated = datetime.fromisoformat(json.load(r)['generated'].replace('Z', '+00:00'))
+                  age = (datetime.now(UTC) - generated).total_seconds() / 3600
+                  run, why = age >= float(os.environ['DUE']), f'last publication {age:.1f} h ago'
+              except Exception as exc:
+                  why = f'last publication unknown ({exc})'
+          print(f'pass: {"yes" if run else "no"} ({why})')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write(f'run={"yes" if run else "no"}\n')
+          EOF
   build:
+    needs: due
+    if: needs.due.outputs.run == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     permissions:
