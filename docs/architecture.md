@@ -18,20 +18,26 @@ This repository never changes the registry: it reads `channels.json` and `guides
    the channel list of `grabbers/<feed id>.channels.xml`; its XMLTV file is then read like a download. Each feed is read by the reader of
    its kind, with the corrections declared for its provider (time offset). A feed that fails is skipped and
    reported; its channels keep their archived programmes.
-2. **Map** each guide channel to a registry channel: its guide ID in `guides.json` (score of at least 0.9, one best
+2. **Normalise** every feed the same way (`pipeline/normalize.py`; times are already in UTC, converted by the
+   readers): programmes whose title says the source has no guide ("No Data", "No Event Today", listed in
+   `rules/normalize.toml`, any language) are removed, and so are programmes without a title or a duration; of two
+   programmes starting at the same time the longest is kept; a programme running past the next one's start ends
+   there. Off-air programmes ("Sendepause", "Fin des programmes", also in `rules/normalize.toml`) are kept but
+   cover no hours when a feed is chosen. What was changed is counted per feed in `status.json` (`normalised`).
+3. **Map** each guide channel to a registry channel: its guide ID in `guides.json` (score of at least 0.9, one best
    channel), else its guide ID when it is the iptv-org ID of a registry channel, else a name (or alias, country
    prefix such as "UK - " dropped) unique among the registry channels of the source's countries. An ambiguous
    name maps to nothing: nothing is guessed.
-3. **Archives**: the guides already published for the window are downloaded from the daily releases (the sources
+4. **Archives**: the guides already published for the window are downloaded from the daily releases (the sources
    do not give the past days back).
-4. **Merge**, per channel: a main feed before a fallback one, then the feed covering the most hours of the next
-   7 days; ties go to the first feed (by provider rank). For each day, a channel's fresh programmes replace its archived ones; a channel missing from
+5. **Merge**, per channel: a main feed before a fallback one, then the feed covering the most hours of the next
+   7 days (off-air programmes cover none); ties go to the first feed (by provider rank). For each day, a channel's fresh programmes replace its archived ones; a channel missing from
    today's sources keeps its archived programmes (last good version).
-5. **Publish** from 7 days ago to 7 days ahead, one XMLTV guide and one JSON guide per country and per UTC day
+6. **Publish** from 7 days ago to 7 days ahead, one XMLTV guide and one JSON guide per country and per UTC day
    (`<cc>/<YYYY-MM-DD>.xml.gz`, `<cc>/<YYYY-MM-DD>.json`), `index.json`, `status.json`; **check** (channels with
    programmes today, today's file of each country, published size under the alert threshold before the 1 GB limit
    of GitHub Pages), and the **consistency** of the feeds: see below.
-6. **Release** each day (tag `<YYYY-MM-DD>`, `<cc>.xml.gz` and `<cc>.json.gz`): only the country guides that
+7. **Release** each day (tag `<YYYY-MM-DD>`, `<cc>.xml.gz` and `<cc>.json.gz`): only the country guides that
    changed are uploaded; releases older than 30 days are deleted. Then **deploy** on GitHub Pages.
 
 ## Consistency of the feeds (`pipeline/consistency.py`)
@@ -40,8 +46,8 @@ When several feeds map to one channel, the chosen feed is compared with each oth
 every 30 minutes, the title on air in the chosen feed is looked for among the other feed's titles around that time
 (20 minutes either way; words of one title within the other's, or half of them shared). The same distinctive slot
 (same start and stop, not a 30 or 60 minute slot on the hour or half hour) also agrees, as titles differ between
-languages. A feed with fewer than 3 different titles in the window ("No Data", "Programmvorschau") gives no
-verdict. A pair is a **disagreement** when:
+languages. Off-air programmes are not compared; a feed with fewer than 3 different titles in the window (the
+channel's name all day) gives no verdict. A pair is a **disagreement** when:
 
 - under 60 % agreement, its titles agree (over 80 %) once the other feed's times are moved by 1 or 2 hours: a
   time offset in one of the two feeds;
@@ -64,6 +70,7 @@ repository holds only the code.
 | `sources/xmltv.py` | reader of XMLTV files (plain, gzip, xz) |
 | `sources/fixes.py` | corrections declared for a provider (time offset) |
 | `sources/__init__.py` | readers by kind (`READERS`), `read(feed, raw)` |
+| `pipeline/normalize.py` | the same normalisation of every feed (titles without a guide, duplicates, overlaps) |
 | `pipeline/mapping.py` | channels and guide IDs of the registry, mapping of a guide channel |
 | `pipeline/merge.py` | one guide per channel, channels mapped and chosen per feed, every feed of a channel |
 | `pipeline/consistency.py` | feeds that disagree on a channel (wrong mapping, other edition, time offset) |

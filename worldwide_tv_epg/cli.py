@@ -2,7 +2,7 @@
 
   sources            list the feeds of sources/, in the order they are used
   grabs              the feeds read by an iptv-org grabber: `<feed id> <channel list>`, one per line (workflow)
-  run               one pass: download, map, merge, publish (see docs/architecture.md)
+  run                one pass: download, normalise, map, merge, publish (see docs/architecture.md)
   check              checks on a published folder: freshness, coverage, size, state of each feed, feeds that
                      disagree on a channel
 """
@@ -16,7 +16,7 @@ from pathlib import Path
 
 from worldwide_tv_epg import checks, config, sources
 from worldwide_tv_epg.net import Downloader
-from worldwide_tv_epg.pipeline import consistency, mapping, merge, window
+from worldwide_tv_epg.pipeline import consistency, mapping, merge, normalize, window
 from worldwide_tv_epg.publish import files
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -39,6 +39,7 @@ def cmd_run(args) -> int:
     now = datetime.now(UTC)
     days = window.days(now.date())
     feeds = sources.load(args.sources)
+    rules = normalize.load(Path(args.rules))
     downloader = Downloader(Path(args.cache) if args.cache else None)
     reg = mapping.load(downloader, args.registry)
     print(f'registry: {len(reg.channels)} channels, {len(reg.by_guide)} guide IDs mapped')
@@ -48,20 +49,22 @@ def cmd_run(args) -> int:
             key = f'feeds/{feed.id}'
             raw = (downloader.local(key, Path(args.grabbed) / f'{feed.id}.xml') if feed.grabbed
                    else downloader.get(key, feed.url))
-            guide = sources.read(feed, raw)
+            read = sources.read(feed, raw)
         except Exception as exc:    # a feed that fails (download, unreadable file) is skipped and reported:
             status[feed.id] = {'ok': False, 'provider': feed.provider, 'error': str(exc)[:200]}   # its channels
             print(f'{feed.id}: FAILED ({exc})')                                                  # keep their archives
             continue
+        guide, changed = normalize.guide(read, rules)
         guides.append((feed, guide))
-        status[feed.id] = {'ok': True, 'provider': feed.provider, 'channels': len(guide.programmes)}
-        print(f'{feed.id}: {len(guide.programmes)} channels')
-    merged = merge.merge(guides, reg, now)
+        status[feed.id] = {'ok': True, 'provider': feed.provider, 'channels': len(read.programmes),
+                           'normalised': dict(sorted(changed.items()))}
+        print(f'{feed.id}: {len(read.programmes)} channels' + (f', normalised {dict(changed)}' if changed else ''))
+    merged = merge.merge(guides, reg, now, rules=rules)
     chosen = Counter(merged.chosen.values())
     for fid, n in merged.mapped.items():
         status[fid].update(mapped=n, chosen=chosen[fid])
     print(f'merged: {len(merged.programmes)} registry channels with a guide')
-    pairs = consistency.check(merged.candidates, merged.chosen, now)
+    pairs = consistency.check(merged.candidates, merged.chosen, now, rules=rules)
     disagreements = [{**p.to_dict(), 'name': reg.channels[p.channel].get('name', '')} for p in pairs if p.disagrees]
     print(f'consistency: {len(pairs)} pairs of feeds compared, {len(disagreements)} disagreements')
 
@@ -90,6 +93,7 @@ def cmd_check(args) -> int:
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog='epg', description='TV guides keyed by worldwide-tv-logos channel IDs')
     p.add_argument('--sources', default=str(ROOT / 'sources'), help='folder of the provider files')
+    p.add_argument('--rules', default=str(normalize.RULES), help='titles read by the normalisation')
     sub = p.add_subparsers(dest='command', required=True)
     sub.add_parser('sources', help='list the feeds').set_defaults(func=cmd_sources)
     sub.add_parser('grabs', help='the feeds read by an iptv-org grabber').set_defaults(func=cmd_grabs)
