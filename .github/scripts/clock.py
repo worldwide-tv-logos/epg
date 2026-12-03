@@ -84,17 +84,18 @@ def next_slot(spec: dict, now: dt.datetime) -> dt.datetime:
     return now + dt.timedelta(days=31)
 
 
-def last_start(runs: list[dict], spec: dict) -> dt.datetime | None:
-    """The last start of a workflow (runs newest first, from `gh run list`), cancelled runs aside. With a `title`,
-    only the runs whose title holds it, or older runs whose title says no mode at all (before run-name was set)."""
+def mine(runs: list[dict], spec: dict) -> list[dict]:
+    """The runs of a workflow in the mode of `spec`: with a `title`, the runs whose title holds it, or older runs whose
+    title says no mode at all (before run-name was set)."""
     title = spec.get('title')
-    for r in runs:
-        if r.get('conclusion') == 'cancelled':
-            continue
-        name = r.get('displayTitle', '')
-        if title and title not in name and '(' in name:
-            continue
-        return dt.datetime.fromisoformat(r['createdAt'])
+    return [r for r in runs if not title or title in r.get('displayTitle', '') or '(' not in r.get('displayTitle', '')]
+
+
+def last_start(runs: list[dict], spec: dict) -> dt.datetime | None:
+    """The last start of a workflow in that mode (runs newest first, from `gh run list`), cancelled runs aside."""
+    for r in mine(runs, spec):
+        if r.get('conclusion') != 'cancelled':
+            return dt.datetime.fromisoformat(r['createdAt'])
     return None
 
 
@@ -117,7 +118,7 @@ def due(spec: dict, runs: list[dict], now: dt.datetime, age=published_age) -> bo
     """Due: not started since its last slot (with `older_than`, rather: what it publishes is older than that many
     hours), and no run of that workflow still running or waiting (a second start would cancel the waiting one: GitHub
     keeps one waiting run per concurrency group)."""
-    if any(r.get('status') in RUNNING for r in runs):
+    if any(r.get('status') in RUNNING for r in mine(runs, spec)):
         return False
     if 'older_than' in spec:
         return age(spec['older_than']['url'], now) >= spec['older_than']['hours']
