@@ -89,8 +89,10 @@ check.yml passes on its branch (started by the review: a pull request of the wor
 ## Running on time and watching (`run.yml`, `health.yml`, `claude.yml`)
 
 GitHub delays or drops scheduled runs when it is busy (one or two passes a day were measured instead of four).
-`run.yml` is therefore started every hour, and a pass runs only when the last publication (`generated` of
-`status.json`) is 5.5 hours old: a dropped start costs an hour. `health.yml` opens (or closes) every day one issue
+So each pass, once published, starts the timer `next.yml`, which waits until 6 hours after the publication and
+starts `run.yml` by `workflow_dispatch` (such a start is not dropped). The hourly schedule of `run.yml` is only a
+fallback if that chain breaks. A start by the timer or the schedule runs a pass only when the last publication
+(`generated` of `status.json`) is 5.5 hours old; a start by hand always runs one. `health.yml` opens (or closes) every day one issue
 labelled `health` when a workflow failed, the guides were not published for 8 hours, a feed failed or a pull request
 of the bot is left open. `claude.yml`: a maintainer writes `@claude` in an issue or a pull request.
 
