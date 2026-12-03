@@ -2,21 +2,20 @@
 # merged and published: one XMLTV and one JSON guide per country and per day, on GitHub Pages (J-7 to J+7) and in
 # one release per day (kept 30 days, also the archives of the past days).
 # Nothing is committed: the repository holds only the code.
-# GitHub delays or drops scheduled runs when it is busy (measured: one or two passes a day instead of four, and no
-# hourly start for an hour after this was set). So each pass starts the timer next.yml, which starts the next pass
-# by workflow_dispatch (not dropped) 6 hours after the publication; the hourly schedule is only a fallback when that
-# chain breaks. A start by the timer or the schedule runs a pass only when the last publication is DUE hours old; a
-# start by hand always runs one.
+# GitHub delays or drops scheduled runs when it is busy (measured: one or two passes a day instead of four), so the
+# clock (clock.yml, .github/clock.json) starts this workflow every 6 hours by workflow_dispatch, which is not
+# dropped; the schedule below is only a fallback. A start by the clock or the schedule runs a pass only when the last
+# publication is DUE hours old; a start by hand always runs one.
 name: run
 on:
   workflow_dispatch:
     inputs:
       due_only:
-        description: 'run only if the last publication is old enough (used by the timer)'
+        description: 'run only if the last publication is old enough (used by the clock)'
         type: boolean
         default: false
   schedule:
-    - cron: '17 * * * *'
+    - cron: '17 */6 * * *'
 concurrency: run
 jobs:
   due:
@@ -109,13 +108,3 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@v5
-  next:
-    needs: deploy
-    runs-on: ubuntu-latest
-    permissions:
-      actions: write
-    env:
-      GH_TOKEN: ${{ github.token }}
-    steps:
-      - name: start the timer of the next pass (next.yml)
-        run: gh workflow run next.yml -R "$GITHUB_REPOSITORY"

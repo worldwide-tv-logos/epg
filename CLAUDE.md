@@ -23,6 +23,23 @@ are in English.
   description; for a code change that should not change the output, a replay on the same `--cache` folder before
   and after, files compared.
 
+## Health check (`health.yml`, autonomous)
+
+Every day `temp/health.md` lists what went wrong; you fix each problem, nobody comes after you:
+
+- **A workflow whose last run failed**: read why (`gh run view <id> --log-failed`). A passing cause (network, a
+  site down, a usage limit, a run cancelled by a newer one): `gh run rerun <id> --failed`, or `gh workflow run` it
+  again. A fault of the code or of a workflow file: fix it on a branch (`git switch -c fix/<short name>`), run
+  `uv run pytest -q` and `uv run ruff check .`, push, `gh pr create`, wait for `gh pr checks --watch`, then
+  `gh pr merge --squash --delete-branch`.
+- **Guides not published for 8 hours**: see why the last passes did not run or failed (`gh run list -w run`,
+  `gh run list -w clock`); start one (`gh workflow run run.yml`) and fix the cause as above.
+- **A feed that failed**: the daily review handles it; nothing to do here unless it has failed for days.
+- **A pull request of the bot left open**: see why in its workflow run; close it, or merge it once its checks pass.
+
+Comment on the `health` issue what you did, one line per problem. A problem you could not fix stays listed the next
+day: say what is missing.
+
 ## Daily review of the guides (autonomous)
 
 `.github/workflows/review.yml` gives you every day the cases of the last pass (`worldwide_tv_epg/review.py`):
