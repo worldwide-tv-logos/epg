@@ -2,14 +2,14 @@
 # The cases come from the last successful pass (artifact `review`, worldwide_tv_epg/review.py): failed feeds, feeds
 # with a wrong time offset, feeds that disagree on a channel, dead aliases, guide channels with a real guide mapped
 # to nothing. Claude settles each one (mapping/, rules/, sources/); the change is merged when Claude says ready and
-# the tests and the checks of the pull request pass, and used by the next pass.
+# the tests and check.yml (started on its branch) pass, and used by the next pass.
 name: review
 on:
   workflow_dispatch:
   schedule:
     - cron: '50 2 * * *'       # after the pass of 00:17
 permissions:
-  actions: read                # the artifact of the last pass
+  actions: write               # the artifact of the last pass, and check.yml started on the review branch
   contents: write
   pull-requests: write
   id-token: write

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The decisions of the daily review (review.yml) as a pull request, merged when the reviewer said `ready`
-# (temp/verdict.json), the tests pass here and the checks of the pull request pass. Only mapping/, rules/ and
+# (temp/verdict.json), the tests pass here and check.yml passes on the branch. Only mapping/, rules/ and
 # sources/ are committed. Not merged: left open, with the reason, and reported by the health workflow.
 set -euo pipefail
 git config user.name 'github-actions[bot]'
@@ -46,10 +46,19 @@ else
 fi
 echo "pull request #$number, review: $state, checks: $checks"
 [ "$state" = ready ] || { gh pr comment "$number" --body "Not merged: review $state, tests $checks."; exit 1; }
-# the checks of the pull request (check.yml), when GitHub starts them, must pass before the merge
-sleep 30
-if [ -n "$(gh pr checks "$number" --json name --jq '.[].name' 2>/dev/null)" ]; then
-  gh pr checks "$number" --watch --interval 15 || {
-    gh pr comment "$number" --body "Not merged: the checks of the pull request failed."; exit 1; }
+# A pull request opened with the workflow token starts no workflow: check.yml is started here on the branch, and
+# the merge waits for it to pass.
+gh workflow run check.yml --ref "$branch"
+run=""
+for _ in $(seq 30); do
+  sleep 10
+  run=$(gh run list --workflow check.yml --branch "$branch" --event workflow_dispatch --limit 1 \
+        --json databaseId --jq '.[0].databaseId // empty')
+  [ -n "$run" ] && break
+done
+if [ -z "$run" ] || ! gh run watch "$run" --exit-status --interval 15 > /dev/null; then
+  gh pr comment "$number" --body "Not merged: check.yml did not pass on this branch (run ${run:-not started})."
+  exit 1
 fi
+echo "check.yml passed on $branch (run $run)"
 gh pr merge "$number" --squash --delete-branch
