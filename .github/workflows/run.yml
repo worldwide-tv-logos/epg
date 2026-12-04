@@ -79,6 +79,17 @@ jobs:
           retention-days: 3
       - name: daily releases (new or changed country guides), releases older than 30 days deleted
         run: bash .github/scripts/releases.sh upload releases archive 30
+      # The same files on Cloudflare R2 (bucket worldwide-tv), served at https://cdn.worldwide-tv.dev/epg/: GitHub
+      # Pages refuses a site over 1 GB. Only the files changed are sent; the days gone from the window are deleted.
+      - name: publish to Cloudflare R2
+        env:
+          RCLONE_CONFIG_R2_TYPE: s3
+          RCLONE_CONFIG_R2_PROVIDER: Cloudflare
+          RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          RCLONE_CONFIG_R2_ENDPOINT: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+          RCLONE_CONFIG_R2_NO_CHECK_BUCKET: 'true'
+        run: bash .github/scripts/r2.sh public epg
       - uses: actions/upload-pages-artifact@v5
         with:
           path: public
