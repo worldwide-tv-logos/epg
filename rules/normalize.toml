@@ -28,6 +28,7 @@ no_guide = [
     "Brak danych",
     "Arte HD en version allemande",           # xmltvfr Arte.de: 3-hour blocks instead of the German programmes
     "Informação Não Disponibilizada Pelo Canal",  # Sport TV2/TV3 in iptv-epg-pt, 2026-12-03: fills every hour after the schedule ends, text says the channel did not provide information
+    "Brak zaplanowanych emisji",  # TV ASTA iptv-epg-pl: every hour carries it (Polish: no scheduled broadcasts) while epgshare01-pl lists real programmes (Na sygnale, Informacje)
 ]
 
 # The channel is off air: the programme is kept (it is true), but covers no hours when the feed of a channel is
