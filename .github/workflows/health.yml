@@ -42,3 +42,10 @@ jobs:
           claude_args: |
             --max-turns 120
             --allowedTools "Read,Edit,Write,Glob,Grep,WebFetch,WebSearch,Bash(gh run view:*),Bash(gh run list:*),Bash(gh run rerun:*),Bash(gh workflow run:*),Bash(gh pr view:*),Bash(gh pr list:*),Bash(gh pr diff:*),Bash(gh pr close:*),Bash(gh pr edit:*),Bash(gh pr create:*),Bash(gh pr checks:*),Bash(gh pr merge:*),Bash(gh issue view:*),Bash(gh issue list:*),Bash(gh issue comment:*),Bash(gh issue edit:*),Bash(gh issue close:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git switch:*),Bash(git add:*),Bash(git commit:*),Bash(git push:*),Bash(uv run pytest:*),Bash(uv run ruff:*),Bash(uv run epg:*)"
+      - name: a maintainer is told when Claude could not run
+        # no token, or the token refused or expired: Claude cannot fix anything, in this workflow or any other (their
+        # failures come here); the maintainer is mentioned on the health issue, every day until it runs again
+        if: always() && steps.check.outputs.problems != '0' && steps.check.outputs.problems != '' && (env.HAS_CLAUDE != 'true' || failure())
+        run: |
+          number=$(gh issue list --label health --state open --json number --jq '.[0].number')
+          [ -n "$number" ] && gh issue comment "$number" --body "@alexandre-meline Claude could not run in the health workflow (no token, or the token was refused or has expired): ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. The problems listed above wait for a maintainer."
