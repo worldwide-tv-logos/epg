@@ -1,0 +1,6 @@
+# blue TV (sources/providers.toml)
+
+[[feed]]
+id = "blue-ch"
+countries = ["ch"]
+language = "de"

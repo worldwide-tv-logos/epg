@@ -1,0 +1,7 @@
+# IPTV-EPG.org (sources/providers.toml)
+
+[[feed]]
+id = "iptv-epg-ca"
+url = "https://iptv-epg.org/files/epg-ca.xml.gz"
+countries = ["ca"]
+language = "en"

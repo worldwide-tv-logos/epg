@@ -5,12 +5,12 @@ from collections.abc import Callable
 
 from worldwide_tv_epg.model import Guide
 from worldwide_tv_epg.sources import fixes, xmltv
-from worldwide_tv_epg.sources.config import KINDS, Feed, SourceError, load
+from worldwide_tv_epg.sources.config import KINDS, Feed, Grabber, SourceError, grabber, load
 
 READERS: dict[str, Callable[[bytes, str], Guide]] = {'xmltv': xmltv.parse,
                                                      'iptv-org': xmltv.parse}    # the grabbers write XMLTV
 
-__all__ = ['KINDS', 'READERS', 'Feed', 'SourceError', 'load', 'read']
+__all__ = ['KINDS', 'READERS', 'Feed', 'Grabber', 'SourceError', 'grabber', 'load', 'read']
 
 
 def read(feed: Feed, raw: bytes) -> Guide:

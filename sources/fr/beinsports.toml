@@ -1,0 +1,6 @@
+# beIN SPORTS (sources/providers.toml)
+
+[[feed]]
+id = "beinsports-fr"
+countries = ["fr"]
+language = "fr"

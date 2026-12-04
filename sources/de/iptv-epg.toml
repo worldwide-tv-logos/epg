@@ -1,0 +1,7 @@
+# IPTV-EPG.org (sources/providers.toml)
+
+[[feed]]
+id = "iptv-epg-de"
+url = "https://iptv-epg.org/files/epg-de.xml.gz"
+countries = ["de"]
+language = "de"

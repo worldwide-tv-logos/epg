@@ -12,10 +12,11 @@ worldwide-tv-epg is one of the aggregators of the organisation:
 
 ## One pass (every 6 hours, `.github/workflows/run.yml`)
 
-1. **Collect**: every feed of `sources/` (one file per provider, see [adding-a-source.md](adding-a-source.md)),
-   one after the other with a pause, a busy site or a cut response tried again. A website without an XMLTV file
-   (kind `iptv-org`) is read first by the iptv-org/epg grabber, pinned to a tested commit in the workflow, with
-   the channel list of `grabbers/<feed id>.channels.xml`; its XMLTV file is then read like a download. Each feed is read by the reader of
+1. **Collect**: every feed of `sources/` (one folder per country, the providers in `sources/providers.toml`, see
+   [adding-a-source.md](adding-a-source.md)), one after the other with a pause, a busy site or a cut response tried
+   again. A website without an XMLTV file (kind `iptv-org`) is read first by the iptv-org/epg grabber (`epg grab
+   --all`), pinned to the tested commit of `sources/providers.toml`, with the channel list next to its feed
+   (`sources/<country>/<feed id>.channels.xml`); its XMLTV file is then read like a download. Each feed is read by the reader of
    its kind, with the corrections declared for its provider (time offset). A feed that fails is skipped and
    reported; its channels keep their archived programmes.
 2. **Normalise** every feed the same way (`pipeline/normalize.py`; times are already in UTC, converted by the
@@ -60,7 +61,7 @@ channel's name all day) gives no verdict. A pair is a **disagreement** when:
   registry) or gives another edition (UHD, another country's).
 
 Disagreements are listed in `status.json` (`consistency`) and in the summary of `epg check`. They never fail a
-pass: the fix is an alias in `mapping/aliases.csv` or a correction in a provider file.
+pass: the fix is an alias in `mapping/aliases.csv` or a correction in `sources/`.
 
 ## Daily review by Claude (`review.py`, `.github/workflows/review.yml`)
 
@@ -104,7 +105,7 @@ did. `claude.yml`: a maintainer writes `@claude` in an issue or a pull request.
 |---|---|
 | `model.py` | `Programme`, `Guide`: the internal format, the same for every source |
 | `net.py` | downloads: sequential with a pause, retries, size limit, cache folder for replays |
-| `sources/config.py` | the provider files of `sources/`, checked |
+| `sources/config.py` | `sources/providers.toml` and the feed files of the country folders, checked; the grabbers' commit |
 | `sources/xmltv.py` | reader of XMLTV files (plain, gzip, xz) |
 | `sources/fixes.py` | corrections declared for a provider (time offset) |
 | `sources/__init__.py` | readers by kind (`READERS`), `read(feed, raw)` |
@@ -119,7 +120,7 @@ did. `claude.yml`: a maintainer writes `@claude` in an issue or a pull request.
 | `publish/files.py` | guides per country and per day (site and releases), `index.json` |
 | `checks.py` | checks of a published folder, report of the disagreements |
 | `review.py` | cases of the daily review by Claude, the day's share, dismissed cases |
-| `cli.py` | `epg sources`, `epg grabs` (feeds of the grabbers, for the workflow), `epg run`, `epg check`; the reviewer's commands `epg review`, `find`, `alias`, `dismiss`, `title`, `verdict` |
+| `cli.py` | `epg sources` (`--country`), `epg grab` (the iptv-org grabbers), `epg run`, `epg check`; the reviewer's commands `epg review`, `find`, `alias`, `dismiss`, `title`, `verdict` |
 
 Tests follow the same split (`tests/test_<module>.py`); `tests/fixtures/` holds a small real extract of each
 provider's file.

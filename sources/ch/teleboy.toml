@@ -1,0 +1,6 @@
+# Teleboy (sources/providers.toml)
+
+[[feed]]
+id = "teleboy-ch"
+countries = ["ch"]
+language = "de"

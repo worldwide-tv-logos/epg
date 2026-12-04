@@ -100,8 +100,8 @@ def test_failed_feeds_dead_aliases_and_feeds_shifted(reg):
     assert {s['feed'] for s in two} == {'epgshare01-fr', 'xmltvfr'}
     status = {'a': {'ok': True}, 'b': {'ok': False, 'error': 'HTTP 404'}}
     cases = review.collect(reg, [], {}, {}, [], NOW, status=status, feeds=[feed('b')])
-    assert cases['failed'] == [{'key': 'f:b', 'feed': 'b', 'error': 'HTTP 404', 'provider': 'b', 'url': 'https://x',
-                                'grabbed': False}]
+    assert cases['failed'] == [{'key': 'f:b', 'feed': 'b', 'error': 'HTTP 404', 'provider': 'b', 'file': '',
+                                'url': 'https://x', 'grabbed': False}]
     assert cases['dead'] == [{'key': 'a:iptv-epg-fr:Gone.fr', 'source': 'iptv-epg-fr', 'guide_id': 'Gone.fr',
                               'channel': 'ch_old', 'state': 'closed (Old)'}]
 
@@ -122,15 +122,18 @@ def test_channels_reported_missing_leave_the_review_and_are_published(tmp_path):
 
 def test_offset_unalias_and_missing_commands(tmp_path, monkeypatch):
     src = tmp_path / 'sources'
-    src.mkdir()
-    (src / 'p.toml').write_text('[provider]\nname = "P"\nkind = "xmltv"\nrank = 1\n\n[[feed]]\nid = "p-fr"\n'
-                                'url = "https://x/fr.xml"\ncountries = ["fr"]\n\n[[feed]]\nid = "p-be"\n'
-                                'url = "https://x/be.xml"\ncountries = ["be"]\n', encoding='utf-8')
+    (src / 'fr').mkdir(parents=True)
+    (src / 'be').mkdir()
+    (src / 'providers.toml').write_text('[provider.p]\nname = "P"\nkind = "xmltv"\nrank = 1\n', encoding='utf-8')
+    (src / 'fr' / 'p.toml').write_text('[[feed]]\nid = "p-fr"\nurl = "https://x/fr.xml"\ncountries = ["fr"]\n',
+                                       encoding='utf-8')
+    (src / 'be' / 'p.toml').write_text('[[feed]]\nid = "p-be"\nurl = "https://x/be.xml"\ncountries = ["be"]\n',
+                                       encoding='utf-8')
     assert cli.main(['--sources', str(src), 'offset', 'p-fr', '1', '--reason', 'France 2 news at 18:00']) == 0
     feeds = {f.id: f for f in cli.sources.load(src)}
     assert (feeds['p-fr'].time_offset, feeds['p-be'].time_offset) == (1.0, 0.0)
     assert cli.main(['--sources', str(src), 'offset', 'p-fr', '0']) == 0
-    assert cli.sources.load(src)[0].time_offset == 0.0
+    assert {f.id: f for f in cli.sources.load(src)}['p-fr'].time_offset == 0.0
     aliases = tmp_path / 'aliases.csv'
     aliases.write_text('source,guide_id,channel\na,x,ch_fr2\nb,y,none\n', encoding='utf-8')
     monkeypatch.setattr(mapping, 'ALIASES', aliases)

@@ -1,4 +1,4 @@
-<!-- Commit messages in English. A new source is a provider file in sources/ (docs/adding-a-source.md), with its measure. -->
+<!-- Commit messages in English. A new source is a feed in sources/<country>/ (docs/adding-a-source.md), with its measure. -->
 
 ## What
 

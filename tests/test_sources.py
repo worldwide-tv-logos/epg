@@ -9,103 +9,103 @@ from worldwide_tv_epg.model import Guide, Programme
 from worldwide_tv_epg.sources import fixes
 
 FIXTURES = Path(__file__).parent / 'fixtures'
-PROVIDER = '''[provider]
-name = "Example"
-kind = "xmltv"
-rank = {rank}
-role = "{role}"
-language = "fr"
-
-[[feed]]
-id = "{fid}"
-url = "https://example.org/{fid}.xml.gz"
-countries = ["fr"]
-'''
+COMMIT = 'c91ce94fa60a8e524fdf21f0f41295782695716f'
 
 
-def write(folder: Path, name: str, rank: int = 1, role: str = 'main', fid: str | None = None, extra: str = '') -> None:
-    (folder / f'{name}.toml').write_text(PROVIDER.format(rank=rank, role=role, fid=fid or name) + extra,
-                                         encoding='utf-8')
+def provider(key: str, rank: int = 1, role: str = 'main', kind: str = 'xmltv', extra: str = '') -> str:
+    return (f'[provider.{key}]\nname = "{key.title()}"\nkind = "{kind}"\nrank = {rank}\nrole = "{role}"\n'
+            f'language = "fr"\n{extra}\n')
+
+
+def feed(fid: str, countries: str = '"fr"', extra: str = '') -> str:
+    return f'[[feed]]\nid = "{fid}"\nurl = "https://example.org/{fid}.xml.gz"\ncountries = [{countries}]\n{extra}\n'
+
+
+def tree(root: Path, providers: str, files: dict[str, str], grabber: bool = False) -> Path:
+    """sources/ in `root`: providers.toml and the feed files `{'fr/name.toml': content}`."""
+    src = root / 'sources'
+    src.mkdir()
+    head = f'[grabber]\nrepository = "iptv-org/epg"\ncommit = "{COMMIT}"\n\n' if grabber else ''
+    (src / 'providers.toml').write_text(head + providers, encoding='utf-8')
+    for rel, content in files.items():
+        (src / rel).parent.mkdir(exist_ok=True)
+        (src / rel).write_text(content, encoding='utf-8')
+    return src
 
 
 def test_every_provider_file_is_valid_and_has_a_reader():
     feeds = sources.load(ROOT / 'sources')
-    assert feeds[0].id == 'iptv-epg-fr' and feeds[-1].provider == 'teleboy'
+    assert feeds[0].id == 'iptv-epg-at' and feeds[-1].provider == 'teleboy'
     assert [f.rank for f in feeds] == sorted(f.rank for f in feeds)
     assert set(sources.READERS) == set(sources.KINDS)
     assert all(f.kind in sources.READERS and f.language for f in feeds)
+    assert all(f.file == f'sources/{f.countries[0]}/{f.provider}.toml' for f in feeds)
+    assert sources.grabber(ROOT / 'sources').repository == 'iptv-org/epg'
 
 
-def test_feeds_ordered_by_rank_then_file_and_defaults_of_the_provider(tmp_path):
-    write(tmp_path, 'b-second', rank=2, extra='\n[[feed]]\nid = "b-two"\nurl = "https://x.org/2"\n'
-                                              'countries = ["be"]\nlanguage = "nl"\n')
-    write(tmp_path, 'a-first', rank=3, role='fallback')
-    write(tmp_path, 'c-first', rank=1)
-    feeds = sources.load(tmp_path)
-    assert [f.id for f in feeds] == ['c-first', 'b-second', 'b-two', 'a-first']
-    assert feeds[1].language == 'fr' and feeds[2].language == 'nl'
-    assert feeds[3].role == 'fallback' and feeds[3].provider == 'a-first' and feeds[3].time_offset == 0
+def test_feeds_ordered_by_rank_provider_country_then_file_and_defaults_of_the_provider(tmp_path):
+    src = tree(tmp_path, provider('b-second', rank=2) + provider('a-first', rank=3, role='fallback')
+               + provider('c-first', rank=1), {
+                   'fr/b-second.toml': feed('b-fr'),
+                   'be/b-second.toml': feed('b-be', '"be"', 'language = "nl"') + feed('b-be2', '"be"'),
+                   'fr/a-first.toml': feed('a-fr'),
+                   'fr/c-first.toml': feed('c-fr')})
+    feeds = sources.load(src)
+    assert [f.id for f in feeds] == ['c-fr', 'b-be', 'b-be2', 'b-fr', 'a-fr']
+    assert feeds[1].language == 'nl' and feeds[3].language == 'fr' and feeds[1].file == 'sources/be/b-second.toml'
+    assert feeds[4].role == 'fallback' and feeds[4].provider == 'a-first' and feeds[4].time_offset == 0
 
 
-@pytest.mark.parametrize('content, error', [
-    ('[provider]\nname = "X"\nkind = "json"\nrank = 1\n[[feed]]\nid = "x"\nurl = "https://x"\ncountries = ["fr"]',
-     'kind'),
-    ('[provider]\nname = "X"\nkind = "xmltv"\nrank = 0\n[[feed]]\nid = "x"\nurl = "https://x"\ncountries = ["fr"]',
-     'rank'),
-    ('[provider]\nname = "X"\nkind = "xmltv"\nrank = 1\nrole = "backup"\n[[feed]]\nid = "x"\nurl = "https://x"\n'
-     'countries = ["fr"]', 'role'),
-    ('[provider]\nname = "X"\nkind = "xmltv"\nrank = 1\ntime_offset = 30\n[[feed]]\nid = "x"\nurl = "https://x"\n'
-     'countries = ["fr"]', 'time_offset'),
-    ('[provider]\nname = "X"\nkind = "xmltv"\nrank = 1\n[[feed]]\nid = "x"\nurl = "http://x"\ncountries = ["fr"]',
-     'https'),
-    ('[provider]\nname = "X"\nkind = "xmltv"\nrank = 1\n[[feed]]\nid = "x"\nurl = "https://x"\ncountries = ["FR"]',
-     'two-letter'),
-    ('[provider]\nname = "X"\nkind = "xmltv"\nrank = 1\n[[feed]]\nid = "x"\nurl = "https://x"\ncountries = ["fr"]\n'
-     'priority = 2', 'unknown'),
-    ('[provider]\nname = "X"\nkind = "xmltv"\nrank = 1\n', 'no feed'),
+@pytest.mark.parametrize('providers, files, error', [
+    (provider('x', kind='json'), {'fr/x.toml': feed('x')}, 'kind'),
+    (provider('x', rank=0), {'fr/x.toml': feed('x')}, 'rank'),
+    (provider('x', role='backup'), {'fr/x.toml': feed('x')}, 'role'),
+    (provider('x', extra='time_offset = 30'), {'fr/x.toml': feed('x')}, 'time_offset'),
+    (provider('x', extra='priority = 2'), {'fr/x.toml': feed('x')}, 'unknown provider setting'),
+    (provider('x'), {'fr/x.toml': feed('x').replace('https', 'http')}, 'https'),
+    (provider('x'), {'fr/x.toml': feed('x', '"FR"')}, 'two-letter'),
+    (provider('x'), {'fr/x.toml': feed('x', extra='priority = 2')}, 'unknown setting'),
+    (provider('x'), {'fr/x.toml': '# nothing\n'}, 'no feed'),
+    (provider('x'), {'be/x.toml': feed('x')}, 'first country must be be'),
+    (provider('x'), {'fr/x.toml': feed('x'), 'fr/y.toml': feed('y')}, 'no provider y'),
+    (provider('x') + provider('y'), {'fr/x.toml': feed('x')}, 'provider without a feed'),
+    (provider('x'), {'france/x.toml': feed('x')}, 'two-letter country code'),
+    (provider('x'), {'fr/x.toml': feed('x'), 'fr/notes.txt': ''}, 'files of no feed'),
+    ('', {'fr/x.toml': feed('x')}, 'no provider'),
 ])
-def test_invalid_provider_files_are_refused(tmp_path, content, error):
-    (tmp_path / 'x.toml').write_text(content, encoding='utf-8')
+def test_invalid_source_files_are_refused(tmp_path, providers, files, error):
+    src = tree(tmp_path, providers, files)
     with pytest.raises(sources.SourceError, match=error):
-        sources.load(tmp_path)
+        sources.load(src)
 
 
-GRABBED = '[provider]\nname = "Site"\nkind = "iptv-org"\nrank = 1\n[[feed]]\nid = "site-fr"\ncountries = ["fr"]\n'
+GRABBED = '[[feed]]\nid = "site-fr"\ncountries = ["fr"]\n'
 
 
-def test_a_grabbed_feed_gives_its_channel_list_instead_of_a_url(tmp_path):
-    (tmp_path / 'sources').mkdir()
-    (tmp_path / 'grabbers').mkdir()
-    (tmp_path / 'grabbers' / 'site-fr.channels.xml').write_text('<channels/>', encoding='utf-8')
-    (tmp_path / 'sources' / 'site.toml').write_text(GRABBED + 'channels = "grabbers/site-fr.channels.xml"\n',
-                                                     encoding='utf-8')
-    feed, = sources.load(tmp_path / 'sources')
-    assert feed.grabbed and feed.url == '' and feed.channels == 'grabbers/site-fr.channels.xml'
+def test_a_grabbed_feed_reads_the_channel_list_next_to_it(tmp_path):
+    src = tree(tmp_path, provider('site', kind='iptv-org'),
+               {'fr/site.toml': GRABBED, 'fr/site-fr.channels.xml': '<channels/>'}, grabber=True)
+    feed, = sources.load(src)
+    assert feed.grabbed and feed.url == '' and feed.channels == 'sources/fr/site-fr.channels.xml'
+    assert sources.grabber(src).commit == COMMIT
 
 
-@pytest.mark.parametrize('extra, error', [
-    ('channels = "grabbers/site-fr.channels.xml"\n', 'not found'),
-    ('channels = "elsewhere/site-fr.channels.xml"\n', 'must be grabbers/site-fr'),
-    ('url = "https://x"\nchannels = "grabbers/site-fr.channels.xml"\n', 'not `url`'),
+@pytest.mark.parametrize('files, grabber, error', [
+    ({'fr/site.toml': GRABBED}, True, 'site-fr.channels.xml not found'),
+    ({'fr/site.toml': GRABBED + 'url = "https://x"\n', 'fr/site-fr.channels.xml': ''}, True, 'no `url`'),
+    ({'fr/site.toml': GRABBED, 'fr/site-fr.channels.xml': ''}, False, r'\[grabber\]'),
+    ({'fr/site.toml': GRABBED, 'fr/site-fr.channels.xml': '', 'fr/old.channels.xml': ''}, True, 'files of no feed'),
 ])
-def test_invalid_grabbed_feeds_are_refused(tmp_path, extra, error):
-    (tmp_path / 'sources').mkdir()
-    (tmp_path / 'sources' / 'site.toml').write_text(GRABBED + extra, encoding='utf-8')
+def test_invalid_grabbed_feeds_are_refused(tmp_path, files, grabber, error):
+    src = tree(tmp_path, provider('site', kind='iptv-org'), files, grabber=grabber)
     with pytest.raises(sources.SourceError, match=error):
-        sources.load(tmp_path / 'sources')
-
-
-def test_a_downloaded_feed_cannot_give_a_channel_list(tmp_path):
-    write(tmp_path, 'x', extra='channels = "grabbers/x.channels.xml"\n')
-    with pytest.raises(sources.SourceError, match='only for a provider of kind iptv-org'):
-        sources.load(tmp_path)
+        sources.load(src)
 
 
 def test_a_feed_id_is_unique_across_providers(tmp_path):
-    write(tmp_path, 'one', fid='same')
-    write(tmp_path, 'two', fid='same')
+    src = tree(tmp_path, provider('one') + provider('two'), {'fr/one.toml': feed('same'), 'fr/two.toml': feed('same')})
     with pytest.raises(sources.SourceError, match='duplicate'):
-        sources.load(tmp_path)
+        sources.load(src)
 
 
 @pytest.mark.parametrize('fid', ['iptv-epg-fr', 'xmltvfr'])

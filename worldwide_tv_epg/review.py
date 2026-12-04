@@ -151,6 +151,7 @@ def collect(reg: Registry, guides: list[tuple], mapped: dict, candidates: dict, 
     by_id = {f.id: f for f in feeds or []}
     failed = [{'key': f'f:{fid}', 'feed': fid, 'error': s.get('error', ''),
                'provider': by_id[fid].provider if fid in by_id else s.get('provider', ''),
+               'file': by_id[fid].file if fid in by_id else 'sources/',
                'url': by_id[fid].url if fid in by_id else '',
                'grabbed': by_id[fid].grabbed if fid in by_id else False}
               for fid, s in (status or {}).items() if not s.get('ok')]
@@ -288,7 +289,7 @@ def summary(day: dict) -> str:
         out += ['', '## Failed feeds', '']
     for i, f in enumerate(day['failed'], 1):
         where = 'grabbed by the iptv-org/epg grabber' if f['grabbed'] else f'downloaded from {f["url"]}'
-        out += [f'### F{i}. `{f["feed"]}` (sources/{f["provider"]}.toml)', '', f'- key `{f["key"]}`, {where}',
+        out += [f'### F{i}. `{f["feed"]}` ({f.get("file") or "sources/"})', '', f'- key `{f["key"]}`, {where}',
                 f'- error: {f["error"]}', '']
     if day['shifts']:
         out += ['', '## Feeds with a suspected time offset', '']

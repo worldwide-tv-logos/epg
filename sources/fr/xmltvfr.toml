@@ -1,0 +1,7 @@
+# XML TV Fr (sources/providers.toml)
+
+[[feed]]
+id = "xmltvfr"
+url = "https://xmltvfr.fr/xmltv/xmltv.xz"
+countries = ["fr", "be", "ch", "ca"]
+language = "fr"

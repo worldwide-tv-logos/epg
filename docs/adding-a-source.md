@@ -1,33 +1,52 @@
 # Adding a source
 
-A source is data, not code: one TOML file per provider in [`sources/`](../sources). Code is written only for a
-new kind of file (a reader) or a new kind of correction, never for one source.
+A source is data, not code, in [`sources/`](../sources). Code is written only for a new kind of file (a reader)
+or a new kind of correction, never for one source.
+
+```
+sources/
+  providers.toml                 every provider (how it is read and preferred), the commit of the grabbers
+  fr/                            one folder per country: everything that feeds it
+    iptv-epg.toml                the feeds of a provider for this country
+    beinsports.toml
+    beinsports-fr.channels.xml   the channel list of a feed read by an iptv-org grabber
+  ch/ ...
+```
+
+A feed lives in the folder of its first country; a feed covering several countries goes in its main one (xmltvfr,
+for France, Belgium, Switzerland and Canada, is in `fr/`). `uv run epg sources --country es` lists every feed that
+covers a country, wherever it lives.
 
 ## 1. Declare it
 
-Add a feed to the provider's file, or a new file `sources/<provider>.toml`:
+A new provider gets a table in `sources/providers.toml`:
 
 ```toml
 # What the source is, what it covers, anything special about it (one or two lines).
-
-[provider]
+[provider.example]
 name = "Example EPG"
-kind = "xmltv"          # the reader of its files: xmltv (plain, gzip or xz)
+kind = "xmltv"          # the reader of its files: xmltv (plain, gzip or xz), or iptv-org (below)
 rank = 3                # preference between providers when two cover a channel equally well (1 first)
 role = "main"           # "fallback": used for a channel only when no main feed gives it
 language = "fr"         # default language of titles and descriptions
 time_offset = 0         # hours to add to its times, for a source whose times are wrong
+```
+
+and its feeds go in `sources/<country>/<provider key>.toml` (here `sources/fr/example.toml`):
+
+```toml
+# Example EPG (sources/providers.toml)
 
 [[feed]]
 id = "example-fr"       # the source name of its guide aliases in mapping/aliases.csv
 url = "https://example.org/epg-fr.xml.gz"
-countries = ["fr"]      # where its channels are looked for when matching by name
+countries = ["fr"]      # where its channels are looked for when matching by name; the first is the folder
 ```
 
 | Setting | Rule |
 |---|---|
 | `id` | lowercase, unique across all files; never changed once published: it is the source of its guide aliases in `mapping/aliases.csv` (its channels are also mapped by iptv-org ID and by name) |
-| `rank` | a provider that is better (longer horizon, more details) gets a smaller rank; feeds of the same rank keep the order of their file names |
+| `rank` | a provider that is better (longer horizon, more details) gets a smaller rank; feeds of the same rank are taken by provider key, then country folder, then their order in the file |
 | `role` | `fallback` for a copy of another source or a source we only want when the main ones fail (it never replaces a main feed for a channel) |
 | `time_offset` | only when the times are measured wrong by a constant offset (compare with another source on the same channels); in `[provider]` for every feed, or in one `[[feed]]` for that feed only |
 
@@ -53,17 +72,19 @@ countries whose number of channels with a guide changes. Tests and ruff green.
 ## A website read by an iptv-org grabber
 
 A site without an XMLTV file can be read by one of the grabbers of [iptv-org/epg](https://github.com/iptv-org/epg)
-(`sites/<site>/`), run by the workflow before each pass:
+(`sites/<site>/`), run by the workflow before each pass (`epg grab --all`), at the commit of `[grabber]` in
+`sources/providers.toml`:
 
 ```toml
-[provider]
+# sources/providers.toml
+[provider.beinsports]
 name = "beIN SPORTS"
 kind = "iptv-org"       # read by the grabber, then as XMLTV
 rank = 2
 
+# sources/qa/beinsports.toml: no url, the channel list is sources/qa/beinsports-mena.channels.xml
 [[feed]]
 id = "beinsports-mena"
-channels = "grabbers/beinsports-mena.channels.xml"   # always grabbers/<feed id>.channels.xml, no url
 countries = ["qa"]
 ```
 
@@ -71,17 +92,17 @@ The channel list is a copy of the grabber's `<site>.channels.xml`, keeping only 
 programmes and that are worth the time of the pass (one request per channel and per day): channels of the
 registry without a guide elsewhere, or of the source's countries. The grabbers write iptv-org IDs with their feed
 (`SRF1.ch@SD`): `@SD` and `@HD` map to the channel itself, any other feed only to a registry channel with that
-exact ID. Measure it as in step 2 after grabbing it locally (in a clone of iptv-org/epg at the commit of the
-workflow, `npm ci`):
+exact ID. Grab it locally (Node.js 22; the grabbers are cloned in `grabber/` at the pinned commit the first
+time), then measure it as in step 2:
 
 ```bash
-npm run grab --- --channels=<epg>/grabbers/<feed id>.channels.xml --output=<epg>/grabbed/<feed id>.xml --days=3
+uv run epg grab beinsports-mena            # -> grabbed/beinsports-mena.xml
 uv run epg run --cache cache --grabbed grabbed --archive archive --out public
 ```
 
 Check its times against another source on the same channels: a grabber can be wrong for one region only
-(`time_offset`). A newer commit of iptv-org/epg in the workflow is a pull request of its own, measured the same
-way.
+(`time_offset`). A newer commit of iptv-org/epg (`[grabber]` in `sources/providers.toml`) is a pull request of
+its own, measured the same way.
 
 ## A new kind of file
 

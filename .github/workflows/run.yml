@@ -57,30 +57,16 @@ jobs:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.3.3
       - run: uv sync
-      # Feeds of kind iptv-org (`epg grabs`): the website is read by the iptv-org/epg grabber, pinned to a tested
-      # commit (a change on their side never breaks a pass). A site that fails writes no file: `epg run` reports the
-      # feed as failed and its channels keep their archives.
-      - uses: actions/checkout@v7
-        with:
-          repository: iptv-org/epg
-          ref: c91ce94fa60a8e524fdf21f0f41295782695716f
-          path: grabber
+      # Feeds of kind iptv-org: the website is read by the iptv-org/epg grabber, pinned to the tested commit of
+      # sources/providers.toml (a change on their side never breaks a pass). A site that fails writes no file:
+      # `epg run` reports the feed as failed and its channels keep their archives.
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: grabber/package-lock.json
       - name: grab the feeds of kind iptv-org
         timeout-minutes: 20
         continue-on-error: true      # without the grabbers, the pass still publishes the other sources
-        run: |
-          (cd grabber && npm ci --no-audit --no-fund)
-          mkdir -p grabbed
-          uv run epg grabs > grabs.txt
-          while read -r id channels; do
-            (cd grabber && npm run grab --- --channels="../$channels" --output="../grabbed/$id.xml" --days=3 \
-              --maxConnections=2 --timeout=30000 | tail -n 2) || echo "$id: grabber failed"
-          done < grabs.txt
+        run: uv run epg grab --all
       - name: guides already published for the window (past days, and a source that fails keeps its channels)
         run: bash .github/scripts/releases.sh download archive "$(date -u -d '-7 days' +%F)" "$(date -u -d '+7 days' +%F)"
       - run: uv run epg run --grabbed grabbed --archive archive --releases releases --out public --review review

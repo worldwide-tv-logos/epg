@@ -1,0 +1,6 @@
+# beIN SPORTS (sources/providers.toml)
+
+[[feed]]
+id = "beinsports-mena"
+countries = ["qa"]
+language = "en"
