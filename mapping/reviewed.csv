@@ -2,23 +2,31 @@ key,reason,date
 d:ch_0806pggh2p:xmltvfr:epgshare01-fr,"doubt: xmltvfr gives the real Via Stella schedule, epgshare01-fr falls back to Programme national filler and is not chosen; not checked on the web",2026-12-03
 d:ch_0y89spya5n:epgshare01-uk:iptv-epg-uk,"doubt: shopping/promo loop channel, both feeds list cruise promos in different order, not checkable on the web",2026-12-04
 d:ch_17wkch9rry:epgshare01-us:iptv-epg-us,"both right: Pluto feed only gives the generic channel title, chosen epgshare01 gives playlist names",2026-12-04
+d:ch_1sjhddzwee:xmltvfr:orangetv-es,"regional edition: orangetv-es carries the Spanish Trace Urban programming, xmltvfr the French one; both plausibly right",2026-12-04
 d:ch_2360rg6yrn:iptv-epg-pt:epgshare01-pt,"same events at the same hours (Serie A, Ligue 1, Real Madrid-Barcelona, Australian Open), different title wording; both right",2026-12-03
 d:ch_2aacpjp7qd:epgshare01-us:iptv-epg-us,"both right: Pluto feed only gives the generic channel title, chosen epgshare01 gives playlist names; overlapping Hot 2K Videos agree",2026-12-04
 d:ch_2yh6zy9yaw:iptv-epg-uk:epgshare01-uk,"doubt: shopping loop channel (same show titles reordered), no public schedule to check",2026-12-04
 d:ch_3jy0s0scwa:iptv-epg-es:epgshare01-es,"doubt: same Somos films, 2-3 h apart; could not find which feed is on time (no current Somos listing found on the web)",2026-12-03
+d:ch_3jy0s0scwa:iptv-epg-es:orangetv-es,"doubt: feeds agree once orangetv-es is moved +2h, which one is shifted could not be checked",2026-12-04
 d:ch_3pqkf1nskz:epgshare01-us:iptv-epg-us,"both right: Pluto feed gives the generic channel title at times, Dan Patrick Show agrees; chosen feed more detailed",2026-12-04
 d:ch_3r9ata2sq1:iptv-epg-pt:epgshare01-pt,"same events at the same hours (Australian Open, Taca Davis, Euroliga, UFC BJJ), different title wording; both right",2026-12-03
 d:ch_456fzrnk3z:iptv-epg-us:epgshare01-us,"doubt: different lineups, could not check which is The Family Channel",2026-12-03
 d:ch_4ryn85kkk9:iptv-epg-us:epgshare01-us,doubt: both plausible Discovery Turbo/Motor Trend lineups; not checked,2026-12-03
 d:ch_4ttcj4fmep:iptv-epg-es:epgshare01-es,doubt: same XTRM series in both at different times; could not check which is on time,2026-12-03
+d:ch_4ttcj4fmep:iptv-epg-es:orangetv-es,"doubt: same series in both feeds at different times, not checked against XTRM's schedule",2026-12-04
+d:ch_530gv54pzb:iptv-epg-es:epgshare01-es,other feed is a filler (every slot titled Be Mad); chosen feed has real programmes,2026-12-04
 d:ch_56egv4am3d:xmltvfr:iptv-epg-fr,iptv-epg-fr is sparse (mostly empty); where it has programmes they fit Ligue 1+; doubt: nothing proves a wrong feed,2026-12-03
 d:ch_5v6zeghkp8:blue-ch:epgshare01-ch,both loop the same programmes (getroffen); epgshare01-ch only adds ALF-TV HD filler; both right,2026-12-03
+d:ch_773a0ffxda:iptv-epg-us:orangetv-es,regional edition: orangetv-es carries the Spanish Tennis Channel with padel; chosen us feed shows tennis,2026-12-04
+d:ch_835dfmzn0c:iptv-epg-de:orangetv-es,"regional edition: orangetv-es is a Spanish-language feed, the chosen German feed fits the German channel",2026-12-04
 d:ch_8zn10xgcx8:epgshare01-us:iptv-epg-us,"epgshare01 gives Kartoon Channel's own shows, iptv-epg-us is the Pluto TV lineup of the same channel; both right",2026-12-03
 d:ch_93wkjfbytw:epgshare01-us:iptv-epg-us,"both right: Pluto feed only gives the generic channel title (Vevo R&B), chosen epgshare01 gives the playlist names",2026-12-04
 d:ch_f9rfpk44qg:iptv-epg-es:epgshare01-es,doubt: same Odisea programmes 2 h apart; no current listing found to prove which feed is on time,2026-12-03
+d:ch_f9rfpk44qg:iptv-epg-es:orangetv-es,"doubt: same programmes, orangetv-es agrees at +2h; which is shifted could not be checked",2026-12-04
 d:ch_ff1t28shrc:xmltvfr:epgshare01-be,doubt: live sport schedules differ and epgshare01-be is mostly a VOO SportClub filler; could not check on the web,2026-12-03
 d:ch_fm8883m2cg:iptv-epg-ca:epgshare01-ca,"doubt: schedules differ on every hour, no web schedule checked to tell which feed is right (possible east/west feed)",2026-12-04
 d:ch_fv0nkpk5c4:iptv-epg-it:epgshare01-it,"doubt: fishing programmes in one feed, hunting in the other; not checked",2026-12-03
+d:ch_hmefgsnghq:orangetv-es:epgshare01-es,"doubt: epgshare01-es is generic videoclips filler, orangetv-es detailed; no whole-hour shift, could not verify",2026-12-04
 d:ch_hy9wwy8k3r:xmltvfr:blue-ch,"both feeds give only a tagline for the whole day, no real programmes to compare",2026-12-03
 d:ch_hy9wwy8k3r:xmltvfr:epgshare01-ch,"both feeds give only a tagline for the whole day, no real programmes to compare",2026-12-03
 d:ch_hy9wwy8k3r:xmltvfr:iptv-epg-ch,"both feeds give only a tagline for the whole day (De / Fr vs TB2 - Der zweisprachige Sender), no real programmes to compare",2026-12-03
@@ -27,21 +35,46 @@ d:ch_kb0xz5dndm:iptv-epg-us:epgshare01-us,same programme sequence shifted about 
 d:ch_kkwxqnhycg:iptv-epg-pt:epgshare01-pt,doubt: same MTV programmes 1 h apart; could not check which feed is on time,2026-12-03
 d:ch_m3vvg4es9k:iptv-epg-us:epgshare01-us,same Mega TV programmes shifted by timezone (Puerto Rico vs Miami); both right,2026-12-03
 d:ch_n0cxb87a7r:iptv-epg-at:epgshare01-at,doubt: one title all day vs local magazine titles; schedule not checked,2026-12-03
+d:ch_n2w3xrk36c:iptv-epg-es:orangetv-es,both right: live match slots coincide (Fri 19-21 UTC); the rest is placeholder titles in each feed,2026-12-04
 d:ch_nbrzncb4e5:iptv-epg-uk:epgshare01-uk,"doubt: shopping loop channel (same show titles reordered), no public schedule to check",2026-12-04
 d:ch_nf21ay5hja:xmltvfr:blue-ch,same programmes in both feeds (case and spelling differ); not provable which is more exact,2026-12-03
 d:ch_nf21ay5hja:xmltvfr:iptv-epg-ch,"same programmes in both feeds (case and spelling differ); the long filler in xmltvfr is a single film slot, not provable",2026-12-03
 d:ch_ngtd56129h:xmltvfr:iptv-epg-fr,"both feeds are the same channel (MarmitonTV), same titles, only the episode labels and the granularity differ",2026-12-03
+d:ch_p4t1cywnwn:iptv-epg-es:orangetv-es,"doubt: same programmes with inconsistent hour differences, not checked against the TVG schedule",2026-12-04
 d:ch_pq84fpnhnj:xmltvfr:blue-ch,same programmes Thu 14-23 UTC in both feeds; they only differ in the night loop,2026-12-03
 d:ch_pq84fpnhnj:xmltvfr:epgshare01-ch,same programmes Thu 14-23 UTC in both feeds; they only differ in the night loop,2026-12-03
 d:ch_pq84fpnhnj:xmltvfr:iptv-epg-ch,same programmes Thu 14-23 UTC in both feeds; they only differ in the night loop,2026-12-03
 d:ch_qj6pbas0cq:iptv-epg-uk:epgshare01-uk,doubt: both plausible Food Network schedules; not checked,2026-12-03
 d:ch_tt9qvy1qcq:epgshare01-us:iptv-epg-us,"both right: same Estrella News programming where both have it (24 horas, Alarma TV); Pluto feed only has gaps and a filler title",2026-12-03
+d:ch_tzyjqw8pn6:xmltvfr:epgshare01-me,"doubt: both guides fit 2M Monde (Arabic vs translated titles), not checked against the channel's own schedule",2026-12-04
 d:ch_v8r33eerr6:iptv-epg-es:epgshare01-fr,"doubt: epgshare01-fr shows Canal Sur main-channel programmes, iptv-epg-es shows thematic ones; could not confirm which is Andalucía Televisión's schedule on the web",2026-12-03
 d:ch_w1y9w620hg:epgshare01-us:iptv-epg-us,"both right: Pluto feed gives the generic channel title at times, Mike Gallagher Show agrees; chosen feed more detailed",2026-12-04
+d:ch_w2ednkde2r:iptv-epg-es:orangetv-es,both right: live match slots coincide (Fri 19-21 UTC); the rest is placeholder titles in each feed,2026-12-04
 d:ch_xkzytra6ch:xmltvfr:iptv-epg-ch,"doubt: feeds differ (channel-name-like titles in iptv-epg-ch), not checked on the web",2026-12-03
 d:ch_yw7w2xgx55:iptv-epg-uk:epgshare01-uk,"doubt: shopping loop channel (same show titles reordered), no public schedule to check",2026-12-04
 d:ch_z7vw05c4qh:iptv-epg-es:epgshare01-es,"doubt: same AMC Living titles, epgshare01-es 2 h apart; no current listing found on the web to tell which is right",2026-12-03
+d:ch_z7vw05c4qh:iptv-epg-es:orangetv-es,"doubt: same programmes, agree once orangetv-es is moved +2h; which is shifted could not be checked",2026-12-04
 d:ch_znj7dw0a0w:iptv-epg-pl:epgshare01-pl,"filler title 'Brak zaplanowanych emisji' registered as no_guide, epgshare01-pl is then chosen",2026-12-04
+u:epgshare01-be:Al.Jazeera.HD.be,doubt: could be the Arabic channel; English edition not provable,2026-12-04
+u:epgshare01-be:C.Music.TV.be,doubt: City Music TV vs C Music TV not provable,2026-12-04
+u:epgshare01-be:CANAL.J.be,doubt: Canal J is a different channel from the candidates; not verified on web,2026-12-04
+u:epgshare01-be:Canal.24H.be,"doubt: Spanish Canal 24 Horas, not a candidate",2026-12-04
+u:epgshare01-be:Comedy.Central.be,"doubt: German titles, candidate is the Flemish edition",2026-12-04
+u:epgshare01-be:Crime.District.be,doubt: Crime District is not RTL District; not verified on web,2026-12-04
+u:epgshare01-be:Disney.Channel.+1.HD.be,timeshift (+1) is never its channel,2026-12-04
+u:epgshare01-be:EUROSPORT.2.be,"doubt: French-language Eurosport 2 feed; no matching edition, candidates are VL editions",2026-12-04
+u:epgshare01-be:EUROSPORT.NL.be,doubt: Eurosport 1 vs 2 VL edition not provable,2026-12-04
+u:epgshare01-be:Eurosport.1.be,doubt: German-language Eurosport 1; edition of candidate not provable,2026-12-04
+u:epgshare01-be:Food.Network.be,Food Network is not Cartoon Network; not in registry,2026-12-04
+u:epgshare01-be:M6.MUSIC.be,"doubt: M6 Music is not Q-Music; not in registry, not verified on web",2026-12-04
+u:epgshare01-be:M6.Music.be,"doubt: M6 Music is not Q-Music; not in registry, not verified on web",2026-12-04
+u:epgshare01-be:NATIONAL.GEOGRAPHIC.CHANNEL.be,"doubt: French-language feed, candidate is the VL edition",2026-12-04
+u:epgshare01-be:National.Geographic.Wild.HD.be,"doubt: French-language feed, candidates are VL editions",2026-12-04
+u:epgshare01-be:Nickelodeon.HD.be,doubt: two candidate editions,2026-12-04
+u:epgshare01-be:Play.be,doubt: several Play channels possible,2026-12-04
+u:epgshare01-be:SR.Fernsehen.HD.be,doubt: SR is not BRF; not in registry,2026-12-04
+u:epgshare01-be:Tele.5.be,doubt: Tele 5 is not Tele MB or Notele,2026-12-04
+u:epgshare01-be:hr-fernsehen.HD.be,doubt: hr is not BRF; not in registry,2026-12-04
 u:epgshare01-fr:ATV.Avrupa.fr,doubt: ATV Avrupa is a separate edition of ATV (tr); not checked,2026-12-03
 u:epgshare01-fr:Al.Jazeera.English.fr,doubt: only registry entry is a be edition without iptv-org ID,2026-12-03
 u:epgshare01-fr:Arte...fr,"doubt: deliberate none in aliases.csv for epgshare01-fr main channels, covered by other feeds; the two IDs of this name differ by 1 h, not checkable on the web",2026-12-03
@@ -109,6 +142,8 @@ u:epgshare01-fr:Vox.Africa.fr,doubt: Vox Africa only a uk channel in registry; e
 u:epgshare01-fr:franceinfo:.fr,"doubt: deliberate none in aliases.csv for epgshare01-fr main channels, covered by iptv-epg-fr alias; IDs of this name differ by 1 h, not checkable on the web",2026-12-03
 u:epgshare01-fr:france·tv.slash.fr,doubt: no registry candidate; not checked,2026-12-03
 u:epgshare01-fr:i24.News.Anglais.fr,doubt: several i24NEWS English editions,2026-12-03
+u:iptv-epg-be:EurosportFR.be,"doubt: French-language feed, candidates are VL editions",2026-12-04
+u:iptv-epg-be:NickelodeonFR.be,"doubt: Flanders vs Wallonia, French feed but two candidates",2026-12-04
 u:iptv-epg-fr:24HTVE.fr,doubt: no registry candidate; not checked,2026-12-03
 u:iptv-epg-fr:2MMaroc.fr,doubt: no registry candidate; not checked,2026-12-03
 u:iptv-epg-fr:2STV.fr,doubt: no registry candidate; not checked,2026-12-03
@@ -198,6 +233,7 @@ u:xmltvfr:DogCatTV.fr,"doubt: no registry candidate found by epg find, not verif
 u:xmltvfr:DorcelTV.fr,"doubt: no registry candidate found by epg find, not verified on the web",2026-12-04
 u:xmltvfr:DorcelTVAfrica.af,"doubt: no registry candidate found by epg find, not verified on the web",2026-12-04
 u:xmltvfr:DorcelXXX.fr,"doubt: no registry candidate found by epg find, not verified on the web",2026-12-04
+u:xmltvfr:DriveInMovieChannel.fr,"doubt: not in registry (epg find), not verified on web",2026-12-04
 u:xmltvfr:ElevenProL1.be,"doubt: Belgian Eleven Pro League, only Polish Eleven Sports in registry",2026-12-04
 u:xmltvfr:ElevenSports1FR.be,"doubt: Belgian Eleven Sports 1, only Polish editions in registry",2026-12-04
 u:xmltvfr:ElevenSports2FR.be,"doubt: Belgian Eleven Sports 2, only Polish editions in registry",2026-12-04
@@ -231,18 +267,57 @@ u:xmltvfr:MirabelleTV.fr,"doubt: no registry candidate found by epg find, not ve
 u:xmltvfr:MotorVisionTV.fr,"doubt: no registry candidate found by epg find, not verified on the web",2026-12-04
 u:xmltvfr:NCI.af,"doubt: no registry candidate found by epg find, not verified on the web",2026-12-04
 u:xmltvfr:NathanPlus.af,doubt: NATHAN+ vs registry Nathan TV not proven the same,2026-12-03
+u:xmltvfr:NauticalChannel.fr,doubt: registry has only the Italian edition (ch_xskjvnm71s); edition of this feed not provable,2026-12-04
 u:xmltvfr:Nickelodeonplus1.fr,"timeshift +1, never its channel",2026-12-03
+u:xmltvfr:NietaTV.af,"doubt: not in registry (epg find), not verified on web",2026-12-04
+u:xmltvfr:NollywoodEpic.af,"doubt: not in registry (epg find), not verified on web",2026-12-04
+u:xmltvfr:NouvelleCaledonie.fr,"doubt: not in registry (epg find), not verified on web",2026-12-04
 u:xmltvfr:NovelasTVIvoire.af,doubt: Ivoire edition of Novelas TV; registry has only the fr channel,2026-12-03
 u:xmltvfr:ONETV.ch,doubt: ID ONETV but name CARAC 2 CH HD; not checked on the web,2026-12-03
+u:xmltvfr:ORTM.af,"doubt: not in registry (epg find), not verified on web",2026-12-04
+u:xmltvfr:PASSIONBOLLYWOOD.af,"doubt: not in registry (epg find), not verified on web",2026-12-04
 u:xmltvfr:PenthouseBlack.fr,"adult channel; candidate Play More Black is another channel, not added",2026-12-03
+u:xmltvfr:PenthouseGold.fr,"doubt: adult channel, not in registry (epg find), not verified on web",2026-12-04
+u:xmltvfr:PickxPlusF.be,doubt: registry has Pickx+ FR HD and an unlabelled base channel; which edition is the SD French feed could not be checked,2026-12-04
+u:xmltvfr:PickxPlusSports1F.be,doubt: registry has Pickx+ Sports 1 FR HD and an unlabelled base channel; edition not provable,2026-12-04
+u:xmltvfr:PlayboyTV.fr,"doubt: adult channel, not in registry (epg find), not verified on web",2026-12-04
+u:xmltvfr:Pulaagu.fr,"doubt: not in registry (epg find), not verified on web",2026-12-04
+u:xmltvfr:RTC.be,"doubt: not in registry (epg find), not verified on web",2026-12-04
+u:xmltvfr:RTI2.ci,"doubt: not in registry (epg find), not verified on web",2026-12-04
 u:xmltvfr:RTLPlus.de,"doubt: RTL Plus programmes are RTL (de) but registry RTL has no proof it is the same feed; candidates (RTL Plug, RTL Club) are wrong",2026-12-03
+u:xmltvfr:Reunion1.fr,"doubt: not in registry (epg find), not verified on web",2026-12-04
+u:xmltvfr:SWR.de,"doubt: several SWR editions (BW, RP, HD) possible; programmes include a Rheinland-Pfalz bulletin but edition not provable",2026-12-04
+u:xmltvfr:SavaneTV.af,"doubt: not in registry (epg find), not verified on web",2026-12-04
+u:xmltvfr:SosDocteurTV.af,"doubt: not in registry (epg find), not verified on web",2026-12-04
 u:xmltvfr:SportPlus.fr,"doubt: no registry channel named Sport+, candidate wrong; not checked",2026-12-03
+u:xmltvfr:StPierreEtMiquelon1.fr,"doubt: not in registry (epg find), not verified on web",2026-12-04
+u:xmltvfr:StingrayClassica.fr,"doubt: not in registry (epg find), not verified on web",2026-12-04
+u:xmltvfr:StingrayDjazz.fr,"doubt: not in registry (epg find), not verified on web",2026-12-04
+u:xmltvfr:StingrayFestival.fr,"doubt: not in registry (epg find), not verified on web",2026-12-04
+u:xmltvfr:SunuYeuf.af,"doubt: not in registry (epg find), not verified on web",2026-12-04
 u:xmltvfr:SuperRTL.de,doubt: French programmes under a German channel name; unclear,2026-12-03
+u:xmltvfr:TELEVESDRE.be,"doubt: not in registry (epg find), not verified on web",2026-12-04
+u:xmltvfr:TV5MondeEtatsUnis.fr,"doubt: US edition of TV5Monde, edition not provable",2026-12-04
 u:xmltvfr:TV5MondeVoyage.fr,not in the registry (find TV5 Monde Voyage: nothing),2026-12-03
+u:xmltvfr:TVAHD.ca,"doubt: not verified on web, edition/regional variant unknown",2026-12-04
+u:xmltvfr:TVMonaco.fr,"doubt: not in registry (epg find), not verified on web",2026-12-04
+u:xmltvfr:TVRennes35Bretagne.fr,"doubt: not in registry (epg find), not verified on web",2026-12-04
+u:xmltvfr:TVSUDNimes.fr,"doubt: not in registry (epg find), not verified on web",2026-12-04
+u:xmltvfr:TahitiNuiTV.fr,"doubt: not in registry (epg find), not verified on web",2026-12-04
+u:xmltvfr:TeleMag.ca,"doubt: not in registry (epg find), not verified on web",2026-12-04
+u:xmltvfr:TelefilmsRomance2424.fr,"doubt: not in registry (epg find), not verified on web",2026-12-04
+u:xmltvfr:TeletoonCA.ca,"doubt: not in registry (epg find), not verified on web",2026-12-04
 u:xmltvfr:TraceBrasil.br,"doubt: candidates are other Trace channels (Brazuca, Mboa, Urban); not provable",2026-12-03
 u:xmltvfr:TraceTeranga.af,doubt: no registry channel matches; existence not checked on the web,2026-12-03
 u:xmltvfr:TraceTropical.fr,not in the registry (find: nothing); candidates are other Trace channels,2026-12-03
 u:xmltvfr:TraceUrbanAfrique.af,doubt: several Trace Urban editions in registry; which one is not provable,2026-12-03
 u:xmltvfr:VEDIA.ch,"doubt: .ch ID, registry Vedia is be; not proven",2026-12-03
+u:xmltvfr:VOO.be,"doubt: operator slot, not a verified channel",2026-12-04
+u:xmltvfr:VTM4.be,"doubt: not in registry (epg find), not verified on web",2026-12-04
+u:xmltvfr:VTMKids.be,"doubt: not in registry (epg find), not verified on web",2026-12-04
 u:xmltvfr:VoxAfrica.af,doubt: Vox Africa only a uk channel in registry; edition not checked,2026-12-03
+u:xmltvfr:WallisEtFutuna1.fr,"doubt: not in registry (epg find), not verified on web",2026-12-04
+u:xmltvfr:XXL.fr,"doubt: adult channel, not in registry (epg find), not verified on web",2026-12-04
 u:xmltvfr:ZTele.ca,not in the registry (find Z Tele: nothing),2026-12-03
+u:xmltvfr:ZeeMagic.af,"doubt: not in registry (epg find), not verified on web",2026-12-04
+u:xmltvfr:viaATV.fr,"doubt: not in registry (epg find), not verified on web",2026-12-04
