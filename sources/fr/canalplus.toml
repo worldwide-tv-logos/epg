@@ -4,3 +4,6 @@
 id = "canalplus-fr"
 countries = ["fr"]
 language = "fr"
+# its list holds the MultiSports channels (programmes only on match days), and from GitHub the website answers only
+# part of the requests (2026-12-04: 3 of its 8 other channels, not the same ones from one pass to the next)
+min_channels = 2

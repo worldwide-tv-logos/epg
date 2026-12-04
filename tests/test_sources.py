@@ -1,3 +1,4 @@
+import dataclasses
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -122,6 +123,31 @@ def test_invalid_grab_settings_are_refused(tmp_path, providers, error):
 def test_invalid_grabbed_feeds_are_refused(tmp_path, files, grabber, error):
     src = tree(tmp_path, provider('site', kind='iptv-org'), files, grabber=grabber)
     with pytest.raises(sources.SourceError, match=error):
+        sources.load(src)
+
+
+def test_a_feed_that_gives_too_little_is_reported(tmp_path):
+    from worldwide_tv_epg.cli import shortfall
+    listed = '<channels>' + '<channel site="x" xmltv_id="A.fr">A</channel>' * 10 + '</channels>'
+    src = tree(tmp_path, provider('site', kind='iptv-org') + provider('file'),
+               {'fr/site.toml': GRABBED, 'fr/site-fr.channels.xml': listed, 'fr/file.toml': feed('file-fr')},
+               grabber=True)
+    grabbed, downloaded = sorted(sources.load(src), key=lambda f: f.grabbed, reverse=True)
+    assert shortfall(grabbed, 4, tmp_path) == '4 of the 10 channels of its list grabbed'
+    assert shortfall(grabbed, 5, tmp_path) == ''
+    assert shortfall(downloaded, 0, tmp_path) == 'no channel read' == shortfall(grabbed, 0, tmp_path)
+    assert shortfall(downloaded, 3, tmp_path) == ''
+    events = dataclasses.replace(grabbed, min_channels=2)          # a list of event channels: its own minimum
+    assert shortfall(events, 2, tmp_path) == ''
+    assert shortfall(events, 1, tmp_path) == '1 channels read, fewer than its min_channels (2)'
+
+
+def test_min_channels_is_read_and_checked(tmp_path):
+    src = tree(tmp_path, provider('x'), {'fr/x.toml': feed('x', extra='min_channels = 3')})
+    assert sources.load(src)[0].min_channels == 3
+    (tmp_path / 'bad').mkdir()
+    src = tree(tmp_path / 'bad', provider('x'), {'fr/x.toml': feed('x', extra='min_channels = -1')})
+    with pytest.raises(sources.SourceError, match='min_channels'):
         sources.load(src)
 
 
