@@ -1,10 +1,11 @@
-"""Settings shared by every command. URLs can be changed by environment variables (the public domain, later)."""
+"""Settings shared by every command. URLs (Cloudflare R2: cdn.worldwide-tv.dev) can be changed by environment
+variables."""
 import os
 
 # the channel registry published by worldwide-tv-logos/database: channels.json (the mapping is here: mapping/)
-REGISTRY_URL = os.environ.get('EPG_REGISTRY_URL', 'https://worldwide-tv-logos.github.io/database').rstrip('/')
+REGISTRY_URL = os.environ.get('EPG_REGISTRY_URL', 'https://cdn.worldwide-tv.dev/database').rstrip('/')
 # where the guides are published (used for the links written in index.json)
-PUBLIC_URL = os.environ.get('EPG_PUBLIC_URL', 'https://worldwide-tv-logos.github.io/epg').rstrip('/')
+PUBLIC_URL = os.environ.get('EPG_PUBLIC_URL', 'https://cdn.worldwide-tv.dev/epg').rstrip('/')
 
 PAST_DAYS = 7          # days kept before today (the sources do not give them back: they come from the archives)
 FUTURE_DAYS = 7        # days published after today
