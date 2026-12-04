@@ -1,0 +1,6 @@
+# Orange TV España (sources/providers.toml)
+
+[[feed]]
+id = "orangetv-es"
+countries = ["es"]
+language = "es"
