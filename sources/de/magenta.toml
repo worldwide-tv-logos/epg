@@ -1,0 +1,11 @@
+# MagentaTV (sources/providers.toml)
+
+[[feed]]
+id = "magenta-de"
+countries = ["de"]
+language = "de"
+
+[[feed]]
+id = "magentatv-de"
+countries = ["de"]
+language = "de"

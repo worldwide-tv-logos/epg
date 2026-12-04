@@ -1,0 +1,6 @@
+# Movistar Plus+ (sources/providers.toml)
+
+[[feed]]
+id = "movistarplus-es"
+countries = ["es"]
+language = "es"

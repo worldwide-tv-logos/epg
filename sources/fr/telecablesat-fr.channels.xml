@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<channels>
+  <channel site="tv-programme.telecablesat.fr" site_id="376" lang="fr" xmltv_id="CanalPlusCaraibes.fr@SD">Canal+ Antilles</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="657" lang="fr" xmltv_id="CanalPlusFamily.fr@SD">Canal+ KIDS</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="2673" lang="fr" xmltv_id="RMCSportLive10.fr@SD">RMC Sport Live 10</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="2674" lang="fr" xmltv_id="RMCSportLive11.fr@SD">RMC Sport Live 11</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="2675" lang="fr" xmltv_id="RMCSportLive12.fr@SD">RMC Sport Live 12</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="2676" lang="fr" xmltv_id="RMCSportLive13.fr@SD">RMC Sport Live 13</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="2677" lang="fr" xmltv_id="RMCSportLive14.fr@SD">RMC Sport Live 14</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="2668" lang="fr" xmltv_id="RMCSportLive5.fr@SD">RMC Sport Live 5</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="2669" lang="fr" xmltv_id="RMCSportLive6.fr@SD">RMC Sport Live 6</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="2670" lang="fr" xmltv_id="RMCSportLive7.fr@SD">RMC Sport Live 7</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="2671" lang="fr" xmltv_id="RMCSportLive8.fr@SD">RMC Sport Live 8</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="2672" lang="fr" xmltv_id="RMCSportLive9.fr@SD">RMC Sport Live 9</channel>
+</channels>

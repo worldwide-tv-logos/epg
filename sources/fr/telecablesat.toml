@@ -1,0 +1,6 @@
+# Télécâble Sat (sources/providers.toml)
+
+[[feed]]
+id = "telecablesat-fr"
+countries = ["fr"]
+language = "fr"

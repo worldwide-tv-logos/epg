@@ -1,0 +1,6 @@
+# mi.tv (sources/providers.toml)
+
+[[feed]]
+id = "mitv-es"
+countries = ["es"]
+language = "es"

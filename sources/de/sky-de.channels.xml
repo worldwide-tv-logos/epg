@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<channels>
+  <channel site="sky.com" site_id="DE#4305" lang="de" xmltv_id="ClipMyHorseTV.de@SD">ClipMyHorse.TV</channel>
+  <channel site="sky.com" site_id="DE#505" lang="de" xmltv_id="DeluxeDance.de@SD">Deluxe Dance by Kontor</channel>
+  <channel site="sky.com" site_id="DE#62" lang="de" xmltv_id="EWTN.de@SD">EWTN katholisches TV</channel>
+  <channel site="sky.com" site_id="DE#1113" lang="de" xmltv_id="GeniusPlusTV.de@SD">Genius Plus</channel>
+  <channel site="sky.com" site_id="DE#46" lang="de" xmltv_id="Handystar2.de@SD">Handystar TV 2</channel>
+  <channel site="sky.com" site_id="DE#102" lang="de" xmltv_id="Handystar.de@SD">Handystar TV HD</channel>
+  <channel site="sky.com" site_id="DE#2616" lang="de" xmltv_id="Juwelo.de@SD">Juwelo TV</channel>
+  <channel site="sky.com" site_id="DE#5807" lang="de" xmltv_id="NiederbayernTVSatellit.de@SD">NIEDERBAYERN TV HD</channel>
+  <channel site="sky.com" site_id="DE#5808" lang="de" xmltv_id="OTVA.de@SD">OTVA HD</channel>
+  <channel site="sky.com" site_id="DE#7507" lang="de" xmltv_id="1730SAT1Bayern.de@SD">SAT.1 Bayern</channel>
+  <channel site="sky.com" site_id="DE#25" lang="de" xmltv_id="1730SAT1REGIONALHamburgSchleswigHolstein.de@SD">SAT.1 HH/SH</channel>
+  <channel site="sky.com" site_id="DE#26" lang="de" xmltv_id="1730SAT1REGIONALLowerSaxonyBremen.de@SD">SAT.1 NS/Bremen</channel>
+  <channel site="sky.com" site_id="DE#30" lang="de" xmltv_id="1730SAT1LIVE.de@SD">SAT.1 RhlPf/Hessen</channel>
+  <channel site="sky.com" site_id="IT#5240" lang="it" xmltv_id="SenderNeuJerusalem.de@SD">Sender Neu Jerusalem</channel>
+  <channel site="sky.com" site_id="DE#899" lang="de" xmltv_id="MeinTVShop.de@SD">meinTVshop</channel>
+</channels>

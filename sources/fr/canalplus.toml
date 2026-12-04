@@ -1,0 +1,6 @@
+# Canal+ (sources/providers.toml)
+
+[[feed]]
+id = "canalplus-fr"
+countries = ["fr"]
+language = "fr"

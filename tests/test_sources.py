@@ -35,7 +35,7 @@ def tree(root: Path, providers: str, files: dict[str, str], grabber: bool = Fals
 
 def test_every_provider_file_is_valid_and_has_a_reader():
     feeds = sources.load(ROOT / 'sources')
-    assert feeds[0].id == 'iptv-epg-at' and feeds[-1].provider == 'teleboy'
+    assert feeds[0].id == 'iptv-epg-at' and feeds[-1].provider == 'telecablesat'
     assert [f.rank for f in feeds] == sorted(f.rank for f in feeds)
     assert set(sources.READERS) == set(sources.KINDS)
     assert all(f.kind in sources.READERS and f.language for f in feeds)

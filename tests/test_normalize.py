@@ -76,3 +76,14 @@ def test_archived_programmes_lose_their_empty_descriptions():
                       Programme(start=NOW, stop=None, title='Film', desc='Un vrai résumé.')]}
     out = normalize.descriptions(progs, normalize.load())
     assert [p.desc for p in out['ch_x']] == ['', 'Un vrai résumé.']
+
+
+def test_a_programme_named_after_its_channel_is_a_placeholder():
+    """sky.com: "BYOBLU" from 00:00 to 06:00, description "BYOBLU"; a described one-show channel keeps its guide."""
+    counts = Counter()
+    progs = [Programme(start=NOW, stop=NOW + timedelta(hours=6), title='BYOBLU', desc='BYOBLU'),
+             Programme(start=NOW + timedelta(hours=6), stop=None, title='Byoblu 24', desc='Notizie.')]
+    out = normalize.programmes(progs, RULES, counts, normalize.channel_keys('ByoBlu.it@SD', ['BYOBLU']))
+    assert [p.title for p in out] == ['Byoblu 24'] and counts == {'name_only': 1}
+    show = [Programme(start=NOW, stop=None, title='Bauer sucht Frau', desc='Inka besucht die Bauern.')]
+    assert normalize.programmes(show, RULES, Counter(), normalize.channel_keys('1', ['Bauer sucht Frau'])) == show

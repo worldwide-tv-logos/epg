@@ -1,0 +1,6 @@
+# MEO (sources/providers.toml)
+
+[[feed]]
+id = "meo-pt"
+countries = ["pt"]
+language = "pt"

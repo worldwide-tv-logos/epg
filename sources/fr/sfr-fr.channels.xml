@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<channels>
+  <channel site="tv.sfr.fr" site_id="3768" lang="fr" xmltv_id="LeFigaroLive.fr@SD">Le Figaro TV</channel>
+  <channel site="tv.sfr.fr" site_id="1750" lang="fr" xmltv_id="viaTelePaese.fr@SD">Télé Paese</channel>
+</channels>

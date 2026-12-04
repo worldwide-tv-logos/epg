@@ -8,7 +8,10 @@ the readers convert them). Per channel:
    with no duration);
 4. a programme that runs past the start of the next one ends there;
 5. a description that says nothing about the programme (`no_desc`: "Aucune description", a link to the source's help
-   page, or only punctuation and invisible characters) is removed, the programme kept.
+   page, or only punctuation and invisible characters) is removed, the programme kept;
+6. a programme whose title is only the channel's name (one of its display names, or its guide ID), with no
+   description or subtitle other than that name, is a placeholder ("ByoBlu" from 00:00 to 06:00): it is removed
+   (`name_only`). A channel showing one programme all day keeps it when its programmes are described.
 
 Programmes saying the channel is off air (`off_air`) are kept: they cover no hours when a feed is chosen
 (merge.py) and are not compared between feeds (consistency.py). What was changed is counted per feed
@@ -62,7 +65,14 @@ def load(path: Path = RULES) -> Rules:
     return Rules(**keys)
 
 
-def programmes(progs: list[Programme], rules: Rules, counts: Counter) -> list[Programme]:
+def channel_keys(guide_id: str, names: list[str]) -> frozenset[str]:
+    """The title keys of a channel's own names: its display names and its guide ID ("ByoBlu.it@SD" -> "byoblu")."""
+    bare = guide_id.split('@')[0].rsplit('.', 1)[0]
+    return frozenset(filter(None, [title_key(n) for n in names] + [title_key(bare)]))
+
+
+def programmes(progs: list[Programme], rules: Rules, counts: Counter,
+               own: frozenset[str] = frozenset()) -> list[Programme]:
     kept = []
     for p in progs:
         if rules.is_no_guide(p.title):
@@ -75,6 +85,9 @@ def programmes(progs: list[Programme], rules: Rules, counts: Counter) -> list[Pr
             if p.desc and rules.is_no_desc(p.desc):
                 counts['no_desc'] += 1
                 p = replace(p, desc='')
+            if title_key(p.title) in own and all(not t or title_key(t) in own for t in (p.desc, p.subtitle)):
+                counts['name_only'] += 1
+                continue
             kept.append(p)
     by_start: dict = {}
     for p in sorted(kept, key=lambda p: p.start):
@@ -104,7 +117,7 @@ def guide(g: Guide, rules: Rules) -> tuple[Guide, Counter]:
     counts: Counter = Counter()
     progs = {}
     for gid, ps in g.programmes.items():
-        kept = programmes(ps, rules, counts)
+        kept = programmes(ps, rules, counts, channel_keys(gid, g.names.get(gid, [])))
         if kept:
             progs[gid] = kept
         else:
