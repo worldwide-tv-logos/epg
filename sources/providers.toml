@@ -61,6 +61,16 @@ role = "main"
 
 # XML TV Fr: one file for France and the French-speaking channels of Belgium, Switzerland and Canada,
 # the longest horizon of the French sources (about 8 days).
+# Orange TV España: programmes of its TV guide (orangetv.orange.es), read by the iptv-org/epg grabber in the
+# workflow, about 2 days ahead, times in UTC. Three files per day give every channel at once: the whole channel list
+# costs no more requests than one channel. Its channels without an iptv-org ID are written with Orange's number
+# ("1033") and mapped by name, else by alias.
+[provider.orangetv]
+name = "Orange TV España"
+kind = "iptv-org"
+rank = 3
+role = "main"
+
 [provider.xmltvfr]
 name = "XML TV Fr"
 kind = "xmltv"
