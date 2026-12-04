@@ -32,7 +32,8 @@ from pathlib import Path
 
 UTC = dt.UTC
 DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']
-MAX_WAIT = 350 * 60          # a job lasts 6 hours at most
+MAX_WAIT = 60 * 60           # an hour at most: a new version of the clock takes over within the hour (a clock
+                             # sleeping 6 hours kept running the old code that long after a change)
 MIN_WAIT = 5 * 60
 
 
