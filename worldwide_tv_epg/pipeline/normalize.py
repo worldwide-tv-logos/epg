@@ -93,6 +93,12 @@ def programmes(progs: list[Programme], rules: Rules, counts: Counter) -> list[Pr
     return out
 
 
+def descriptions(programmes: dict[str, list[Programme]], rules: Rules) -> dict[str, list[Programme]]:
+    """The empty descriptions removed from programmes already normalised (archives published before a `no_desc`)."""
+    return {cid: [replace(p, desc='') if p.desc and rules.is_no_desc(p.desc) else p for p in progs]
+            for cid, progs in programmes.items()}
+
+
 def guide(g: Guide, rules: Rules) -> tuple[Guide, Counter]:
     """The guide normalised, and what was changed. A channel left with no programme is dropped."""
     counts: Counter = Counter()
