@@ -17,7 +17,7 @@ Daily review of the guides by Claude (review.py, .github/workflows/review.yml):
   missing            a guide channel of a channel not in the registry yet (mapping/missing.csv -> missing.json)
   dismiss            a case with nothing to change, or not provable: not proposed again for 90 days
   find               registry channels by name or ID
-  title              add a title to rules/normalize.toml (`no_guide` or `off_air`)
+  title              add a title to rules/normalize.toml (`no_guide`, `off_air`, or a description: `no_desc`)
   verdict            the reviewer's decision for the workflow (temp/verdict.json)
 """
 import argparse
@@ -374,7 +374,7 @@ def main(argv: list[str] | None = None) -> int:
     f.add_argument('--registry', default=config.REGISTRY_URL)
     f.set_defaults(func=cmd_find)
     t = sub.add_parser('title', help='add a title read by the normalisation (rules/normalize.toml)')
-    t.add_argument('kind', choices=['no_guide', 'off_air'])
+    t.add_argument('kind', choices=['no_guide', 'off_air', 'no_desc'])
     t.add_argument('title')
     t.add_argument('--reason', default='')
     t.set_defaults(func=cmd_title)

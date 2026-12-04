@@ -33,6 +33,23 @@ ahead. The [releases](https://github.com/worldwide-tv-logos/epg/releases) keep 3
 ]}
 ```
 
+A programme gives everything its source gives; a field the source does not give is left out:
+
+| Field | Content |
+|---|---|
+| `start`, `stop` | UTC times (`stop` missing when the source gives none) |
+| `title`, `subtitle`, `desc` | title, episode title, description (in the language of the source) |
+| `categories`, `keywords` | genres, keywords |
+| `episode`, `episode_ns` | episode as shown (`S2 E5`), and its XMLTV numbering when given (`1.4.`, from 0) |
+| `icon`, `images` | main image, other images (posters, backdrops) |
+| `credits` | people by role: `director`, `actor`, `writer`, `adapter`, `producer`, `composer`, `editor`, `presenter`, `commentator`, `guest` (an actor's role in brackets: `Dave Bautista (Max)`) |
+| `date`, `countries` | year of production, countries of production |
+| `ratings`, `star_ratings` | age ratings and marks, `{"system": "CSA", "value": "-10"}` |
+| `review`, `quality` | a short review, the video quality (`HD`) |
+| `new`, `live`, `premiere`, `previously_shown` | `true` when the source says so |
+
+The XMLTV files give the same fields with their XMLTV elements.
+
 A day is a UTC day: a programme belongs to the day it starts. Times are UTC (ISO 8601). The channel IDs are those
 of worldwide-tv-logos (`channels.json`): one ID gives both the logo and the guide.
 

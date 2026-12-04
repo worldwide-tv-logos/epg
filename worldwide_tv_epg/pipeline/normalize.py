@@ -6,7 +6,9 @@ the readers convert them). Per channel:
 2. programmes without a title, or that end before they start or when they start, are removed;
 3. of two programmes starting at the same time, the longest is kept (some sources give a programme twice, first
    with no duration);
-4. a programme that runs past the start of the next one ends there.
+4. a programme that runs past the start of the next one ends there;
+5. a description that says nothing about the programme (`no_desc`: "Aucune description", a link to the source's help
+   page, or only punctuation and invisible characters) is removed, the programme kept.
 
 Programmes saying the channel is off air (`off_air`) are kept: they cover no hours when a feed is chosen
 (merge.py) and are not compared between feeds (consistency.py). What was changed is counted per feed
@@ -33,6 +35,11 @@ def title_key(title: str) -> str:
 class Rules:
     no_guide: frozenset[str] = field(default_factory=frozenset)     # title keys
     off_air: frozenset[str] = field(default_factory=frozenset)
+    no_desc: frozenset[str] = field(default_factory=frozenset)
+
+    def is_no_desc(self, desc: str) -> bool:
+        key = title_key(desc)
+        return not key or key in self.no_desc
 
     def is_no_guide(self, title: str) -> bool:
         return title_key(title) in self.no_guide
@@ -46,10 +53,10 @@ NO_RULES = Rules()      # no title read (the default of merge and consistency, f
 
 def load(path: Path = RULES) -> Rules:
     data = tomllib.loads(path.read_text(encoding='utf-8'))
-    unknown = set(data) - {'no_guide', 'off_air'}
+    unknown = set(data) - {'no_guide', 'off_air', 'no_desc'}
     if unknown:
         raise ValueError(f'{path.name}: unknown keys {sorted(unknown)}')
-    keys = {k: frozenset(filter(None, map(title_key, data.get(k, [])))) for k in ('no_guide', 'off_air')}
+    keys = {k: frozenset(filter(None, map(title_key, data.get(k, [])))) for k in ('no_guide', 'off_air', 'no_desc')}
     if keys['no_guide'] & keys['off_air']:
         raise ValueError(f'{path.name}: titles in both lists: {sorted(keys["no_guide"] & keys["off_air"])}')
     return Rules(**keys)
@@ -65,6 +72,9 @@ def programmes(progs: list[Programme], rules: Rules, counts: Counter) -> list[Pr
         elif p.stop is not None and p.stop <= p.start:
             counts['no_duration'] += 1
         else:
+            if p.desc and rules.is_no_desc(p.desc):
+                counts['no_desc'] += 1
+                p = replace(p, desc='')
             kept.append(p)
     by_start: dict = {}
     for p in sorted(kept, key=lambda p: p.start):

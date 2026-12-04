@@ -59,3 +59,12 @@ def test_off_air_hours_do_not_count_when_a_feed_is_chosen(reg):
              for f, g in (('off', off), ('real', real))]
     assert merge.merge(feeds, reg, NOW).chosen == {'ch_tf1': 'off'}
     assert merge.merge(feeds, reg, NOW, rules=RULES).chosen == {'ch_tf1': 'real'}
+
+
+def test_descriptions_that_say_nothing_are_removed_the_programme_kept():
+    rules = normalize.load()
+    counts = Counter()
+    progs = [Programme(start=NOW + timedelta(minutes=i), stop=None, title='Film', desc=d) for i, d in
+             enumerate(['https://iptv-epg.org/help', 'Aucune description.', '\u202b\u202c.', 'Un vrai résumé.'])]
+    out = normalize.programmes(progs, rules, counts)
+    assert [p.desc for p in out] == ['', '', '', 'Un vrai résumé.'] and counts == {'no_desc': 3}
