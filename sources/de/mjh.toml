@@ -1,0 +1,7 @@
+# i.mjh.nz (sources/providers.toml)
+
+[[feed]]
+id = "plutotv-de"
+url = "https://i.mjh.nz/PlutoTV/de.xml.gz"
+countries = ["de"]
+language = "de"

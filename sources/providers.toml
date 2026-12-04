@@ -12,6 +12,11 @@
 [grabber]
 repository = "iptv-org/epg"
 commit = "c91ce94fa60a8e524fdf21f0f41295782695716f"
+# how the websites are read, for every grabbed provider (a provider can set its own: a slow website, one that refuses
+# many requests at once): days ahead, requests at the same time, seconds before a request is given up
+days = 3
+max_connections = 2
+timeout = 30
 
 # beIN SPORTS: programmes of its official website (beinsports.com), read by the iptv-org/epg grabber in the workflow,
 # 3 days ahead, times in UTC (measured equal to EPGShare01 on beIN Sports France: 53 of 56 starts identical).
@@ -126,6 +131,16 @@ role = "main"
 [provider.telecablesat]
 name = "Télécâble Sat"
 kind = "iptv-org"
+rank = 3
+role = "main"
+
+# i.mjh.nz: XMLTV files of the free streaming services (Pluto TV, Samsung TV Plus, Plex...), published by Matt
+# Huisman (public repository matthuisman/i.mjh.nz, updated every day), times in UTC, about one day ahead: every pass
+# reads them again. Pluto TV Germany only (2026-12-04: 204 channels, 49 mapped, 46 with no other guide); the other
+# files gave few channels the registry has without a guide.
+[provider.mjh]
+name = "i.mjh.nz"
+kind = "xmltv"
 rank = 3
 role = "main"
 

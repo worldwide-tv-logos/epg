@@ -94,8 +94,10 @@ def cmd_grab(args) -> int:
     failed = 0
     for f in chosen:
         channels = Path(args.sources).resolve().parent / f.channels
+        grab = dict(f.grab)            # days, max_connections, timeout: sources/providers.toml
         cmd = [shutil.which('npm') or 'npm', 'run', 'grab', '---', f'--channels={channels}',
-               f'--output={out / (f.id + ".xml")}', f'--days={args.days}', '--maxConnections=2', '--timeout=30000']
+               f'--output={out / (f.id + ".xml")}', f'--days={args.days or grab["days"]}',
+               f'--maxConnections={grab["max_connections"]}', f'--timeout={grab["timeout"] * 1000}']
         try:
             done = _run(cmd, folder)
             tail = re.sub(r'\x1b\[[0-9;]*m|[^\x20-\x7e]', '', ' '.join(done.stdout.strip().splitlines()[-2:]))
@@ -322,7 +324,7 @@ def main(argv: list[str] | None = None) -> int:
     g = sub.add_parser('grab', help='grab feeds of kind iptv-org with the grabbers of iptv-org/epg (Node.js 22)')
     g.add_argument('feeds', nargs='*', help='feed IDs, e.g. blue-ch')
     g.add_argument('--all', action='store_true', help='every grabbed feed (the workflow)')
-    g.add_argument('--days', type=int, default=3)
+    g.add_argument('--days', type=int, help='days ahead, instead of those of sources/providers.toml (a quick test)')
     g.add_argument('--out', default='grabbed', help='where `<feed id>.xml` is written (read by `epg run --grabbed`)')
     g.add_argument('--grabber', default=str(ROOT / 'grabber'), help='clone of iptv-org/epg at the pinned commit')
     g.set_defaults(func=cmd_grab)
