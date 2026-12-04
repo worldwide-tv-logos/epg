@@ -108,6 +108,21 @@ def cmd_grab(args) -> int:
     return 1 if failed else 0
 
 
+def shortfall(feed, read: int, root: Path) -> str:
+    """Why a feed that was read gave too little: no channel, fewer than its `min_channels`, or else a grabbed feed (a
+    website that broke, or now refuses the workflow) under half of its channel list. '' when it gave enough."""
+    if not read:
+        return 'no channel read'
+    if feed.min_channels:
+        return f'{read} channels read, fewer than its min_channels ({feed.min_channels})' \
+            if read < feed.min_channels else ''
+    if feed.grabbed:
+        listed = len(re.findall(r'<channel\b', (root / feed.channels).read_text(encoding='utf-8')))
+        if read * 2 < listed:
+            return f'{read} of the {listed} channels of its list grabbed'
+    return ''
+
+
 def cmd_run(args) -> int:
     now = datetime.now(UTC)
     days = window.days(now.date())
@@ -133,7 +148,11 @@ def cmd_run(args) -> int:
         mapped[feed.id] = mapping.feed_mapping(reg, feed, read)
         status[feed.id] = {'ok': True, 'provider': feed.provider, 'channels': len(read.programmes),
                            'normalised': dict(sorted(changed.items()))}
-        print(f'{feed.id}: {len(read.programmes)} channels' + (f', normalised {dict(changed)}' if changed else ''))
+        short = shortfall(feed, len(read.programmes), Path(args.sources).resolve().parent)
+        if short:                   # its programmes are still used; the feed is reported (health, daily review)
+            status[feed.id].update(ok=False, error=short)
+        print(f'{feed.id}: {len(read.programmes)} channels' + (f', normalised {dict(changed)}' if changed else '')
+              + (f', FAILED ({short})' if short else ''))
     merged = merge.merge(guides, reg, now, rules=rules)
     chosen = Counter(merged.chosen.values())
     for fid, n in merged.mapped.items():

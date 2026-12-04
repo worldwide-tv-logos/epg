@@ -4,3 +4,5 @@
 id = "telecablesat-fr"
 countries = ["fr"]
 language = "fr"
+# its list holds RMC Sport Live 5 to 14 (programmes only on match days): the 2 other channels every pass
+min_channels = 2

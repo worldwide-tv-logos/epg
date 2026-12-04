@@ -54,18 +54,6 @@ kind = "xmltv"
 rank = 1
 role = "main"
 
-# Teleboy: programmes of the Swiss TV platform (teleboy.ch), read by the iptv-org/epg grabber in the workflow,
-# 3 days ahead, times in UTC. Channel list: the Swiss channels of the registry, and channels of other countries
-# without a guide elsewhere. Measured on 2026-12-01 against the published guide: 79 % of starts identical on 54
-# channels, no constant shift.
-[provider.teleboy]
-name = "Teleboy"
-kind = "iptv-org"
-rank = 3
-role = "main"
-
-# XML TV Fr: one file for France and the French-speaking channels of Belgium, Switzerland and Canada,
-# the longest horizon of the French sources (about 8 days).
 # canalplus.com: the TV guides of Canal+ in France and abroad (Africa, overseas), read by the iptv-org/epg grabber in the workflow, about 2 days ahead. Channel list: channels of the
 # registry without a guide elsewhere (2026-12-04), each mapped by an alias (mapping/aliases.csv).
 [provider.canalplus]
@@ -106,9 +94,6 @@ kind = "iptv-org"
 rank = 3
 role = "main"
 
-
-
-
 # tv.sfr.fr: the TV guide of SFR (France: regional channels), read by the iptv-org/epg grabber in the workflow, about 2 days ahead. Channel list: channels of the
 # registry without a guide elsewhere (2026-12-04), each mapped by an alias (mapping/aliases.csv).
 [provider.sfr]
@@ -124,7 +109,6 @@ name = "Sky"
 kind = "iptv-org"
 rank = 3
 role = "main"
-
 
 # tv-programme.telecablesat.fr: French TV guide (RMC Sport Live, overseas), read by the iptv-org/epg grabber in the workflow, about 2 days ahead. Channel list: channels of the
 # registry without a guide elsewhere (2026-12-04), each mapped by an alias (mapping/aliases.csv).
@@ -154,6 +138,8 @@ kind = "iptv-org"
 rank = 3
 role = "main"
 
+# XML TV Fr: one file for France and the French-speaking channels of Belgium, Switzerland and Canada,
+# the longest horizon of the French sources (about 8 days).
 [provider.xmltvfr]
 name = "XML TV Fr"
 kind = "xmltv"

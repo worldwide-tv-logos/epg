@@ -66,6 +66,7 @@ class Feed:
     channels: str = ''     # grabbed feed: its channel list, relative to the repository root
     file: str = ''         # the file declaring it, relative to the repository root
     grab: tuple[tuple[str, int], ...] = ()   # grabbed feed: its settings (days, max_connections, timeout)
+    min_channels: int = 0  # fewest channels a pass must read (0: one, or half of a grabbed feed's channel list)
 
     @property
     def grabbed(self) -> bool:
@@ -161,10 +162,13 @@ def _feeds(path: Path, key: str, p: dict, root: Path, defaults: dict[str, int]) 
     cc, rel = path.parent.name, path.relative_to(root).as_posix()
     feeds = []
     for i, f in enumerate(_toml(path).get('feed', []), 1):
-        unknown = set(f) - {'id', 'url', 'countries', 'language', 'time_offset'}
+        unknown = set(f) - {'id', 'url', 'countries', 'language', 'time_offset', 'min_channels'}
         if unknown:
             raise SourceError(f'{rel}: feed #{i}: unknown setting {sorted(unknown)}')
         fid, countries, url = f.get('id', ''), f.get('countries', []), f.get('url', '')
+        least = f.get('min_channels', 0)
+        if not isinstance(least, int) or isinstance(least, bool) or least < 0:
+            raise SourceError(f'{rel}: feed #{i}: min_channels must be a whole number from 0')
         if not _ID.match(fid):
             raise SourceError(f'{rel}: feed #{i}: invalid id {fid!r}')
         if not countries or not all(isinstance(c, str) and _CC.match(c) for c in countries):
@@ -185,7 +189,7 @@ def _feeds(path: Path, key: str, p: dict, root: Path, defaults: dict[str, int]) 
         feeds.append(Feed(id=fid, url=url, countries=tuple(countries),
                           language=f.get('language', p.get('language', '')), provider=key, name=p['name'],
                           kind=p['kind'], rank=p['rank'], role=p.get('role', 'main'), time_offset=offset,
-                          channels=channels, file=rel, grab=grab))
+                          channels=channels, file=rel, grab=grab, min_channels=least))
     if not feeds:
         raise SourceError(f'{rel}: no feed ([[feed]])')
     return feeds

@@ -1,9 +1,10 @@
-# A pull request opened by a workflow starts no workflow: the daily review starts this one on its branch
-# (workflow_dispatch) and merges only when it passes.
+# Every push, on any branch (a pull request is checked by the push of its branch). A pull request opened by a
+# workflow starts no workflow: the daily review starts this one on its branch (workflow_dispatch) and merges only
+# when it passes. No `pull_request` trigger: on the pull requests of the bot it only gave empty runs counted as
+# failures.
 name: check
 on:
   push:
-  pull_request:
   workflow_dispatch:
 permissions:
   contents: read

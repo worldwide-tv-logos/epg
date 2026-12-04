@@ -49,6 +49,7 @@ countries = ["fr"]      # where its channels are looked for when matching by nam
 | `rank` | a provider that is better (longer horizon, more details) gets a smaller rank; feeds of the same rank are taken by provider key, then country folder, then their order in the file |
 | `role` | `fallback` for a copy of another source or a source we only want when the main ones fail (it never replaces a main feed for a channel) |
 | `time_offset` | only when the times are measured wrong by a constant offset (compare with another source on the same channels); in `[provider]` for every feed, or in one `[[feed]]` for that feed only |
+| `min_channels` | in a `[[feed]]`: the fewest channels a pass must read. A feed under it is reported as failed in `status.json` (its programmes are still used), so the health check and the daily review see it. Without it: at least one channel, and for a grabbed feed half of its channel list. Set it for a list holding event channels (programmes on match days only) |
 
 ## 2. Measure it
 
