@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<channels>
+  <channel site="movistarplus.es" site_id="RED" lang="es" xmltv_id="CanalRed.es@SD">Canal RED</channel>
+  <channel site="movistarplus.es" site_id="CPACCI" lang="es" xmltv_id="AccionporMovistarPlusPlus.es@SD">M+ Acción</channel>
+  <channel site="movistarplus.es" site_id="DCESP" lang="es" xmltv_id="CineEspanolporMovistarPlusPlus.es@SD">M+ Cine Español</channel>
+  <channel site="movistarplus.es" site_id="MCLAS" lang="es" xmltv_id="ClasicosporMovistarPlusPlus.es@SD">M+ Clásicos</channel>
+  <channel site="movistarplus.es" site_id="CPCOME" lang="es" xmltv_id="ComediaporMovistarPlusPlus.es@SD">M+ Comedia</channel>
+  <channel site="movistarplus.es" site_id="USOP3" lang="es" xmltv_id="Deportes4porMovistarPlus.es@SD">M+ Deportes 4</channel>
+  <channel site="movistarplus.es" site_id="USOP11" lang="es" xmltv_id="Deportes5porMovistarPlus.es@SD">M+ Deportes 5</channel>
+  <channel site="movistarplus.es" site_id="MULTI8" lang="es" xmltv_id="Deportes6porMovistarPlus.es@SD">M+ Deportes 6</channel>
+  <channel site="movistarplus.es" site_id="MULTI6" lang="es" xmltv_id="Deportes7porMovistarPlus.es@SD">M+ Deportes 7</channel>
+  <channel site="movistarplus.es" site_id="MULTI9" lang="es" xmltv_id="Deportes8porMovistarPlus.es@SD">M+ Deportes 8</channel>
+  <channel site="movistarplus.es" site_id="MDOC" lang="es" xmltv_id="DocumentalesporMovistarPlusPlus.es@SD">M+ Documentales</channel>
+  <channel site="movistarplus.es" site_id="CPCOLE" lang="es" xmltv_id="DramaporMovistarPlusPlus.es@SD">M+ Drama</channel>
+  <channel site="movistarplus.es" site_id="MV1" lang="es" xmltv_id="CineporMovistarPlusPlus.es@SD">M+ Estrenos</channel>
+  <channel site="movistarplus.es" site_id="GOLF2" lang="es" xmltv_id="Golf2porMovistarPlusPlus.es@SD">M+ Golf 2</channel>
+  <channel site="movistarplus.es" site_id="MINDI" lang="es" xmltv_id="IndieporMovistarPlusPlus.es@SD">M+ Indie</channel>
+  <channel site="movistarplus.es" site_id="MLIG3" lang="es" xmltv_id="LaLigaTV4porMovistarPlusPlus.es@SD">M+ LALIGA 4</channel>
+  <channel site="movistarplus.es" site_id="CHAP9" lang="es" xmltv_id="LigadeCampeones10porMovistarPlusPlus.es@SD">M+ Liga de Campeones 10</channel>
+  <channel site="movistarplus.es" site_id="CHAP10" lang="es" xmltv_id="LigadeCampeones11porMovistarPlusPlus.es@SD">M+ Liga de Campeones 11</channel>
+  <channel site="movistarplus.es" site_id="CHAP11" lang="es" xmltv_id="LigadeCampeones12porMovistarPlusPlus.es@SD">M+ Liga de Campeones 12</channel>
+  <channel site="movistarplus.es" site_id="CHAP12" lang="es" xmltv_id="LigadeCampeones13porMovistarPlusPlus.es@SD">M+ Liga de Campeones 13</channel>
+  <channel site="movistarplus.es" site_id="CHAP4" lang="es" xmltv_id="LigadeCampeones5porMovistarPlusPlus.es@SD">M+ Liga de Campeones 5</channel>
+  <channel site="movistarplus.es" site_id="CHAP5" lang="es" xmltv_id="LigadeCampeones6porMovistarPlusPlus.es@SD">M+ Liga de Campeones 6</channel>
+  <channel site="movistarplus.es" site_id="CHAP6" lang="es" xmltv_id="LigadeCampeones7porMovistarPlusPlus.es@SD">M+ Liga de Campeones 7</channel>
+  <channel site="movistarplus.es" site_id="CHAP7" lang="es" xmltv_id="LigadeCampeones8porMovistarPlusPlus.es@SD">M+ Liga de Campeones 8</channel>
+  <channel site="movistarplus.es" site_id="CHAP8" lang="es" xmltv_id="LigadeCampeones9porMovistarPlusPlus.es@SD">M+ Liga de Campeones 9</channel>
+  <channel site="movistarplus.es" site_id="MORIG" lang="es" xmltv_id="OriginalesporMovistarPlusPlus.es@SD">M+ Originales</channel>
+  <channel site="movistarplus.es" site_id="MELLAV" lang="es" xmltv_id="EllasVamosporMovistarPlusPlus.es@SD">M+ Vamos 3</channel>
+</channels>

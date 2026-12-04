@@ -61,6 +61,74 @@ role = "main"
 
 # XML TV Fr: one file for France and the French-speaking channels of Belgium, Switzerland and Canada,
 # the longest horizon of the French sources (about 8 days).
+# canalplus.com: the TV guides of Canal+ in France and abroad (Africa, overseas), read by the iptv-org/epg grabber in the workflow, about 2 days ahead. Channel list: channels of the
+# registry without a guide elsewhere (2026-12-04), each mapped by an alias (mapping/aliases.csv).
+[provider.canalplus]
+name = "Canal+"
+kind = "iptv-org"
+rank = 3
+role = "main"
+
+# www.magenta.tv and web.magentatv.de: the TV guide of Deutsche Telekom (regional, RTL+ and FAST channels), read by the iptv-org/epg grabber in the workflow, about 2 days ahead. Channel list: channels of the
+# registry without a guide elsewhere (2026-12-04), each mapped by an alias (mapping/aliases.csv).
+[provider.magenta]
+name = "MagentaTV"
+kind = "iptv-org"
+rank = 3
+role = "main"
+
+# meo.pt: the TV guide of MEO (Portugal), read by the iptv-org/epg grabber in the workflow, about 2 days ahead. Channel list: channels of the
+# registry without a guide elsewhere (2026-12-04), each mapped by an alias (mapping/aliases.csv).
+[provider.meo]
+name = "MEO"
+kind = "iptv-org"
+rank = 3
+role = "main"
+
+# mi.tv: TV guides of Latin America (international Spanish and Portuguese channels), read by the iptv-org/epg grabber in the workflow, about 2 days ahead. Channel list: channels of the
+# registry without a guide elsewhere (2026-12-04), each mapped by an alias (mapping/aliases.csv).
+[provider.mitv]
+name = "mi.tv"
+kind = "iptv-org"
+rank = 3
+role = "main"
+
+# movistarplus.es: the TV guide of Movistar Plus+ (its own channels), read by the iptv-org/epg grabber in the workflow, about 2 days ahead. Channel list: channels of the
+# registry without a guide elsewhere (2026-12-04), each mapped by an alias (mapping/aliases.csv).
+[provider.movistarplus]
+name = "Movistar Plus+"
+kind = "iptv-org"
+rank = 3
+role = "main"
+
+
+
+
+# tv.sfr.fr: the TV guide of SFR (France: regional channels), read by the iptv-org/epg grabber in the workflow, about 2 days ahead. Channel list: channels of the
+# registry without a guide elsewhere (2026-12-04), each mapped by an alias (mapping/aliases.csv).
+[provider.sfr]
+name = "SFR"
+kind = "iptv-org"
+rank = 3
+role = "main"
+
+# sky.com: the TV guide of Sky (Italian and German channels on the Sky platforms), read by the iptv-org/epg grabber in the workflow, about 2 days ahead. Channel list: channels of the
+# registry without a guide elsewhere (2026-12-04), each mapped by an alias (mapping/aliases.csv).
+[provider.sky]
+name = "Sky"
+kind = "iptv-org"
+rank = 3
+role = "main"
+
+
+# tv-programme.telecablesat.fr: French TV guide (RMC Sport Live, overseas), read by the iptv-org/epg grabber in the workflow, about 2 days ahead. Channel list: channels of the
+# registry without a guide elsewhere (2026-12-04), each mapped by an alias (mapping/aliases.csv).
+[provider.telecablesat]
+name = "Télécâble Sat"
+kind = "iptv-org"
+rank = 3
+role = "main"
+
 # Orange TV España: programmes of its TV guide (orangetv.orange.es), read by the iptv-org/epg grabber in the
 # workflow, about 2 days ahead, times in UTC. Three files per day give every channel at once: the whole channel list
 # costs no more requests than one channel. Its channels without an iptv-org ID are written with Orange's number

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<channels>
+  <channel site="meo.pt" site_id="ARTV" lang="pt" xmltv_id="ARTV.pt@SD">ARTV</channel>
+  <channel site="meo.pt" site_id="ALMALUS" lang="pt" xmltv_id="AlmaLusa.pt@SD">Alma Lusa</channel>
+  <channel site="meo.pt" site_id="AZORES" lang="pt" xmltv_id="VITECAzoresTV.pt@SD">Azores TV</channel>
+  <channel site="meo.pt" site_id="BOMSOM" lang="pt" xmltv_id="BomSomTV.pt@SD">BomSom TV</channel>
+  <channel site="meo.pt" site_id="CAÇAVHD" lang="pt" xmltv_id="Cazavision.es@SD">Caçavision</channel>
+  <channel site="meo.pt" site_id="CONECTV" lang="pt" xmltv_id="ConecTVAlgarve.pt@SD">Conectv</channel>
+  <channel site="meo.pt" site_id="CONTALA" lang="pt" xmltv_id="ContaLa.pt@HD">Conta Lá</channel>
+  <channel site="meo.pt" site_id="EURN" lang="pt" xmltv_id="EuronewsPortuguese.fr@SD">Euronews</channel>
+  <channel site="meo.pt" site_id="NOVOT" lang="pt" xmltv_id="NovoTempoPortugal.pt@SD">NOVO TEMPO</channel>
+  <channel site="meo.pt" site_id="UME" lang="pt" xmltv_id="CanalUmEuropa.pt@SD">UM Europa</channel>
+</channels>

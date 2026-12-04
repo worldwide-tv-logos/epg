@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<channels>
+  <channel site="canalplus.com" site_id="#364" lang="fr" xmltv_id="">A LA UNE</channel>
+  <channel site="canalplus.com" site_id="bf#180012" lang="fr" xmltv_id="">AFRICA 24 ENGLISH</channel>
+  <channel site="canalplus.com" site_id="bf#180009" lang="fr" xmltv_id="">AFRICA 24 SPORT</channel>
+  <channel site="canalplus.com" site_id="au#170038" lang="fr" xmltv_id="">CINE NANAR</channel>
+  <channel site="canalplus.com" site_id="au#170032" lang="fr" xmltv_id="">EMOTION'L</channel>
+  <channel site="canalplus.com" site_id="au#170006" lang="fr" xmltv_id="">EVANGILE TV</channel>
+  <channel site="canalplus.com" site_id="bf#180319" lang="fr" xmltv_id="">GULLI BIL ARABI</channel>
+  <channel site="canalplus.com" site_id="#562" lang="fr" xmltv_id="MultiSports1.fr@SD">MULTISPORTS 1</channel>
+  <channel site="canalplus.com" site_id="#563" lang="fr" xmltv_id="MultiSports2.fr@SD">MULTISPORTS 2</channel>
+  <channel site="canalplus.com" site_id="#564" lang="fr" xmltv_id="MultiSports3.fr@SD">MULTISPORTS 3</channel>
+  <channel site="canalplus.com" site_id="#565" lang="fr" xmltv_id="MultiSports4.fr@SD">MULTISPORTS 4</channel>
+  <channel site="canalplus.com" site_id="#566" lang="fr" xmltv_id="MultiSports5.fr@SD">MULTISPORTS 5</channel>
+  <channel site="canalplus.com" site_id="#567" lang="fr" xmltv_id="MultiSports6.fr@SD">MULTISPORTS 6</channel>
+  <channel site="canalplus.com" site_id="bl#150942" lang="fr" xmltv_id="">STUDIOCANAL TV</channel>
+</channels>

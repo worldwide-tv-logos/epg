@@ -25,7 +25,8 @@ worldwide-tv-epg is one of the aggregators of the organisation:
    programmes starting at the same time the longest is kept; a programme running past the next one's start ends
    there. Off-air programmes ("Sendepause", "Fin des programmes", also in `rules/normalize.toml`) are kept but
    cover no hours when a feed is chosen. A description that says nothing (`no_desc`: "Aucune description", a
-   link to the source's help page) is removed, the programme kept. What was changed is counted per feed in `status.json` (`normalised`).
+   link to the source's help page) is removed, the programme kept; a programme whose title is only the channel's
+   name, with nothing else to say, is a placeholder and is removed (`name_only`). What was changed is counted per feed in `status.json` (`normalised`).
 3. **Map** each guide channel to a registry channel (`pipeline/mapping.py`): its alias in `mapping/aliases.csv`
    (source, guide ID, channel: set by review or proven by the programmes; `none` for a guide channel that must map
    to nothing, a filler or another channel than its ID says), else its guide ID when it is one of the

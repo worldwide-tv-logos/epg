@@ -64,7 +64,7 @@ jobs:
         with:
           node-version: 22
       - name: grab the feeds of kind iptv-org
-        timeout-minutes: 20
+        timeout-minutes: 30
         continue-on-error: true      # without the grabbers, the pass still publishes the other sources
         run: uv run epg grab --all
       - name: guides already published for the window (past days, and a source that fails keeps its channels)

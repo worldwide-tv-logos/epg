@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<channels>
+  <channel site="mi.tv" site_id="ar#galicia-tv" lang="es" xmltv_id="GaliciaTVAmerica.es@SD">Galicia TV</channel>
+  <channel site="mi.tv" site_id="br#rtpi-brasil" lang="pt" xmltv_id="RTPmAmerica.pt@SD">RTP Mundo</channel>
+  <channel site="mi.tv" site_id="ar#tve" lang="es" xmltv_id="TVEInternacionalAmerica.es@SD">TVE</channel>
+  <channel site="mi.tv" site_id="br#trace-brazuca" lang="pt" xmltv_id="TraceBrazuca.fr@SD">Trace Brazuca</channel>
+</channels>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<channels>
+  <channel site="sky.com" site_id="IT#5460" lang="it" xmltv_id="ArteInvestimenti.it@SD">ArteIn</channel>
+  <channel site="sky.com" site_id="IT#5491" lang="it" xmltv_id="ByoBlu.it@SD">BYOBLU</channel>
+  <channel site="sky.com" site_id="IT#5549" lang="it" xmltv_id="BeJoykids.it@HD">BeJoy.kids</channel>
+  <channel site="sky.com" site_id="IT#5108" lang="it" xmltv_id="CanaleItalia84.it@SD">Canale Italia 84</channel>
+  <channel site="sky.com" site_id="IT#5504" lang="it" xmltv_id="">Giornale Radio</channel>
+  <channel site="sky.com" site_id="IT#5418" lang="it" xmltv_id="ItalianFishingTV.it@SD">Italian Fishing Tv</channel>
+  <channel site="sky.com" site_id="IT#5508" lang="it" xmltv_id="Juwelo.it@SD">JUWELO</channel>
+  <channel site="sky.com" site_id="IT#976" lang="it" xmltv_id="KissKissTV.it@SD">Kiss Kiss Tv HD</channel>
+  <channel site="sky.com" site_id="IT#5429" lang="it" xmltv_id="LaCTV.it@SD">LaC Sat</channel>
+  <channel site="sky.com" site_id="IT#5500" lang="it" xmltv_id="MarcoPoloTravelTV.it@SD">MARCOPOLO</channel>
+  <channel site="sky.com" site_id="IT#2213" lang="it" xmltv_id="OrlerTV.it@SD">Orler TV</channel>
+  <channel site="sky.com" site_id="IT#5480" lang="it" xmltv_id="RDSSocialTV.it@SD">RDS Social TV</channel>
+  <channel site="sky.com" site_id="IT#5416" lang="it" xmltv_id="RTL1025Caliente.it@SD">RTL 102.5 Caliente</channel>
+  <channel site="sky.com" site_id="IT#328" lang="it" xmltv_id="SkyTG24PrimoPiano.it@SD">TG24PrimoPiano</channel>
+  <channel site="sky.com" site_id="IT#984" lang="it" xmltv_id="TVAVicenza.it@SD">TVA Vicenza</channel>
+  <channel site="sky.com" site_id="IT#860" lang="it" xmltv_id="PadrePioTV.it@SD">TelePadrePio HD</channel>
+  <channel site="sky.com" site_id="IT#5524" lang="it" xmltv_id="Value24TV.it@SD">VALUE 24 TV</channel>
+  <channel site="sky.com" site_id="IT#5489" lang="it" xmltv_id="Videolina.it@SD">Videolina</channel>
+  <channel site="sky.com" site_id="IT#5495" lang="it" xmltv_id="WellTV.it@SD">Well Tv</channel>
+</channels>

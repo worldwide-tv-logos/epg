@@ -1,0 +1,6 @@
+# Sky (sources/providers.toml)
+
+[[feed]]
+id = "sky-de"
+countries = ["de"]
+language = "de"

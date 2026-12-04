@@ -1,0 +1,6 @@
+# SFR (sources/providers.toml)
+
+[[feed]]
+id = "sfr-fr"
+countries = ["fr"]
+language = "fr"
