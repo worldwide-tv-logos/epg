@@ -15,9 +15,10 @@ are in English.
 - Nothing is guessed: a guide channel whose name matches several registry channels maps to nothing.
 - Nothing generated is committed (`archive/`, `releases/`, `public/`): guides live on GitHub Pages and in one
   release per day (one XMLTV and one JSON guide per country), which are also the archives.
-- Sources are data: one file per provider in `sources/` ([docs/adding-a-source.md](docs/adding-a-source.md)).
+- Sources are data in `sources/`: the providers in `providers.toml`, their feeds in one folder per country
+  (`sources/<country>/<provider>.toml`, [docs/adding-a-source.md](docs/adding-a-source.md)).
   Code is written only for a new kind of file (a reader in `worldwide_tv_epg/sources/`) or a new kind of
-  correction declared in the provider file, never for one source.
+  correction declared in `providers.toml`, never for one source.
 - Before a pull request: `uv run pytest -q` and `uv run ruff check .`; for a source change, a local
   `uv run epg run --cache cache` and the channels read, mapped and chosen per feed (`status.json`) in the
   description; for a code change that should not change the output, a replay on the same `--cache` folder before
@@ -62,7 +63,8 @@ Your tools:
   programme's title.
 - `uv run epg dismiss <key> --reason "<why>"`: nothing to change (both feeds right), or not provable: the case
   comes back in 90 days. A doubt is dismissed as `doubt: <what could not be checked>`, never guessed.
-- `Edit` on a file of `sources/` only, for a failed feed (below); `uv run epg sources` checks the files.
+- `Edit` on a feed file of `sources/<country>/` only, for a failed feed (below); `uv run epg sources` checks
+  the files.
 
 **Failed feeds** (the download or the grabber failed at the last pass). Look at the error and at the address
 (`curl -sI <url>`): a file moved by the provider (the new address found on its site) is fixed in `sources/`; a site

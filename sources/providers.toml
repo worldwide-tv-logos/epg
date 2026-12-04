@@ -1,0 +1,68 @@
+# The guide providers: how each one is read and preferred. Their feeds are in the folder of their country
+# (sources/<country>/<provider>.toml, see docs/adding-a-source.md).
+#
+#   kind         "xmltv" (a downloaded XMLTV file) or "iptv-org" (a website read by an iptv-org/epg grabber)
+#   rank         preference when two providers cover a channel equally well (1 first)
+#   role         "main", or "fallback": used for a channel only when no main feed gives it
+#   language     default language of titles and descriptions (a feed can set its own)
+#   time_offset  hours added to the times of its files (a provider whose times are wrong), default 0
+
+# The iptv-org/epg grabbers (feeds of kind "iptv-org"), pinned to a tested commit: a change on their side never
+# breaks a pass. A newer commit is a pull request of its own, measured like a new source.
+[grabber]
+repository = "iptv-org/epg"
+commit = "c91ce94fa60a8e524fdf21f0f41295782695716f"
+
+# beIN SPORTS: programmes of its official website (beinsports.com), read by the iptv-org/epg grabber in the workflow,
+# 3 days ahead, times in UTC (measured equal to EPGShare01 on beIN Sports France: 53 of 56 starts identical).
+# The MENA channels have no other source; the French ones are a second source beside xmltvfr.
+[provider.beinsports]
+name = "beIN SPORTS"
+kind = "iptv-org"
+rank = 2
+role = "main"
+
+# blue TV (Swisscom): programmes of its TV guide (tv.blue.ch), read by the iptv-org/epg grabber in the workflow,
+# 3 days ahead, times in UTC. Channel list: the Swiss channels of the registry, and channels of other countries
+# without a guide elsewhere. Measured on 2026-12-01 against the published guide: 78 % of starts identical on 69
+# channels, no constant shift; it agrees with Teleboy where the published guide was wrong (RTS 1).
+[provider.blue]
+name = "blue TV"
+kind = "iptv-org"
+rank = 3
+role = "main"
+
+# EPGShare01: one XMLTV file per country (epg_ripper_<CC><n>.xml.gz), refreshed daily, 2 to 4 days ahead, times in
+# UTC (measured equal to iptv-epg on the same channels). Adds the channels the other sources miss: sports (DAZN,
+# Sport TV, Ziggo Sport, Polsat Sport, beIN...), regional editions, and Maghreb channels in its Middle East file.
+[provider.epgshare01]
+name = "EPGShare01"
+kind = "xmltv"
+rank = 3
+role = "main"
+
+# IPTV-EPG.org: one XMLTV file per country, guide IDs are mostly iptv-org IDs (TF1.fr).
+# Files are behind a redirect (302) to a hashed path, followed by the downloader.
+[provider.iptv-epg]
+name = "IPTV-EPG.org"
+kind = "xmltv"
+rank = 1
+role = "main"
+
+# Teleboy: programmes of the Swiss TV platform (teleboy.ch), read by the iptv-org/epg grabber in the workflow,
+# 3 days ahead, times in UTC. Channel list: the Swiss channels of the registry, and channels of other countries
+# without a guide elsewhere. Measured on 2026-12-01 against the published guide: 79 % of starts identical on 54
+# channels, no constant shift.
+[provider.teleboy]
+name = "Teleboy"
+kind = "iptv-org"
+rank = 3
+role = "main"
+
+# XML TV Fr: one file for France and the French-speaking channels of Belgium, Switzerland and Canada,
+# the longest horizon of the French sources (about 8 days).
+[provider.xmltvfr]
+name = "XML TV Fr"
+kind = "xmltv"
+rank = 2
+role = "main"

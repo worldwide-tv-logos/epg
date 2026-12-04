@@ -1,0 +1,7 @@
+# EPGShare01 (sources/providers.toml)
+
+[[feed]]
+id = "epgshare01-au"
+url = "https://epgshare01.online/epgshare01/epg_ripper_AU1.xml.gz"
+countries = ["au"]
+language = "en"

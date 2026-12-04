@@ -1,0 +1,7 @@
+# EPGShare01 (sources/providers.toml)
+
+[[feed]]
+id = "epgshare01-ec"
+url = "https://epgshare01.online/epgshare01/epg_ripper_EC1.xml.gz"
+countries = ["ec"]
+language = "es"

@@ -1,0 +1,7 @@
+# EPGShare01 (sources/providers.toml)
+
+[[feed]]
+id = "epgshare01-nz"
+url = "https://epgshare01.online/epgshare01/epg_ripper_NZ1.xml.gz"
+countries = ["nz"]
+language = "en"

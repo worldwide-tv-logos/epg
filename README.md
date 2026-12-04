@@ -38,8 +38,8 @@ of worldwide-tv-logos (`channels.json`): one ID gives both the logo and the guid
 
 ## How it works
 
-See [docs/architecture.md](docs/architecture.md). In short: every feed declared in [sources/](sources) (one file
-per provider) is downloaded and normalised the same way (placeholder titles such as "No Data" removed, duplicates
+See [docs/architecture.md](docs/architecture.md). In short: every feed declared in [sources/](sources) (one folder
+per country) is downloaded and normalised the same way (placeholder titles such as "No Data" removed, duplicates
 and overlaps fixed: [rules/normalize.toml](rules/normalize.toml)), each guide channel is mapped to a registry channel (by its alias in
 [mapping/aliases.csv](mapping/aliases.csv), else by its iptv-org ID, else by a name unique in the source's
 countries), the feed covering the most of the coming days wins

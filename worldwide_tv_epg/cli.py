@@ -1,7 +1,9 @@
 """Command line: `uv run epg <command>`.
 
-  sources            list the feeds of sources/, in the order they are used
-  grabs              the feeds read by an iptv-org grabber: `<feed id> <channel list>`, one per line (workflow)
+  sources            list the feeds of sources/, in the order they are used (`--country es`: the feeds of a country)
+  grabs              the feeds read by an iptv-org grabber: `<feed id> <channel list>`, one per line
+  grab               grab feeds of kind iptv-org (`--all` in the workflow), with the grabbers at the commit of
+                     sources/providers.toml (cloned in grabber/ the first time)
   run                one pass: download, normalise, map (mapping/aliases.csv), merge, publish (see
                      docs/architecture.md)
   check              checks on a published folder: freshness, coverage, size, state of each feed, feeds that
@@ -11,7 +13,7 @@ Daily review of the guides by Claude (review.py, .github/workflows/review.yml):
   review             the day's cases (review.json of the last pass) -> temp/review/summary.md
   alias              set the channel of a guide channel in mapping/aliases.csv (`none`: map it to nothing)
   unalias            remove an alias of mapping/aliases.csv
-  offset             set the time offset of a feed (sources/<provider>.toml)
+  offset             set the time offset of a feed (sources/<country>/<provider>.toml)
   missing            a guide channel of a channel not in the registry yet (mapping/missing.csv -> missing.json)
   dismiss            a case with nothing to change, or not provable: not proposed again for 90 days
   find               registry channels by name or ID
@@ -23,6 +25,8 @@ import csv
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 from collections import Counter
 from datetime import UTC, datetime
@@ -39,7 +43,10 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def cmd_sources(args) -> int:
     for f in sources.load(args.sources):
-        print(f'{f.id:16} {f.provider:12} rank {f.rank} {f.role:8} {",".join(f.countries):12} {f.url or f.channels}')
+        if args.country and args.country not in f.countries:
+            continue
+        print(f'{f.id:20} {f.provider:12} rank {f.rank} {f.role:8} {",".join(f.countries):12} '
+              f'{f.url or "grabbed: " + f.channels}')
     return 0
 
 
@@ -48,6 +55,55 @@ def cmd_grabs(args) -> int:
         if f.grabbed:
             print(f.id, f.channels)
     return 0
+
+
+def _run(cmd: list[str], cwd: Path) -> subprocess.CompletedProcess:
+    return subprocess.run(cmd, cwd=cwd, check=True, capture_output=True, text=True, encoding='utf-8',
+                          errors='replace')
+
+
+def _grabber(folder: Path, sources_folder: Path) -> None:
+    """The iptv-org/epg grabbers at the commit of providers.toml in `folder`, with their packages (once)."""
+    g = sources.grabber(sources_folder)
+    mark = folder / '.epg-commit'
+    if mark.is_file() and mark.read_text(encoding='utf-8').strip() == g.commit:
+        return
+    folder.mkdir(parents=True, exist_ok=True)
+    git = shutil.which('git') or 'git'
+    if not (folder / '.git').is_dir():
+        _run([git, 'init', '-q'], folder)
+        _run([git, 'remote', 'add', 'origin', f'https://github.com/{g.repository}.git'], folder)
+    print(f'grabber: {g.repository} at {g.commit[:12]}')
+    _run([git, 'fetch', '-q', '--depth', '1', 'origin', g.commit], folder)
+    _run([git, 'checkout', '-q', '--force', 'FETCH_HEAD'], folder)
+    _run([shutil.which('npm') or 'npm', 'ci', '--no-audit', '--no-fund'], folder)
+    mark.write_text(g.commit + '\n', encoding='utf-8')
+
+
+def cmd_grab(args) -> int:
+    """Grab the websites of feeds of kind iptv-org into `--out/<feed id>.xml` (the workflow runs it with --all)."""
+    feeds = [f for f in sources.load(args.sources) if f.grabbed]
+    chosen = feeds if args.all else [f for f in feeds if f.id in args.feeds]
+    unknown = set(args.feeds) - {f.id for f in feeds}
+    if unknown or not chosen:
+        print(f'no grabbed feed {sorted(unknown)}; grabbed feeds: {", ".join(f.id for f in feeds)}', file=sys.stderr)
+        return 1
+    folder, out = Path(args.grabber).resolve(), Path(args.out).resolve()
+    _grabber(folder, Path(args.sources))
+    out.mkdir(parents=True, exist_ok=True)
+    failed = 0
+    for f in chosen:
+        channels = Path(args.sources).resolve().parent / f.channels
+        cmd = [shutil.which('npm') or 'npm', 'run', 'grab', '---', f'--channels={channels}',
+               f'--output={out / (f.id + ".xml")}', f'--days={args.days}', '--maxConnections=2', '--timeout=30000']
+        try:
+            done = _run(cmd, folder)
+            tail = re.sub(r'\x1b\[[0-9;]*m|[^\x20-\x7e]', '', ' '.join(done.stdout.strip().splitlines()[-2:]))
+            print(f'{f.id}: {" ".join(tail.split())}')       # the grabber's summary, without colours and symbols
+        except subprocess.CalledProcessError as exc:      # a site that fails: the pass reports the feed as failed
+            failed += 1
+            print(f'{f.id}: grabber failed ({(exc.stderr or exc.stdout or "").strip()[-300:]})')
+    return 1 if failed else 0
 
 
 def cmd_run(args) -> int:
@@ -168,8 +224,8 @@ def cmd_unalias(args) -> int:
 
 
 def cmd_offset(args) -> int:
-    """`time_offset` of one feed, in the [[feed]] block of its provider file."""
-    for path in sorted(Path(args.sources).glob('*.toml')):
+    """`time_offset` of one feed, in its [[feed]] block (sources/<country>/<provider>.toml)."""
+    for path in sorted(Path(args.sources).glob('*/*.toml')):
         text = path.read_text(encoding='utf-8')
         m = re.search(rf'^id = "{re.escape(args.feed)}"[^\n]*\n', text, re.M)
         if not m:
@@ -185,7 +241,7 @@ def cmd_offset(args) -> int:
             block = block.replace(line, '')
         path.write_text(text[:m.end()] + block + text[end:], encoding='utf-8')
         sources.load(Path(args.sources))                # still valid
-        print(f'{args.feed}: time_offset {value} h ({path.name})')
+        print(f'{args.feed}: time_offset {value} h ({path.parent.name}/{path.name})')
         return 0
     print(f'{args.feed}: no such feed in {args.sources}', file=sys.stderr)
     return 1
@@ -255,11 +311,20 @@ def cmd_verdict(args) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog='epg', description='TV guides keyed by worldwide-tv-logos channel IDs')
-    p.add_argument('--sources', default=str(ROOT / 'sources'), help='folder of the provider files')
+    p.add_argument('--sources', default=str(ROOT / 'sources'), help='folder of providers.toml and the country folders')
     p.add_argument('--rules', default=str(normalize.RULES), help='titles read by the normalisation')
     sub = p.add_subparsers(dest='command', required=True)
-    sub.add_parser('sources', help='list the feeds').set_defaults(func=cmd_sources)
+    s = sub.add_parser('sources', help='list the feeds')
+    s.add_argument('--country', help='only the feeds that cover this country (two-letter code)')
+    s.set_defaults(func=cmd_sources)
     sub.add_parser('grabs', help='the feeds read by an iptv-org grabber').set_defaults(func=cmd_grabs)
+    g = sub.add_parser('grab', help='grab feeds of kind iptv-org with the grabbers of iptv-org/epg (Node.js 22)')
+    g.add_argument('feeds', nargs='*', help='feed IDs, e.g. blue-ch')
+    g.add_argument('--all', action='store_true', help='every grabbed feed (the workflow)')
+    g.add_argument('--days', type=int, default=3)
+    g.add_argument('--out', default='grabbed', help='where `<feed id>.xml` is written (read by `epg run --grabbed`)')
+    g.add_argument('--grabber', default=str(ROOT / 'grabber'), help='clone of iptv-org/epg at the pinned commit')
+    g.set_defaults(func=cmd_grab)
     r = sub.add_parser('run', help='one pass: download, map, merge, publish')
     r.add_argument('--registry', default=config.REGISTRY_URL)
     r.add_argument('--archive', default='archive', help='past days: the daily releases, downloaded by the workflow')

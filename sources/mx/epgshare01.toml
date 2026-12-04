@@ -1,0 +1,7 @@
+# EPGShare01 (sources/providers.toml)
+
+[[feed]]
+id = "epgshare01-mx"
+url = "https://epgshare01.online/epgshare01/epg_ripper_MX1.xml.gz"
+countries = ["mx"]
+language = "es"
