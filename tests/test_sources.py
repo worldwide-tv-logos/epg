@@ -25,7 +25,8 @@ def tree(root: Path, providers: str, files: dict[str, str], grabber: bool = Fals
     """sources/ in `root`: providers.toml and the feed files `{'fr/name.toml': content}`."""
     src = root / 'sources'
     src.mkdir()
-    head = f'[grabber]\nrepository = "iptv-org/epg"\ncommit = "{COMMIT}"\n\n' if grabber else ''
+    head = (f'[grabber]\nrepository = "iptv-org/epg"\ncommit = "{COMMIT}"\ndays = 3\nmax_connections = 2\n'
+            'timeout = 30\n\n') if grabber else ''
     (src / 'providers.toml').write_text(head + providers, encoding='utf-8')
     for rel, content in files.items():
         (src / rel).parent.mkdir(exist_ok=True)
@@ -88,6 +89,28 @@ def test_a_grabbed_feed_reads_the_channel_list_next_to_it(tmp_path):
     feed, = sources.load(src)
     assert feed.grabbed and feed.url == '' and feed.channels == 'sources/fr/site-fr.channels.xml'
     assert sources.grabber(src).commit == COMMIT
+
+
+def test_grab_settings_come_from_the_grabber_and_a_provider_can_set_its_own(tmp_path):
+    slow = provider('slow', kind='iptv-org', extra='max_connections = 1\ntimeout = 90')
+    src = tree(tmp_path, provider('site', kind='iptv-org') + slow,
+               {'fr/site.toml': GRABBED, 'fr/site-fr.channels.xml': '<channels/>',
+                'fr/slow.toml': GRABBED.replace('site-fr', 'slow-fr'), 'fr/slow-fr.channels.xml': '<channels/>'},
+               grabber=True)
+    feeds = {f.id: dict(f.grab) for f in sources.load(src)}
+    assert feeds['site-fr'] == {'days': 3, 'max_connections': 2, 'timeout': 30}
+    assert feeds['slow-fr'] == {'days': 3, 'max_connections': 1, 'timeout': 90}
+
+
+@pytest.mark.parametrize('providers, error', [
+    (provider('site', kind='iptv-org', extra='max_connections = 0'), 'max_connections must be a whole number'),
+    (provider('site', kind='iptv-org', extra='days = 30'), 'days must be a whole number'),
+    (provider('site', kind='xmltv', extra='timeout = 60'), 'only for a provider of kind iptv-org'),
+])
+def test_invalid_grab_settings_are_refused(tmp_path, providers, error):
+    src = tree(tmp_path, providers, {'fr/site.toml': GRABBED, 'fr/site-fr.channels.xml': ''}, grabber=True)
+    with pytest.raises(sources.SourceError, match=error):
+        sources.load(src)
 
 
 @pytest.mark.parametrize('files, grabber, error', [

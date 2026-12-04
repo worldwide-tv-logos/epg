@@ -9,6 +9,9 @@ providers.toml:
     [grabber]
     repository = "iptv-org/epg"
     commit = "c91ce94f..."   # the grabbers' commit, tested
+    days = 3                 # how the websites are read, for every grabbed provider (each can set its own):
+    max_connections = 2      #   days ahead, requests at the same time,
+    timeout = 30             #   seconds before a request is given up
 
     [provider.iptv-epg]
     name = "IPTV-EPG.org"
@@ -27,8 +30,10 @@ sources/fr/iptv-epg.toml (the folder is the first country of each feed, the file
     language = "fr"          # optional
     time_offset = 1          # optional: this feed's own offset (a feed of the provider whose times are wrong)
 
-A feed of a provider of kind "iptv-org" has no `url`: a grabber of iptv-org/epg reads the website for the channels
-of `<feed id>.channels.xml`, next to it, and writes an XMLTV file that the pass reads (`--grabbed`).
+A provider of kind "iptv-org" can set its own `days`, `max_connections` or `timeout` (a slow website, one that
+refuses many requests at once). A feed of a provider of kind "iptv-org" has no `url`: a grabber of iptv-org/epg
+reads the website for the channels of `<feed id>.channels.xml`, next to it, and writes an XMLTV file that the pass
+reads (`--grabbed`).
 
 Feeds are used in order: by rank, then provider name (its key), then country folder, then their order in the file.
 """
@@ -43,6 +48,7 @@ PROVIDERS = 'providers.toml'
 _ID = re.compile(r'^[a-z0-9][a-z0-9-]*$')
 _CC = re.compile(r'^[a-z]{2}$')
 _COMMIT = re.compile(r'^[0-9a-f]{40}$')
+GRAB = {'days': (1, 7), 'max_connections': (1, 10), 'timeout': (5, 300)}     # grab settings: allowed range
 
 
 @dataclass(frozen=True)
@@ -59,6 +65,7 @@ class Feed:
     time_offset: float     # hours
     channels: str = ''     # grabbed feed: its channel list, relative to the repository root
     file: str = ''         # the file declaring it, relative to the repository root
+    grab: tuple[tuple[str, int], ...] = ()   # grabbed feed: its settings (days, max_connections, timeout)
 
     @property
     def grabbed(self) -> bool:
@@ -69,6 +76,7 @@ class Feed:
 class Grabber:
     repository: str
     commit: str
+    settings: tuple[tuple[str, int], ...] = ()     # the default grab settings (GRAB)
 
 
 class SourceError(ValueError):
@@ -80,6 +88,20 @@ def _toml(path: Path) -> dict:
         return tomllib.loads(path.read_text(encoding='utf-8'))
     except tomllib.TOMLDecodeError as exc:
         raise SourceError(f'{path.name}: {exc}') from None
+
+
+def _settings(d: dict, where: str, required: bool) -> dict[str, int]:
+    out = {}
+    for k, (low, high) in GRAB.items():
+        if k not in d:
+            if required:
+                raise SourceError(f'{where}: missing {k}')
+            continue
+        v = d[k]
+        if not isinstance(v, int) or isinstance(v, bool) or not low <= v <= high:
+            raise SourceError(f'{where}: {k} must be a whole number from {low} to {high}')
+        out[k] = v
+    return out
 
 
 def _offset(value, where: str) -> float:
@@ -101,9 +123,12 @@ def _providers(folder: Path) -> dict[str, dict]:
         where = f'{PROVIDERS}: provider {key}'
         if not _ID.match(key):
             raise SourceError(f'{where}: invalid key')
-        unknown = set(p) - {'name', 'kind', 'rank', 'role', 'language', 'time_offset'}
+        unknown = set(p) - {'name', 'kind', 'rank', 'role', 'language', 'time_offset', *GRAB}
         if unknown:
             raise SourceError(f'{where}: unknown provider setting {sorted(unknown)}')
+        if p.get('kind') != 'iptv-org' and set(p) & set(GRAB):
+            raise SourceError(f'{where}: {sorted(set(p) & set(GRAB))} only for a provider of kind iptv-org')
+        _settings(p, where, required=False)
         if not p.get('name'):
             raise SourceError(f'{where}: missing provider name')
         if p.get('kind') not in KINDS:
@@ -125,10 +150,14 @@ def grabber(folder: Path) -> Grabber:
     g = _toml(Path(folder) / PROVIDERS).get('grabber')
     if not isinstance(g, dict) or not g.get('repository') or not _COMMIT.match(str(g.get('commit', ''))):
         raise SourceError(f'{PROVIDERS}: [grabber] needs repository and a full commit (40 hex characters)')
-    return Grabber(repository=g['repository'], commit=g['commit'])
+    unknown = set(g) - {'repository', 'commit', *GRAB}
+    if unknown:
+        raise SourceError(f'{PROVIDERS}: [grabber]: unknown setting {sorted(unknown)}')
+    settings = _settings(g, f'{PROVIDERS}: [grabber]', required=True)
+    return Grabber(repository=g['repository'], commit=g['commit'], settings=tuple(settings.items()))
 
 
-def _feeds(path: Path, key: str, p: dict, root: Path) -> list[Feed]:
+def _feeds(path: Path, key: str, p: dict, root: Path, defaults: dict[str, int]) -> list[Feed]:
     cc, rel = path.parent.name, path.relative_to(root).as_posix()
     feeds = []
     for i, f in enumerate(_toml(path).get('feed', []), 1):
@@ -143,8 +172,9 @@ def _feeds(path: Path, key: str, p: dict, root: Path) -> list[Feed]:
         if countries[0] != cc:
             raise SourceError(f'{fid}: in sources/{cc}/, so its first country must be {cc}')
         offset = _offset(f.get('time_offset', p.get('time_offset', 0)), fid)
-        channels = ''
+        channels, grab = '', ()
         if p['kind'] == 'iptv-org':
+            grab = tuple({**defaults, **_settings(p, key, required=False)}.items())
             if url:
                 raise SourceError(f'{fid}: a grabbed feed has no `url` (its channel list is {fid}.channels.xml)')
             if not (path.parent / f'{fid}.channels.xml').is_file():
@@ -155,7 +185,7 @@ def _feeds(path: Path, key: str, p: dict, root: Path) -> list[Feed]:
         feeds.append(Feed(id=fid, url=url, countries=tuple(countries),
                           language=f.get('language', p.get('language', '')), provider=key, name=p['name'],
                           kind=p['kind'], rank=p['rank'], role=p.get('role', 'main'), time_offset=offset,
-                          channels=channels, file=rel))
+                          channels=channels, file=rel, grab=grab))
     if not feeds:
         raise SourceError(f'{rel}: no feed ([[feed]])')
     return feeds
@@ -164,6 +194,8 @@ def _feeds(path: Path, key: str, p: dict, root: Path) -> list[Feed]:
 def load(folder: Path) -> list[Feed]:
     folder = Path(folder)
     providers = _providers(folder)
+    grabbed = any(p['kind'] == 'iptv-org' for p in providers.values())
+    defaults = dict(grabber(folder).settings) if grabbed else {}
     feeds: list[Feed] = []
     used = set()
     for path in sorted(folder.glob('*/*.toml'), key=lambda p: (p.stem, p.parent.name)):
@@ -172,7 +204,7 @@ def load(folder: Path) -> list[Feed]:
         if path.stem not in providers:
             raise SourceError(f'{path.parent.name}/{path.name}: no provider {path.stem} in {PROVIDERS}')
         used.add(path.stem)
-        for f in _feeds(path, path.stem, providers[path.stem], folder.parent):
+        for f in _feeds(path, path.stem, providers[path.stem], folder.parent, defaults):
             if any(o.id == f.id for o in feeds):
                 raise SourceError(f'{f.id}: duplicate feed id')
             feeds.append(f)
@@ -184,6 +216,4 @@ def load(folder: Path) -> list[Feed]:
     stray += [p.name for p in folder.glob('*/*.channels.xml') if p.name not in lists]
     if stray:
         raise SourceError(f'files of no feed in sources/: {sorted(stray)}')
-    if any(f.grabbed for f in feeds):
-        grabber(folder)
     return sorted(feeds, key=lambda f: (f.rank, f.provider))    # stable: country folder, then file order
