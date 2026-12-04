@@ -50,3 +50,18 @@ off_air = [
     "Fora de Horas",
     "Pausa na programação",  # Sport TV2/TV3 in epgshare01-pt, 2026-12-03: fills hours after the live schedule ends, a pause in programming
 ]
+
+# Descriptions that say nothing about the programme: the description is removed, the programme kept. A description
+# made only of punctuation or invisible characters is removed too. Found on 2026-12-04 over every feed (count of
+# programmes, channels).
+no_desc = [
+    "https://iptv-epg.org/help",   # iptv-epg, 85,104 programmes on 1,182 channels: a link instead of a description
+    "No Desription Available.",    # 4,979 on 48 channels (sic)
+    "No Description Available",
+    "No description",
+    "no info available.",          # 772 on 386 channels
+    "Aucune description",          # xmltvfr, 4,879 on 68 channels
+    "Pas de description",
+    "Sin descripción",
+    "Keine Beschreibung",
+]

@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 from datetime import UTC, datetime, timedelta, timezone
 from io import BytesIO
 
-from worldwide_tv_epg.model import Guide, Programme
+from worldwide_tv_epg.model import CREDITS, FLAGS, Guide, Programme
 
 
 def decompress(raw: bytes) -> bytes:
@@ -42,6 +42,79 @@ def _text(elem: ET.Element, tag: str, language: str) -> str:
     return (best.text or '').strip()
 
 
+def _all(elem: ET.Element, tag: str, language: str) -> tuple[str, ...]:
+    """Texts of a repeated element, those in the feed's language when it gives several languages."""
+    found = [e for e in elem.findall(tag) if (e.text or '').strip()]
+    if language and any(e.get('lang') == language for e in found):
+        found = [e for e in found if e.get('lang') in (language, None)]
+    return tuple(dict.fromkeys(e.text.strip() for e in found))
+
+
+def onscreen(ns: str) -> str:
+    """"S2 E5" from XMLTV numbering ("1.4." or "1.4/10.0/1": season, episode, part, all from 0)."""
+    parts = [p.split('/')[0].strip() for p in (ns.split('.') + ['', ''])[:2]]
+    season, episode = (int(p) + 1 if p.isdigit() else None for p in parts)
+    return ' '.join(x for x in (f'S{season}' if season else '', f'E{episode}' if episode else '') if x)
+
+
+def _episode(elem: ET.Element) -> tuple[str, str]:
+    """(onscreen numbering, XMLTV numbering). An episode-num without a system is the onscreen one (iptv-epg)."""
+    shown = ns = ''
+    for e in elem.findall('episode-num'):
+        text, system = (e.text or '').strip(), e.get('system', 'onscreen')
+        if system == 'xmltv_ns' and not ns:
+            ns = text
+        elif system == 'onscreen' and not shown:
+            shown = text
+    return shown or (onscreen(ns) if ns else ''), ns
+
+
+def _credits(elem: ET.Element) -> tuple[tuple[str, tuple[str, ...]], ...]:
+    c = elem.find('credits')
+    if c is None:
+        return ()
+    names: dict[str, list[str]] = {}
+    for person in c:
+        name = (person.text or '').strip()
+        if person.tag in CREDITS and name:
+            role = (person.get('role') or '').strip()
+            names.setdefault(person.tag, []).append(f'{name} ({role})' if role and role not in name else name)
+    return tuple((k, tuple(dict.fromkeys(names[k]))) for k in CREDITS if k in names)
+
+
+def _ratings(elem: ET.Element, tag: str) -> tuple[tuple[str, str], ...]:
+    out = []
+    for r in elem.findall(tag):
+        value = (r.findtext('value') or '').strip()
+        if value:
+            out.append(((r.get('system') or '').strip(), value))
+    return tuple(dict.fromkeys(out))
+
+
+def _images(elem: ET.Element) -> tuple[str, tuple[str, ...]]:
+    """The main image (first icon, else first image) and the other ones, without repeats."""
+    urls = [i.get('src', '').strip() for i in elem.findall('icon')] + \
+           [(i.text or '').strip() for i in elem.findall('image')]
+    urls = list(dict.fromkeys(u for u in urls if u.startswith(('http://', 'https://'))))
+    return (urls[0], tuple(urls[1:])) if urls else ('', ())
+
+
+def programme(elem: ET.Element, start: datetime, title: str, language: str) -> Programme:
+    episode, episode_ns = _episode(elem)
+    icon, images = _images(elem)
+    reviews = [r for r in elem.findall('review') if r.get('type', 'text') == 'text' and (r.text or '').strip()]
+    return Programme(
+        start=start, stop=parse_time(elem.get('stop', '')), title=title,
+        subtitle=_text(elem, 'sub-title', language), desc=_text(elem, 'desc', language),
+        categories=_all(elem, 'category', language), episode=episode, icon=icon, episode_ns=episode_ns,
+        images=images, credits=_credits(elem), date=(elem.findtext('date') or '').strip(),
+        countries=_all(elem, 'country', language), ratings=_ratings(elem, 'rating'),
+        star_ratings=_ratings(elem, 'star-rating'), keywords=_all(elem, 'keyword', language),
+        review=reviews[0].text.strip() if reviews else '',
+        quality=(elem.findtext('video/quality') or '').strip(),
+        flags=tuple(f for f in FLAGS if elem.find(f.replace('_', '-')) is not None))
+
+
 def parse(raw: bytes, language: str = '') -> Guide:
     guide = Guide()
     for _, elem in ET.iterparse(BytesIO(decompress(raw)), events=('end',)):
@@ -54,12 +127,6 @@ def parse(raw: bytes, language: str = '') -> Guide:
             cid, start = elem.get('channel'), parse_time(elem.get('start', ''))
             title = _text(elem, 'title', language)
             if cid and start and title:
-                icon = elem.find('icon')
-                episode = next((e.text or '' for e in elem.findall('episode-num') if e.get('system') == 'onscreen'), '')
-                guide.programmes.setdefault(cid, []).append(Programme(
-                    start=start, stop=parse_time(elem.get('stop', '')), title=title,
-                    subtitle=_text(elem, 'sub-title', language), desc=_text(elem, 'desc', language),
-                    categories=tuple(dict.fromkeys((c.text or '').strip() for c in elem.findall('category') if c.text)),
-                    episode=episode.strip(), icon=icon.get('src', '') if icon is not None else ''))
+                guide.programmes.setdefault(cid, []).append(programme(elem, start, title, language))
             elem.clear()
     return guide

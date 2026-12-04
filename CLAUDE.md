@@ -59,7 +59,8 @@ Your tools:
 - `uv run epg missing <feed> <guide ID> --name "<name>" --country <cc> [--website <url>]`: a real TV channel,
   checked on the web, that is not in the registry: `database` adds it, then the guide channel is mapped by name.
 - `uv run epg title no_guide "<title>" --reason "<where seen>"`: a title that only says the source has no guide
-  ("No Data", "Programme non communiqué"); `off_air` for one that says the channel is off air. Never a real
+  ("No Data", "Programme non communiqué"); `off_air` for one that says the channel is off air; `no_desc` for a
+  description that says nothing about the programme ("Aucune description": removed, the programme kept). Never a real
   programme's title.
 - `uv run epg dismiss <key> --reason "<why>"`: nothing to change (both feeds right), or not provable: the case
   comes back in 90 days. A doubt is dismissed as `doubt: <what could not be checked>`, never guessed.
