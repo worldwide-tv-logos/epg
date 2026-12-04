@@ -147,7 +147,8 @@ def cmd_run(args) -> int:
           f'{len(cases["unmapped"])} unmapped guide channels, {len(cases["closed"])} of a closed channel')
 
     archive = Path(args.archive)
-    archived = {day: window.read_day(archive / day.isoformat()) for day in days if (archive / day.isoformat()).is_dir()}
+    archived = {day: normalize.descriptions(window.read_day(archive / day.isoformat()), rules)
+                for day in days if (archive / day.isoformat()).is_dir()}
     combined = window.combine(window.by_day(merged.programmes), archived, days)
 
     index = files.write(Path(args.out), Path(args.releases), reg, combined, merged.chosen, now)

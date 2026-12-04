@@ -68,3 +68,11 @@ def test_descriptions_that_say_nothing_are_removed_the_programme_kept():
              enumerate(['https://iptv-epg.org/help', 'Aucune description.', '\u202b\u202c.', 'Un vrai résumé.'])]
     out = normalize.programmes(progs, rules, counts)
     assert [p.desc for p in out] == ['', '', '', 'Un vrai résumé.'] and counts == {'no_desc': 3}
+
+
+def test_archived_programmes_lose_their_empty_descriptions():
+    """Archives published before a no_desc entry: cleaned when they are read back."""
+    progs = {'ch_x': [Programme(start=NOW, stop=None, title='Film', desc='https://iptv-epg.org/help'),
+                      Programme(start=NOW, stop=None, title='Film', desc='Un vrai résumé.')]}
+    out = normalize.descriptions(progs, normalize.load())
+    assert [p.desc for p in out['ch_x']] == ['', 'Un vrai résumé.']
