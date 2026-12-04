@@ -20,13 +20,13 @@ One XMLTV guide and one JSON guide per country and per UTC day, with the same co
 | `missing.json` | channels that a guide gives and that are not in the registry yet (checked by Claude), for `database` to add |
 | `status.json` | state of each source at the last run (what its normalisation changed), feeds that disagree on a channel (`consistency`) |
 
-Base URL: `https://worldwide-tv-logos.github.io/epg/`, from 7 days ago to 7 days
+Base URL: `https://cdn.worldwide-tv.dev/epg/`, from 7 days ago to 7 days
 ahead. The [releases](https://github.com/worldwide-tv-logos/epg/releases) keep 30 days: one release per day
 (`2026-11-25`), with `<country>.xml.gz` and `<country>.json.gz`.
 
 ```json
 {"country": "fr", "date": "2026-11-25", "channels": [
-  {"id": "ch_ccg64xsq5h", "name": "TF1", "logo": "https://worldwide-tv-logos.github.io/database/logos/ch_ccg64xsq5h.png",
+  {"id": "ch_ccg64xsq5h", "name": "TF1", "logo": "https://cdn.worldwide-tv.dev/database/logos/ch_ccg64xsq5h.png",
    "programmes": [
      {"start": "2026-11-25T19:00:00Z", "stop": "2026-11-25T19:45:00Z", "title": "Le journal", "categories": ["News"]}
    ]}

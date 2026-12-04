@@ -22,7 +22,7 @@ from pathlib import Path
 TITLE = 'Health check'
 LABEL = 'health'
 IGNORED = {'pages-build-deployment'}
-STATUS_URL = 'https://worldwide-tv-logos.github.io/epg/status.json'
+STATUS_URL = 'https://cdn.worldwide-tv.dev/epg/status.json'
 STALE = 8               # hours: a pass is due every 6 hours
 
 
