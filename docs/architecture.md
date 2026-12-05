@@ -6,7 +6,7 @@ worldwide-tv-epg is one of the aggregators of the organisation:
 |---|---|
 | [database](https://github.com/worldwide-tv-logos/database) | channel registry (the only source of `ch_` IDs) and logos |
 | **epg** (this one) | TV guides of the registry channels |
-| [website](https://github.com/worldwide-tv-logos/website) | website and API, on Vercel, under a single domain |
+| [website](https://github.com/worldwide-tv-logos/website) | website and API, on Cloudflare Workers: https://worldwide-tv.dev |
 
 `database` holds the channels (IDs, names, countries, logos); this repository holds the guide sources **and their mapping to the channels**, and reads only `channels.json` of `database`. The only link between the two is the channel ID `ch_…`: the guides are published by it, and the mapping in `mapping.json` (below).
 

@@ -5,7 +5,7 @@ TV guides (EPG) aggregated from public XMLTV sources and channel websites, publi
 its guide.
 
 Updated every 6 hours, from 7 days ago to 7 days ahead. Browse the guide of each channel on the
-[website](https://website-theta-topaz-e8s557dw3w.vercel.app) (search a channel, open its page; the page of a country links its files for every day).
+[website](https://worldwide-tv.dev) (search a channel, open its page; the page of a country links its files for every day).
 
 ## Files
 
