@@ -3,15 +3,19 @@ d:ch_0806pggh2p:xmltvfr:epgshare01-fr,"doubt: xmltvfr gives the real Via Stella 
 d:ch_0s2fb6vdzm:iptv-epg-it:epgshare01-it,"doubt: iptv-epg-it gives a generic filler, epgshare01-it details; not provable which is wrong",2026-12-05
 d:ch_0y89spya5n:epgshare01-uk:iptv-epg-uk,"doubt: shopping/promo loop channel, both feeds list cruise promos in different order, not checkable on the web",2026-12-04
 d:ch_17wkch9rry:epgshare01-us:iptv-epg-us,"both right: Pluto feed only gives the generic channel title, chosen epgshare01 gives playlist names",2026-12-04
+d:ch_1shjddr3e8:epgshare01-es:orangetv-es,doubt: Moto ADV orangetv guide 1081 matched by name only; epgshare01 mostly empty; not checked on the web,2026-12-05
 d:ch_1sjhddzwee:xmltvfr:orangetv-es,"regional edition: orangetv-es carries the Spanish Trace Urban programming, xmltvfr the French one; both plausibly right",2026-12-04
 d:ch_2360rg6yrn:iptv-epg-pt:epgshare01-pt,"same events at the same hours (Serie A, Ligue 1, Real Madrid-Barcelona, Australian Open), different title wording; both right",2026-12-03
 d:ch_28x498fyjp:iptv-epg-us:epgshare01-us,fixed by alias: CNBC.sxm (SiriusXM radio) set to none,2026-12-05
 d:ch_2aacpjp7qd:epgshare01-us:iptv-epg-us,"both right: Pluto feed only gives the generic channel title, chosen epgshare01 gives playlist names; overlapping Hot 2K Videos agree",2026-12-04
+d:ch_2tc47eje88:orangetv-es:epgshare01-es,"doubt: Canal Sur schedules differ, both plausible; not checked on the web",2026-12-05
 d:ch_2yh6zy9yaw:iptv-epg-uk:epgshare01-uk,"doubt: shopping loop channel (same show titles reordered), no public schedule to check",2026-12-04
+d:ch_32efw0p7sn:iptv-epg-es:epgshare01-es,"doubt: both feeds mapped by iptv-org ID with full, different schedules; which is right not checked on the web",2026-12-05
 d:ch_3jy0s0scwa:iptv-epg-es:epgshare01-es,"doubt: same Somos films, 2-3 h apart; could not find which feed is on time (no current Somos listing found on the web)",2026-12-03
 d:ch_3jy0s0scwa:iptv-epg-es:orangetv-es,"doubt: feeds agree once orangetv-es is moved +2h, which one is shifted could not be checked",2026-12-04
 d:ch_3pqkf1nskz:epgshare01-us:iptv-epg-us,"both right: Pluto feed gives the generic channel title at times, Dan Patrick Show agrees; chosen feed more detailed",2026-12-04
 d:ch_3r9ata2sq1:iptv-epg-pt:epgshare01-pt,"same events at the same hours (Australian Open, Taca Davis, Euroliga, UFC BJJ), different title wording; both right",2026-12-03
+d:ch_3sqmwba6dv:iptv-epg-es:epgshare01-es,"doubt: IB3 schedules differ, both plausible Catalan lineups; not checked on the web",2026-12-05
 d:ch_456fzrnk3z:iptv-epg-us:epgshare01-us,"doubt: different lineups, could not check which is The Family Channel",2026-12-03
 d:ch_49jmy0g7xw:magenta-de:plutotv-de,"doubt: two different schedules, could not check which is right",2026-12-05
 d:ch_4ryn85kkk9:iptv-epg-us:epgshare01-us,doubt: both plausible Discovery Turbo/Motor Trend lineups; not checked,2026-12-03
@@ -20,13 +24,22 @@ d:ch_4ttcj4fmep:iptv-epg-es:orangetv-es,"doubt: same series in both feeds at dif
 d:ch_52s08dgrzf:iptv-epg-pt:epgshare01-fr,"both right: same programmes with French titles, fr feed has filler slots; pt chosen",2026-12-05
 d:ch_52s08dgrzf:iptv-epg-pt:iptv-epg-fr,"both right: same programmes with French titles, fr feed has filler slots; pt chosen",2026-12-05
 d:ch_530gv54pzb:iptv-epg-es:epgshare01-es,other feed is a filler (every slot titled Be Mad); chosen feed has real programmes,2026-12-04
+d:ch_530gv54pzb:orangetv-es:epgshare01-es,"doubt: Be Mad schedules differ completely, both plausible films; not checked on the web",2026-12-05
 d:ch_56egv4am3d:xmltvfr:iptv-epg-fr,iptv-epg-fr is sparse (mostly empty); where it has programmes they fit Ligue 1+; doubt: nothing proves a wrong feed,2026-12-03
+d:ch_57vz2083he:iptv-epg-uk:epgshare01-uk,"both right: QVC Style feeds agree at prime time, differ only in filler/granularity of shopping slots",2026-12-05
 d:ch_5v6zeghkp8:blue-ch:epgshare01-ch,both loop the same programmes (getroffen); epgshare01-ch only adds ALF-TV HD filler; both right,2026-12-03
+d:ch_6hb8v40vee:epgshare01-es:orangetv-es,"doubt: Sundance TV schedules differ, both plausible; not checked on the web",2026-12-05
 d:ch_6n18v177qp:iptv-epg-us:epgshare01-us,"doubt: feeds agree for 8 hours then diverge, could not check the schedule",2026-12-05
 d:ch_773a0ffxda:iptv-epg-us:orangetv-es,regional edition: orangetv-es carries the Spanish Tennis Channel with padel; chosen us feed shows tennis,2026-12-04
+d:ch_7abn94vfee:epgshare01-es:orangetv-es,"doubt: DMAX schedules differ (episode level vs series level), both plausible; not checked on the web",2026-12-05
 d:ch_835dfmzn0c:iptv-epg-de:orangetv-es,"regional edition: orangetv-es is a Spanish-language feed, the chosen German feed fits the German channel",2026-12-04
 d:ch_8zn10xgcx8:epgshare01-us:iptv-epg-us,"epgshare01 gives Kartoon Channel's own shows, iptv-epg-us is the Pluto TV lineup of the same channel; both right",2026-12-03
 d:ch_93wkjfbytw:epgshare01-us:iptv-epg-us,"both right: Pluto feed only gives the generic channel title (Vevo R&B), chosen epgshare01 gives the playlist names",2026-12-04
+d:ch_9zp44yew4c:iptv-epg-es:epgshare01-es,"doubt: La 7 CyL schedules differ, both plausible; not checked on the web",2026-12-05
+d:ch_c1jhn0d60z:orangetv-es:epgshare01-es,"doubt: Squirrel schedules differ, both plausible film lineups; not checked on the web",2026-12-05
+d:ch_c7jahnbq12:iptv-epg-es:epgshare01-es,"doubt: Movistar Plus+ schedules differ, both plausible; not checked on the web",2026-12-05
+d:ch_caartsc18y:iptv-epg-es:epgshare01-es,"doubt: Trece schedules differ, both plausible; not checked on the web",2026-12-05
+d:ch_cfdhaddjak:xmltvfr:iptv-epg-fr,"doubt: both feeds give real, different schedules for Canal+ Docs; no official schedule checked on the web",2026-12-05
 d:ch_eaqwav06dp:iptv-epg-de:plutotv-de,"doubt: plutotv gives generic category slots, could not check the schedule",2026-12-05
 d:ch_eg4w291nqt:iptv-epg-nl:epgshare01-lu,"doubt: one-hour shift between feeds, could not check the Mediaset Italia schedule",2026-12-05
 d:ch_f9rfpk44qg:iptv-epg-es:epgshare01-es,doubt: same Odisea programmes 2 h apart; no current listing found to prove which feed is on time,2026-12-03
@@ -34,6 +47,8 @@ d:ch_f9rfpk44qg:iptv-epg-es:orangetv-es,"doubt: same programmes, orangetv-es agr
 d:ch_ff1t28shrc:xmltvfr:epgshare01-be,doubt: live sport schedules differ and epgshare01-be is mostly a VOO SportClub filler; could not check on the web,2026-12-03
 d:ch_fm8883m2cg:iptv-epg-ca:epgshare01-ca,"doubt: schedules differ on every hour, no web schedule checked to tell which feed is right (possible east/west feed)",2026-12-04
 d:ch_fv0nkpk5c4:iptv-epg-it:epgshare01-it,"doubt: fishing programmes in one feed, hunting in the other; not checked",2026-12-03
+d:ch_hc70ktqxmx:iptv-epg-es:epgshare01-es,"doubt: Warner TV schedules differ, both plausible; not checked on the web",2026-12-05
+d:ch_hmefgsnghq:epgshare01-es:orangetv-es,doubt: Sol Musica schedules differ (programme blocks vs clip titles); not checked on the web,2026-12-05
 d:ch_hmefgsnghq:orangetv-es:epgshare01-es,"doubt: epgshare01-es is generic videoclips filler, orangetv-es detailed; no whole-hour shift, could not verify",2026-12-04
 d:ch_hy9wwy8k3r:xmltvfr:blue-ch,"both feeds give only a tagline for the whole day, no real programmes to compare",2026-12-03
 d:ch_hy9wwy8k3r:xmltvfr:epgshare01-ch,"both feeds give only a tagline for the whole day, no real programmes to compare",2026-12-03
@@ -59,9 +74,12 @@ d:ch_sb7hrzm99v:iptv-epg-es:orangetv-es,"doubt: both carry A Punt news at the sa
 d:ch_tt9qvy1qcq:epgshare01-us:iptv-epg-us,"both right: same Estrella News programming where both have it (24 horas, Alarma TV); Pluto feed only has gaps and a filler title",2026-12-03
 d:ch_tzyjqw8pn6:xmltvfr:epgshare01-me,"doubt: both guides fit 2M Monde (Arabic vs translated titles), not checked against the channel's own schedule",2026-12-04
 d:ch_v8r33eerr6:iptv-epg-es:epgshare01-fr,"doubt: epgshare01-fr shows Canal Sur main-channel programmes, iptv-epg-es shows thematic ones; could not confirm which is Andalucía Televisión's schedule on the web",2026-12-03
+d:ch_vdw9sbws1e:epgshare01-es:orangetv-es,doubt: VinTV schedules differ (orangetv guide matched by name Enfamilia); not checked on the web,2026-12-05
 d:ch_w1y9w620hg:epgshare01-us:iptv-epg-us,"both right: Pluto feed gives the generic channel title at times, Mike Gallagher Show agrees; chosen feed more detailed",2026-12-04
 d:ch_w2ednkde2r:iptv-epg-es:orangetv-es,both right: live match slots coincide (Fri 19-21 UTC); the rest is placeholder titles in each feed,2026-12-04
 d:ch_xkzytra6ch:xmltvfr:iptv-epg-ch,"doubt: feeds differ (channel-name-like titles in iptv-epg-ch), not checked on the web",2026-12-03
+d:ch_yj8xtygdwt:iptv-epg-es:epgshare01-es,"doubt: La 2 schedules differ, both plausible; not checked on the web",2026-12-05
+d:ch_ym78kqt5bb:iptv-epg-es:epgshare01-es,"doubt: Canal Sur Andalucia schedules differ, both plausible; not checked on the web",2026-12-05
 d:ch_yw7w2xgx55:iptv-epg-uk:epgshare01-uk,"doubt: shopping loop channel (same show titles reordered), no public schedule to check",2026-12-04
 d:ch_z7vw05c4qh:iptv-epg-es:epgshare01-es,"doubt: same AMC Living titles, epgshare01-es 2 h apart; no current listing found on the web to tell which is right",2026-12-03
 d:ch_z7vw05c4qh:iptv-epg-es:orangetv-es,"doubt: same programmes, agree once orangetv-es is moved +2h; which is shifted could not be checked",2026-12-04
@@ -89,20 +107,100 @@ u:epgshare01-be:ARD-alpha.HD.be,doubt: German channel carried in be; de edition 
 u:epgshare01-be:ARISE.be,"Nigerian channel carried in be, could not verify",2026-12-05
 u:epgshare01-be:ARTE.HD.be,"doubt: German-language Arte, arte.de edition not proven for this feed",2026-12-05
 u:epgshare01-be:ARTE.be,"doubt: French Arte, Arte Belgique or arte.fr not provable",2026-12-05
+u:epgshare01-be:AUTO.MOTO.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:Aastha.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:Abu.Dhabi.TV.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:Action.HD.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:Al.Aoula.International.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:Al.Arabiya.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
 u:epgshare01-be:Al.Jazeera.Documentary.be,Al Jazeera Documentary is not Al Jazeera English,2026-12-05
 u:epgshare01-be:Al.Jazeera.HD.be,doubt: could be the Arabic channel; English edition not provable,2026-12-04
+u:epgshare01-be:Al.Maghribia.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:Al.Masriyah.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:Al.Sharqiya.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:Andalucia.TV.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:Animaux.HD.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:Antena.HD.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:Arirang.TV.HD.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:Armenia.1.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:AutoMotorSport.HD.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:BBC.Alba.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:BBC.Arabic.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:BBC.Belgium.HD.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:BBC.Four.HD.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:BBC.News.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:BBC.One.HD.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:BBC.One.London.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
 u:epgshare01-be:BBC.Parliament.be,BBC Parliament is not the Belgian Federal Parliament,2026-12-05
+u:epgshare01-be:BBC.Radio.1.Xtra.be,"radio station, not a TV channel",2026-12-05
+u:epgshare01-be:BBC.Radio.2.be,"radio station, not a TV channel",2026-12-05
+u:epgshare01-be:BBC.Radio.3.be,"radio station, not a TV channel",2026-12-05
+u:epgshare01-be:BBC.Radio.4.Extra.be,"radio station, not a TV channel",2026-12-05
+u:epgshare01-be:BBC.Radio.London.be,"radio station, not a TV channel",2026-12-05
+u:epgshare01-be:BBC.Red.Button.1.be,"event/interactive slot, not a channel",2026-12-05
+u:epgshare01-be:BBC.Scotland.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:BBC.Three.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:BBC.Two.HD.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:BBC1.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:BBC2.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:BFM.TV.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:BLAZE.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:BOING.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:BOOMERANG.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:BVN.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:Baby.TV.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:Bayerisches.Fernsehen.Nord.HD.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:Bayerisches.Fernsehen.Süd.HD.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
 u:epgshare01-be:Bel.RTL.Vision.be,doubt: Bel RTL Vision simulcast not proven to be Bel RTL,2026-12-05
+u:epgshare01-be:Bibel.TV.HD.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:Bibel.TV.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
 u:epgshare01-be:Bloomberg.TV.HD.(UK).be,"doubt: UK edition of Bloomberg, not proven to be the be one",2026-12-05
+u:epgshare01-be:BritAsia.HD.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
 u:epgshare01-be:C.Music.TV.be,doubt: City Music TV vs C Music TV not provable,2026-12-04
 u:epgshare01-be:CANAL.J.be,doubt: Canal J is a different channel from the candidates; not verified on web,2026-12-04
+u:epgshare01-be:CBBC.HD.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:CBeebies.HD.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:CGTN.Español.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:CGTN.Français.HD.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:CHASSE.&.PECHE.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:CNBC.HD.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:CNBC.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:CNEWS.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:CNN.International.HD.be,"doubt: several CNN International regional editions in the registry, which one serves Belgium not provable",2026-12-05
+u:epgshare01-be:CNN.International.be,"doubt: several CNN International regional editions in the registry, which one serves Belgium not provable",2026-12-05
+u:epgshare01-be:CNews.HD.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:COMEDIE.+.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:CSTAR.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
 u:epgshare01-be:Canal.24H.be,"doubt: Spanish Canal 24 Horas, not a candidate",2026-12-04
 u:epgshare01-be:Canal.Algerie.be,Canal Algérie is neither Canal Atlas nor Canal Z,2026-12-05
 u:epgshare01-be:Canal.J.HD.be,Canal J is neither Canal Z nor Canal Zoom,2026-12-05
+u:epgshare01-be:Challenge.Ireland.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:Challenge.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:Channel.4.+1.be,a timeshift (+1) is never its channel,2026-12-05
+u:epgshare01-be:Channel.4.HD.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:Chasse.et.Peche.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:China.Global.Television.Network.HD.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:Classica.HD.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:Classica.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:Comedie+.HD.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
 u:epgshare01-be:Comedy.Central.be,"doubt: German titles, candidate is the Flemish edition",2026-12-04
+u:epgshare01-be:Court.TV.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
 u:epgshare01-be:Crime.&.Investigation.Network.be,doubt: Crime + Investigation edition not proven,2026-12-05
 u:epgshare01-be:Crime.District.be,doubt: Crime District is not RTL District; not verified on web,2026-12-04
+u:epgshare01-be:Current.Time.HD.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:DAZN.1.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
 u:epgshare01-be:DAZN.Pro.League.1.be,"doubt: Dutch-language feed vs FR-named registry channel, edition not provable",2026-12-05
+u:epgshare01-be:DF1.HD.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:DMAX.be,"doubt: foreign channel in the Belgian lineup (German-language DMAX programmes), no be edition candidate; not verified on the web",2026-12-05
+u:epgshare01-be:DMF.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:DW.HD.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:DW.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:Das.Erste.HD.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:Daystar.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:Deluxe.Dance.by.Kontor.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:Deluxe.Lounge.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:Deluxe.Music.TV.Europe.be,doubt: Deluxe Music exists only as a de channel; Belgian Europe edition not provable,2026-12-05
+u:epgshare01-be:Deluxe.Rap.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
 u:epgshare01-be:Disney.Channel.+1.HD.be,timeshift (+1) is never its channel,2026-12-04
 u:epgshare01-be:Disney.Junior.HD.be,Disney Junior is not Ketnet Junior,2026-12-05
 u:epgshare01-be:Disney.XD.HD.be,Disney XD is neither Disney VL nor Disney Channel,2026-12-05
