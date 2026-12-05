@@ -23,7 +23,7 @@ TITLE = 'Health check'
 LABEL = 'health'
 IGNORED = {'pages-build-deployment'}
 USER_AGENT = 'worldwide-tv-epg (+https://github.com/worldwide-tv-logos/epg)'
-STATUS_URL ='https://cdn.worldwide-tv.dev/epg/status.json'
+STATUS_URL = 'https://cdn.worldwide-tv.dev/epg/status.json'
 STALE = 8               # hours: a pass is due every 6 hours
 
 
