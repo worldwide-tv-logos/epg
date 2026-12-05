@@ -34,7 +34,10 @@ jobs:
           run, why = True, 'started by hand'
           if os.environ['EVENT'] == 'schedule':
               try:
-                  with urllib.request.urlopen('https://cdn.worldwide-tv.dev/epg/status.json', timeout=60) as r:
+                  # Cloudflare refuses the default User-Agent of urllib (Python-urllib) with HTTP 403
+                  req = urllib.request.Request('https://cdn.worldwide-tv.dev/epg/status.json',
+                                               headers={'User-Agent': 'worldwide-tv-epg-workflows (+https://github.com/worldwide-tv-logos/epg)'})
+                  with urllib.request.urlopen(req, timeout=60) as r:
                       generated = datetime.fromisoformat(json.load(r)['generated'].replace('Z', '+00:00'))
                   age = (datetime.now(UTC) - generated).total_seconds() / 3600
                   run, why = age >= float(os.environ['DUE']), f'last publication {age:.1f} h ago'
