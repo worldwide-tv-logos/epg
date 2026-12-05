@@ -113,6 +113,17 @@ national channel's except for local slots (its programmes carry `approx`). Both 
 says the page that proves it. A channel with a feed of its own never needs one (its own guide always wins).
 A timeshift never goes there: the registry says it.
 
+**Editions without a guide** (a regional or market edition of the registry: no feed gives it today, its parent
+has a guide; its parent's current programmes are shown). Check on the web what it shows (its website, a TV
+listings site of its country, a TV provider's channel list):
+- the parent's programmes at the same times all day (a simulcast): a line in `mapping/inherit.csv`,
+  `<channel>,<parent>,same,<page that shows it>`;
+- the parent's programmes except local slots (regional news, local shows): `<channel>,<parent>,approx,<page>`;
+- the parent's programmes some hours later: it is a timeshift, which the registry must say; dismiss as
+  `doubt: timeshift of <hours> h (<page>)` and say it in the report;
+- its own schedule, or nothing found: dismiss with the reason (it comes back in 90 days). Never inherit a guide
+  you could not check.
+
 **Unmapped guide channels** (a real guide, mapped to nothing, with candidates of similar names). Alias it only when
 sure: same channel, same country edition (a feed serving several countries, such as xmltvfr for fr, be, ch and ca,
 gives the edition of its main country unless its ID or programmes say otherwise), programmes that fit the channel

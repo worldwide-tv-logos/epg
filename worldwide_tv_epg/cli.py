@@ -191,6 +191,11 @@ def cmd_run(args) -> int:
     for p in derive_problems:
         print(f'  {p}')
 
+    inherited = {r['channel'] for r in derive.read_inherit(Path(args.inherit))}
+    cases['editions'] = review.editions_without_guide(reg, combined.get(now.date(), {}), inherited, now, rules)
+    review.write(cases, Path(args.review))
+    print(f'review: {len(cases["editions"])} editions without a guide')
+
     index = files.write(Path(args.out), Path(args.releases), reg, combined, chosen, now, derived)
     (Path(args.out) / 'mapping.json').write_text(json.dumps({
         'generated': index['generated'], 'dead_aliases': [list(a) for a in reg.dead_aliases], 'feeds': mapped},

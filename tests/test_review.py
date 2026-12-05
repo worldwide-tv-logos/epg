@@ -154,3 +154,26 @@ def test_a_missing_timeshift_keeps_its_parent_and_hours(tmp_path):
     assert (rows['Y']['parent'], rows['Y']['timeshift']) == ('', '')
     published = review.published_missing({'f': {'unmapped': {'X+1': 'Canal X +1'}}}, 'now', path)
     assert published['channels'][0]['timeshift'] == '1'
+
+
+def test_editions_without_a_guide_are_proposed_for_an_inherited_guide():
+    now = datetime(2026, 12, 5, 12, 0, tzinfo=UTC)
+    reg = mapping.build({'channels': [
+        {'id': 'ch_f3', 'name': 'France 3', 'country': 'fr', 'status': 'active'},
+        {'id': 'ch_f3az', 'name': "France 3 Cote d'Azur", 'country': 'fr', 'status': 'active', 'parent': 'ch_f3'},
+        {'id': 'ch_f3al', 'name': 'France 3 Alsace', 'country': 'fr', 'status': 'active', 'parent': 'ch_f3'},
+        {'id': 'ch_f3p1', 'name': 'France 3 +1', 'country': 'fr', 'status': 'active', 'parent': 'ch_f3',
+         'timeshift': 1},
+        {'id': 'ch_f3li', 'name': 'France 3 Limousin', 'country': 'fr', 'status': 'active', 'parent': 'ch_f3'},
+        {'id': 'ch_x', 'name': 'X', 'country': 'zz', 'status': 'active'},
+        {'id': 'ch_xw', 'name': 'X West', 'country': 'zz', 'status': 'active', 'parent': 'ch_x'}]})
+    show = Programme(start=now + timedelta(hours=1), stop=now + timedelta(hours=2), title='Des chiffres')
+    today = {'ch_f3': [show], 'ch_f3al': [show], 'ch_x': [show]}
+    cases = review.editions_without_guide(reg, today, {'ch_f3li'}, now)
+    assert sorted(c['channel'] for c in cases) == ['ch_f3az', 'ch_xw']     # not the guided, timeshift, inherited ones
+    day = review.select({'disagreements': [], 'unmapped': [], 'editions': cases}, {}, now.date())
+    assert [e['channel'] for e in day['editions']] == ['ch_f3az']          # target countries only
+    assert review.count(day) == 1 and "France 3 Cote d'Azur `ch_f3az` (fr), edition of France 3" in review.summary(day)
+    gone = review.select({'disagreements': [], 'unmapped': [], 'editions': cases},
+                         {'e:ch_f3az': {'key': 'e:ch_f3az', 'reason': 'own', 'date': '2026-12-04'}}, now.date())
+    assert gone['editions'] == []
