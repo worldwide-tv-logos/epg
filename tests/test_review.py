@@ -142,3 +142,15 @@ def test_offset_unalias_and_missing_commands(tmp_path, monkeypatch):
     monkeypatch.setattr(review, 'MISSING', tmp_path / 'missing.csv')
     assert cli.main(['missing', 'a', 'Z', '--name', 'Canal Z', '--country', 'fr']) == 0
     assert review.read_missing()[0]['name'] == 'Canal Z'
+
+
+def test_a_missing_timeshift_keeps_its_parent_and_hours(tmp_path):
+    path = tmp_path / 'missing.csv'
+    review.add_missing({'feed': 'f', 'guide_id': 'X+1', 'name': 'Canal X +1', 'country': 'fr', 'website': '',
+                        'date': '2026-12-05', 'parent': 'ch_xxxxxxxxxx', 'timeshift': '1'}, path)
+    review.add_missing({'feed': 'f', 'guide_id': 'Y', 'name': 'Canal Y', 'country': 'fr', 'date': '2026-12-05'}, path)
+    rows = {r['guide_id']: r for r in review.read_missing(path)}
+    assert (rows['X+1']['parent'], rows['X+1']['timeshift']) == ('ch_xxxxxxxxxx', '1')
+    assert (rows['Y']['parent'], rows['Y']['timeshift']) == ('', '')
+    published = review.published_missing({'f': {'unmapped': {'X+1': 'Canal X +1'}}}, 'now', path)
+    assert published['channels'][0]['timeshift'] == '1'

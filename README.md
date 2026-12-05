@@ -17,7 +17,7 @@ One XMLTV guide and one JSON guide per country and per UTC day, with the same co
 | `<country>/<YYYY-MM-DD>.json` | the same guide in JSON, for applications |
 | `index.json` | countries, days and channels published, and the source chosen for each channel (`derived` for a derived guide, with where it comes from) |
 | `mapping.json` | every guide channel of every source: the registry channel it maps to and how (alias, iptv-org ID, name), or nothing; `closed`: guide channels with a real guide that stand for a channel the registry says is closed |
-| `missing.json` | channels that a guide gives and that are not in the registry yet (checked by Claude), for `database` to add |
+| `missing.json` | channels that a guide gives and that are not in the registry yet (checked by Claude), for `database` to add; `parent` and `timeshift` for an edition or a timeshift ("TF1 +1") |
 | `status.json` | state of each source at the last run (what its normalisation changed), feeds that disagree on a channel (`consistency`) |
 
 Base URL: `https://cdn.worldwide-tv.dev/epg/`, from 7 days ago to 7 days
