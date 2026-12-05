@@ -11,7 +11,9 @@ Each pass (`epg run`) writes the cases to review in `review/review.json` (an art
 - **unmapped**: guide channels with a real guide (MIN_TITLES titles at least in the coming HOURS) mapped to nothing,
   with the registry channels of similar names (candidates, maybe none);
 - **closed**: guide channels with a real guide that stand for a channel the registry says is closed (published in
-  mapping.json, where worldwide-tv-logos/database checks the channel's status).
+  mapping.json, where worldwide-tv-logos/database checks the channel's status);
+- **editions**: editions of the registry (`parent`, not a timeshift) with no guide today while their parent has
+  one, and no inherited guide yet: maybe they show its schedule (`mapping/inherit.csv`, pipeline/derive.py).
 
 `epg review` picks the day's cases (LIMITS, the target countries first: PRIORITY), leaving out the ones dismissed
 less than KEEP_DAYS ago (mapping/reviewed.csv) and the channels already reported missing (mapping/missing.csv), and
@@ -43,7 +45,7 @@ KEEP_DAYS = 90          # a dismissed case comes back after this
 CANDIDATES = 0.6        # similarity of names (0-1) for a registry channel to be shown as a candidate
 SHIFT_PAIRS = 3         # a feed is suspected of a wrong offset from this many channels shifted the same way...
 SHIFT_SHARE = 0.5       # ... being at least this share of the channels it shares with other feeds
-LIMITS = {'disagreements': 30, 'unmapped': 80}
+LIMITS = {'disagreements': 30, 'unmapped': 80, 'editions': 20}
 # the countries looked at first (target countries of the applications), then every other one
 PRIORITY = ('fr', 'be', 'ch', 'lu', 'mc', 'ca', 'ma', 'dz', 'tn', 'sn', 'es', 'pt', 'it', 'de', 'at', 'nl', 'uk', 'ie',
             'us', 'ar', 'br', 'cl', 'co', 'mx', 'pe', 'uy', 'ec')
@@ -201,6 +203,23 @@ def collect(reg: Registry, guides: list[tuple], mapped: dict, candidates: dict, 
             'disagreements': disagreements, 'dead': dead, 'unmapped': unmapped, 'closed': closed}
 
 
+def editions_without_guide(reg: Registry, today: dict[str, list[Programme]], inherited: set[str], now: datetime,
+                           rules: Rules = NO_RULES) -> list[dict]:
+    """Editions (a `parent`, no `timeshift`) without programmes today while their parent has some, and without an
+    inherited guide: `today` is the published day (channel -> programmes), `inherited` the channels of inherit.csv."""
+    out = []
+    for cid, c in reg.channels.items():
+        parent = c.get('parent') or ''
+        if (not parent or c.get('timeshift') or cid in today or cid in inherited or parent not in reg.channels
+                or not today.get(parent)):
+            continue
+        p = reg.channels[parent]
+        out.append({'key': f'e:{cid}', 'channel': cid, 'name': c.get('name', cid), 'country': c.get('country', ''),
+                    'website': c.get('website') or '', 'parent': parent, 'parent_name': p.get('name', parent),
+                    'parent_country': p.get('country', ''), 'programmes': _sample(today[parent], now, rules)})
+    return out
+
+
 # --- decisions -----------------------------------------------------------------------------------------------------
 
 def _read_csv(path: Path) -> list[dict]:
@@ -264,15 +283,19 @@ def select(data: dict, reviewed: dict[str, dict], today: date, missing: list[dic
     unm = sorted(filter(fresh, data['unmapped']),
                  key=lambda u: (_rank(u['countries']), not u['candidates'],
                                 -(u['candidates'][0]['score'] if u['candidates'] else 0), u['feed'], u['guide_id']))
+    eds = sorted(filter(fresh, data.get('editions', [])), key=lambda e: (_rank([e['country']]), e['name']))
+    eds = [e for e in eds if _rank([e['country']]) < len(PRIORITY)]      # the target countries only
     return {'failed': list(filter(fresh, data.get('failed', []))),
             'shifts': list(filter(fresh, data.get('shifts', []))), 'dead': list(filter(fresh, data.get('dead', []))),
             'disagreements': dis[:LIMITS['disagreements']], 'unmapped': unm[:LIMITS['unmapped']],
+            'editions': eds[:LIMITS['editions']],
             'left': {'disagreements': max(0, len(dis) - LIMITS['disagreements']),
-                     'unmapped': max(0, len(unm) - LIMITS['unmapped'])}}
+                     'unmapped': max(0, len(unm) - LIMITS['unmapped']),
+                     'editions': max(0, len(eds) - LIMITS['editions'])}}
 
 
 def count(day: dict) -> int:
-    return sum(len(day[k]) for k in ('failed', 'shifts', 'dead', 'disagreements', 'unmapped'))
+    return sum(len(day.get(k, [])) for k in ('failed', 'shifts', 'dead', 'disagreements', 'unmapped', 'editions'))
 
 
 def _cell(text: str) -> str:
@@ -284,8 +307,9 @@ def summary(day: dict) -> str:
     out = ['# Guide review', '',
            f'{len(day["failed"])} failed feeds, {len(day["shifts"])} feeds with a suspected offset, '
            f'{len(day["disagreements"])} disagreements, {len(day["dead"])} dead aliases and {len(day["unmapped"])} '
-           f'unmapped guide channels to review (left for the next days: {day["left"]["disagreements"]} '
-           f'disagreements and {day["left"]["unmapped"]} unmapped guide channels).']
+           f'unmapped guide channels, {len(day.get("editions", []))} editions without a guide to review (left for '
+           f'the next days: {day["left"]["disagreements"]} disagreements, {day["left"]["unmapped"]} unmapped '
+           f'guide channels and {day["left"].get("editions", 0)} editions).']
     if day['failed']:
         out += ['', '## Failed feeds', '']
     for i, f in enumerate(day['failed'], 1):
@@ -321,6 +345,13 @@ def summary(day: dict) -> str:
         out += [f'### U{i}. `{u["guide_id"]}` "{u["name"]}" in `{u["feed"]}` ({", ".join(u["countries"])})', '',
                 f'- key `{u["key"]}`', '- candidates: ' + (cands or 'none (`epg find` to look further)'),
                 '- programmes: ' + '; '.join(f'{t} {_cell(x)}' for t, x in u['programmes']), '']
+    if day.get('editions'):
+        out += ['', '## Editions without a guide', '']
+    for i, e in enumerate(day.get('editions', []), 1):
+        out += [f'### E{i}. {e["name"]} `{e["channel"]}` ({e["country"]}), edition of {e["parent_name"]} '
+                f'`{e["parent"]}` ({e["parent_country"]})', '',
+                f'- key `{e["key"]}`' + (f', website {e["website"]}' if e['website'] else ''),
+                '- its parent now: ' + '; '.join(f'{t} {_cell(x)}' for t, x in e['programmes']), '']
     return '\n'.join(out) + '\n'
 
 
