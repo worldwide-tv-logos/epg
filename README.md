@@ -15,7 +15,7 @@ One XMLTV guide and one JSON guide per country and per UTC day, with the same co
 |---|---|
 | `<country>/<YYYY-MM-DD>.xml.gz` | XMLTV guide of a country for one day (e.g. `fr/2026-11-25.xml.gz`), for IPTV players |
 | `<country>/<YYYY-MM-DD>.json` | the same guide in JSON, for applications |
-| `index.json` | countries, days and channels published, and the source chosen for each channel |
+| `index.json` | countries, days and channels published, and the source chosen for each channel (`derived` for a derived guide, with where it comes from) |
 | `mapping.json` | every guide channel of every source: the registry channel it maps to and how (alias, iptv-org ID, name), or nothing; `closed`: guide channels with a real guide that stand for a channel the registry says is closed |
 | `missing.json` | channels that a guide gives and that are not in the registry yet (checked by Claude), for `database` to add |
 | `status.json` | state of each source at the last run (what its normalisation changed), feeds that disagree on a channel (`consistency`) |
@@ -47,6 +47,12 @@ A programme gives everything its source gives; a field the source does not give 
 | `ratings`, `star_ratings` | age ratings and marks, `{"system": "CSA", "value": "-10"}` |
 | `review`, `quality` | a short review, the video quality (`HD`) |
 | `new`, `live`, `premiere`, `previously_shown` | `true` when the source says so |
+| `approx` | `true` on an inherited guide whose schedule is only close (see below) |
+
+A channel can have a **derived guide** when no source gives it (`derived` next to its `id`):
+`{"from": "ch_…", "timeshift": 1}` for a timeshift channel ("TF1 +1": its main channel's guide, an hour later),
+`{"from": "ch_…", "kind": "same"}` or `"approx"` for a guide inherited from another channel
+([mapping/inherit.csv](mapping/inherit.csv)). A source giving the channel itself always wins.
 
 The XMLTV files give the same fields with their XMLTV elements.
 
@@ -60,7 +66,7 @@ per country) is downloaded and normalised the same way (placeholder titles such 
 and overlaps fixed: [rules/normalize.toml](rules/normalize.toml)), each guide channel is mapped to a registry channel (by its alias in
 [mapping/aliases.csv](mapping/aliases.csv), else by its iptv-org ID, else by a name unique in the source's
 countries), the feed covering the most of the coming days wins
-for each channel, and the result is published on Cloudflare R2 (https://cdn.worldwide-tv.dev/epg/) and in the daily releases, which also give back the
+for each channel, a channel no feed gives gets a derived guide when it can (a timeshift, an inherited guide), and the result is published on Cloudflare R2 (https://cdn.worldwide-tv.dev/epg/) and in the daily releases, which also give back the
 past days. To add a source: [docs/adding-a-source.md](docs/adding-a-source.md).
 
 ## Development

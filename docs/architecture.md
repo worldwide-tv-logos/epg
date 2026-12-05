@@ -41,6 +41,15 @@ worldwide-tv-epg is one of the aggregators of the organisation:
 5. **Merge**, per channel: a main feed before a fallback one, then the feed covering the most hours of the next
    7 days (off-air programmes cover none); ties go to the first feed (by provider rank). For each day, a channel's fresh programmes replace its archived ones; a channel missing from
    today's sources keeps its archived programmes (last good version).
+   **Derived guides** (`pipeline/derive.py`) then fill the channels that no feed gives for the coming days:
+   - a timeshift channel of the registry (`timeshift = N`, "TF1 +1") gets the guide of its `parent`, N hours later;
+   - a channel listed in `mapping/inherit.csv` gets the guide of another channel: as is (`same`, a simulcast) or
+     marked `approx` on each programme (a close schedule only, such as a regional edition with no guide of its own).
+   A channel's own guide always wins. Derivation runs on the whole window, so a timeshift gets its parent's late
+   evening of the previous day; a derived guide can come from another derived one; a loop or a rule toward an
+   unknown channel derives nothing and is reported (`status.json` `derived`, the check report). When a channel has
+   its own guide and a derivation rule, the derived guide is compared with it like another feed (consistency, below):
+   a wrong `timeshift` shows as a disagreement.
 6. **Publish** from 7 days ago to 7 days ahead, one XMLTV guide and one JSON guide per country and per UTC day
    (`<cc>/<YYYY-MM-DD>.xml.gz`, `<cc>/<YYYY-MM-DD>.json`), `index.json`, `status.json`; **check** (channels with
    programmes today, today's file of each country, published size under the alert threshold, below the 10 GB of
@@ -118,6 +127,8 @@ did. `claude.yml`: a maintainer writes `@claude` in an issue or a pull request.
 | `pipeline/merge.py` | one guide per channel, channels mapped and chosen per feed, every feed of a channel |
 | `pipeline/consistency.py` | feeds that disagree on a channel (wrong mapping, other edition, time offset) |
 | `pipeline/window.py` | window of days, past days read back from the daily releases |
+| `pipeline/derive.py` | derived guides: timeshifts of the registry, inherited guides (`mapping/inherit.csv`) |
+| `mapping/inherit.csv` | inherited guides: channel, from (the channel giving the guide), kind (`same`, `approx`), note |
 | `publish/xmltv.py`, `publish/guide_json.py` | writers of a guide |
 | `publish/files.py` | guides per country and per day (site and releases), `index.json` |
 | `checks.py` | checks of a published folder, report of the disagreements |

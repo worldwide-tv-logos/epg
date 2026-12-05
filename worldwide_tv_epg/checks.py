@@ -67,6 +67,9 @@ def check(out: Path, today: str | None = None) -> tuple[str, bool]:
     path = out / 'mapping.json'
     lines += mapping_summary(json.loads(path.read_text(encoding='utf-8')) if path.is_file() else None)
     lines += disagreements(status.get('consistency'))
+    if derived := status.get('derived'):
+        lines += ['', '## Derived guides', '', f'Channels with a derived guide: **{derived["channels"]}**.']
+        lines += [f'- {p}' for p in derived['problems']]
     if not with_today:
         failed = True
         lines.append('\n**No channel has programmes today.**')

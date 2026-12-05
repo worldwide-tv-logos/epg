@@ -14,10 +14,20 @@ def _xmltv_time(when: datetime) -> str:
     return when.astimezone(UTC).strftime('%Y%m%d%H%M%S +0000')
 
 
-def xmltv(channels: list[dict], programmes: dict[str, list[Programme]]) -> bytes:
+def derived_note(info: dict) -> str:
+    """A derived guide (pipeline/derive.py) in words, for the XMLTV comment."""
+    if 'timeshift' in info:
+        return f" guide of {info['from']} shifted by {info['timeshift']} h "
+    return f" guide of {info['from']}{' (approximate)' if info.get('kind') == 'approx' else ''} "
+
+
+def xmltv(channels: list[dict], programmes: dict[str, list[Programme]],
+          derived: dict[str, dict] | None = None) -> bytes:
     tv = ET.Element('tv', {'generator-info-name': 'worldwide-tv-epg'})
     for c in channels:
         ch = ET.SubElement(tv, 'channel', {'id': c['id']})
+        if derived and c['id'] in derived:
+            ch.append(ET.Comment(derived_note(derived[c['id']])))
         ET.SubElement(ch, 'display-name').text = c.get('name', c['id'])
         if logo(c):
             ET.SubElement(ch, 'icon', {'src': logo(c)})
