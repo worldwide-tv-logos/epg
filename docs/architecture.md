@@ -43,10 +43,10 @@ worldwide-tv-epg is one of the aggregators of the organisation:
    today's sources keeps its archived programmes (last good version).
 6. **Publish** from 7 days ago to 7 days ahead, one XMLTV guide and one JSON guide per country and per UTC day
    (`<cc>/<YYYY-MM-DD>.xml.gz`, `<cc>/<YYYY-MM-DD>.json`), `index.json`, `status.json`; **check** (channels with
-   programmes today, today's file of each country, published size under the alert threshold before the 1 GB limit
-   of GitHub Pages), and the **consistency** of the feeds: see below.
+   programmes today, today's file of each country, published size under the alert threshold, below the 10 GB of
+   the free plan of Cloudflare R2, shared with database), and the **consistency** of the feeds: see below.
 7. **Release** each day (tag `<YYYY-MM-DD>`, `<cc>.xml.gz` and `<cc>.json.gz`): only the country guides that
-   changed are uploaded; releases older than 30 days are deleted. Then **deploy** on GitHub Pages.
+   changed are uploaded; releases older than 30 days are deleted. Then **publish** to Cloudflare R2 (`.github/scripts/r2.sh`).
 
 ## Consistency of the feeds (`pipeline/consistency.py`)
 

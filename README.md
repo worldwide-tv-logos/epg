@@ -60,7 +60,7 @@ per country) is downloaded and normalised the same way (placeholder titles such 
 and overlaps fixed: [rules/normalize.toml](rules/normalize.toml)), each guide channel is mapped to a registry channel (by its alias in
 [mapping/aliases.csv](mapping/aliases.csv), else by its iptv-org ID, else by a name unique in the source's
 countries), the feed covering the most of the coming days wins
-for each channel, and the result is published on GitHub Pages and in the daily releases, which also give back the
+for each channel, and the result is published on Cloudflare R2 (https://cdn.worldwide-tv.dev/epg/) and in the daily releases, which also give back the
 past days. To add a source: [docs/adding-a-source.md](docs/adding-a-source.md).
 
 ## Development

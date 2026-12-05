@@ -72,5 +72,6 @@ def check(out: Path, today: str | None = None) -> tuple[str, bool]:
         lines.append('\n**No channel has programmes today.**')
     if total > config.SIZE_ALERT:
         failed = True
-        lines.append(f'\n**Published size over {config.SIZE_ALERT / 1e6:.0f} MB (GitHub Pages limit: 1 GB).**')
+        lines.append(f'\n**Published size over {config.SIZE_ALERT / 1e6:.0f} MB '
+                     '(Cloudflare R2 free plan: 10 GB, shared with database).**')
     return '\n'.join(lines) + '\n', failed

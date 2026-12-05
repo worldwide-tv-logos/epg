@@ -351,7 +351,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument('--registry', default=config.REGISTRY_URL)
     r.add_argument('--archive', default='archive', help='past days: the daily releases, downloaded by the workflow')
     r.add_argument('--releases', default='releases', help='files of the daily releases, uploaded by the workflow')
-    r.add_argument('--out', default='public', help='folder published on GitHub Pages')
+    r.add_argument('--out', default='public', help='folder published to Cloudflare R2')
     r.add_argument('--grabbed', default='grabbed', help='guides written by the iptv-org grabbers, `<feed id>.xml`')
     r.add_argument('--cache',help='folder of downloaded files: reused when present (replay), saved otherwise')
     r.add_argument('--review', default='review', help='cases for the daily review (review.json), never published')
