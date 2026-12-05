@@ -31,6 +31,7 @@ class Programme:
     review: str = ''
     quality: str = ''               # video quality ("HD")
     flags: tuple[str, ...] = ()     # of FLAGS
+    approx: bool = False            # guide inherited from a channel with a close schedule only (pipeline/derive.py)
 
     def to_dict(self) -> dict:
         d = {'start': self.start.isoformat().replace('+00:00', 'Z'),
@@ -42,7 +43,7 @@ class Programme:
              'ratings': [{'system': s, 'value': v} for s, v in self.ratings],
              'star_ratings': [{'system': s, 'value': v} for s, v in self.star_ratings],
              'keywords': list(self.keywords), 'review': self.review, 'quality': self.quality,
-             **{f: True for f in self.flags}}
+             **{f: True for f in self.flags}, 'approx': self.approx or None}
         return {k: v for k, v in d.items() if v not in ('', [], {}, None) or k in ('start', 'title')}
 
     @classmethod
@@ -60,7 +61,7 @@ class Programme:
                    date=d.get('date', ''), countries=tuple(d.get('countries', [])),
                    ratings=pairs(d.get('ratings')), star_ratings=pairs(d.get('star_ratings')),
                    keywords=tuple(d.get('keywords', [])), review=d.get('review', ''), quality=d.get('quality', ''),
-                   flags=tuple(f for f in FLAGS if d.get(f)))
+                   flags=tuple(f for f in FLAGS if d.get(f)), approx=bool(d.get('approx')))
 
 
 @dataclass

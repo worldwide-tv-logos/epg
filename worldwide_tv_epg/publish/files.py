@@ -3,7 +3,8 @@
 Cloudflare R2, https://cdn.worldwide-tv.dev/epg/ (the window, 7 days before today to 7 days after):
 - `<cc>/<YYYY-MM-DD>.xml.gz`: XMLTV guide of a country for one day, for IPTV players;
 - `<cc>/<YYYY-MM-DD>.json`: the same guide in JSON, for applications;
-- `index.json`: countries, days and channels published, and the source chosen for each channel;
+- `index.json`: countries, days and channels published, and the source chosen for each channel (`derived`, with
+  where it comes from, for a derived guide: pipeline/derive.py);
 - `status.json`: state of each source at the last run (written by the command line).
 
 Releases (one per UTC day, tag `<YYYY-MM-DD>`, kept 30 days by the workflow): `<cc>.xml.gz` and `<cc>.json.gz`, the same
@@ -33,15 +34,17 @@ def by_country(registry: Registry, per_channel: dict[str, list[Programme]]) -> d
 
 
 def write(out: Path, releases: Path, registry: Registry, days: dict[date, dict[str, list[Programme]]],
-          chosen: dict[str, str], generated: datetime) -> dict:
-    """Writes the site in `out` and the release files in `releases/<YYYY-MM-DD>/`; returns the index."""
+          chosen: dict[str, str], generated: datetime, derived: dict[str, dict] | None = None) -> dict:
+    """Writes the site in `out` and the release files in `releases/<YYYY-MM-DD>/`; returns the index. `derived`:
+    channel -> where its derived guide comes from."""
+    derived = derived or {}
     countries: dict[str, dict] = defaultdict(lambda: {'days': []})
     channels: dict[str, dict] = {}
     for day, per_channel in sorted(days.items()):
         progs = {cid: sorted(p, key=lambda p: p.start) for cid, p in per_channel.items()}
         for cc, chans in by_country(registry, progs).items():
-            xml = gzip.compress(xmltv(chans, progs), mtime=0)
-            js = guide_json(cc, day, chans, progs)
+            xml = gzip.compress(xmltv(chans, progs, derived), mtime=0)
+            js = guide_json(cc, day, chans, progs, derived)
             site, rel = out / cc, releases / day.isoformat()
             site.mkdir(parents=True, exist_ok=True)
             rel.mkdir(parents=True, exist_ok=True)
@@ -52,7 +55,9 @@ def write(out: Path, releases: Path, registry: Registry, days: dict[date, dict[s
             countries[cc]['days'].append(day.isoformat())
             for c in chans:
                 ch = channels.setdefault(c['id'], {'country': cc, 'name': c.get('name', c['id']),
-                                                   'source': chosen.get(c['id'], 'archive'), 'days': []})
+                                                   'source': chosen.get(c['id'], 'archive'),
+                                                   **({'derived': derived[c['id']]} if c['id'] in derived else {}),
+                                                   'days': []})
                 ch['days'].append(day.isoformat())
     for cc in countries:
         countries[cc]['channels'] = sum(c['country'] == cc for c in channels.values())

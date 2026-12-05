@@ -34,6 +34,26 @@ def read_day(folder: Path) -> dict[str, list[Programme]]:
     return out
 
 
+def flatten(days: dict[date, dict[str, list[Programme]]]) -> dict[str, list[Programme]]:
+    """Every programme of the window, by channel (sorted by start)."""
+    out: dict[str, list[Programme]] = defaultdict(list)
+    for per_channel in days.values():
+        for cid, progs in per_channel.items():
+            out[cid].extend(progs)
+    return {cid: sorted(progs, key=lambda p: p.start) for cid, progs in out.items()}
+
+
+def replace_channels(days: dict[date, dict[str, list[Programme]]], programmes: dict[str, list[Programme]]) -> None:
+    """The programmes of these channels replace theirs in every day of the window (a day outside it is dropped)."""
+    for per_channel in days.values():
+        for cid in programmes:
+            per_channel.pop(cid, None)
+    for cid, progs in programmes.items():
+        for p in progs:
+            if p.start.date() in days:
+                days[p.start.date()].setdefault(cid, []).append(p)
+
+
 def combine(fresh: dict[date, dict[str, list[Programme]]], archives: dict[date, dict[str, list[Programme]]],
             window: list[date]) -> dict[date, dict[str, list[Programme]]]:
     """Each day of the window: the fresh programmes of a channel when there are some, else its archived ones."""
