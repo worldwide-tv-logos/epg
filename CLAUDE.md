@@ -58,6 +58,9 @@ Your tools:
 - `uv run epg offset <feed> <hours> --reason "<proof>"`: the whole feed is that many hours wrong (0 removes it).
 - `uv run epg missing <feed> <guide ID> --name "<name>" --country <cc> [--website <url>]`: a real TV channel,
   checked on the web, that is not in the registry: `database` adds it, then the guide channel is mapped by name.
+  An edition of a registry channel: add `--parent <its ID>`; a timeshift ("TF1 +1"): `--parent <the channel it
+  repeats> --timeshift <hours>`.
+- `Edit` on `mapping/inherit.csv` (inherited guides, below).
 - `uv run epg title no_guide "<title>" --reason "<where seen>"`: a title that only says the source has no guide
   ("No Data", "Programme non communiqué"); `off_air` for one that says the channel is off air; `no_desc` for a
   description that says nothing about the programme ("Aucune description": removed, the programme kept). Never a real
@@ -86,10 +89,35 @@ whose programmes it really gives (another channel, another edition: `find`), or 
 channel of ours). Both right (a regional edition, live sport rescheduled in one source only): dismiss. A whole-hour
 shift is a wrong time offset in that feed: `none` on it when the other feed covers the channel.
 
+**Timeshift channels** ("TF1 +1", "Be 1+1h", "DisneyChannelPlus1"). A timeshift is a channel of its own in the
+registry: `timeshift` (hours) and `parent` (the channel it repeats); `find` shows them as "timeshift +1 h of ...".
+When no feed gives it, the pass derives its guide from its parent (`pipeline/derive.py`): nothing to do. An
+unmapped "+1" guide channel is aliased to the registry's timeshift channel when `find` gives one (same parent,
+same hours), never to the parent itself. When the registry has none: check on the web that the timeshift exists
+(the channel's or a TV provider's channel list, a TV listings site), and that its programmes are its parent's that
+many hours later (compare a few with the parent's guide); then `epg missing <feed> <guide ID> --name "<name>"
+--country <cc> --parent <parent ID> --timeshift <hours>`. A parent not in the registry: report the parent first
+(`epg missing`), dismiss the timeshift as `doubt: parent missing`.
+
+**Derived guides** compared with a feed: a disagreement whose other feed is `derived` compares a channel's own feed
+with its parent's guide shifted by its timeshift (or the guide it inherits, `same`). The own feed off by a whole
+number of hours: its alias or the registry's `timeshift` is wrong; check the channel's schedule on the web, then
+fix the alias here; a wrong `timeshift` in the registry cannot be fixed here: dismiss the case as
+`doubt: timeshift of <channel ID> is <hours> h, not <registry hours> (<page>)` and say it in the report.
+Different programmes all day: the guide channel is another channel; fix its alias.
+
+**Inherited guides** (`mapping/inherit.csv`: `channel,from,kind,note`): only for a registry channel that no feed
+gives and that shows another channel's schedule. `same`: the same programmes at the same times (a simulcast),
+proven by the channel's website or a TV listings site; `approx`: a regional edition whose programmes are its
+national channel's except for local slots (its programmes carry `approx`). Both IDs come from `find`; the note
+says the page that proves it. A channel with a feed of its own never needs one (its own guide always wins).
+A timeshift never goes there: the registry says it.
+
 **Unmapped guide channels** (a real guide, mapped to nothing, with candidates of similar names). Alias it only when
 sure: same channel, same country edition (a feed serving several countries, such as xmltvfr for fr, be, ch and ca,
 gives the edition of its main country unless its ID or programmes say otherwise), programmes that fit the channel
-(checked on the web when the name alone is not enough). A timeshift ("+1") is never its channel; a quality version
+(checked on the web when the name alone is not enough). A timeshift ("+1") is never its parent channel (see
+**Timeshift channels** above); a quality version
 (HD, 4K) is. Several channels possible: dismiss as `doubt: ...`. Not one of the candidates nor any channel `find`
 gives: a real TV channel (its website or another page shows it, with programmes that fit) is reported with
 `epg missing`; a radio, a pay-per-view or event slot, a channel that no longer exists or one you cannot check is

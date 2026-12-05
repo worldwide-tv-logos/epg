@@ -34,7 +34,8 @@ from worldwide_tv_epg.pipeline.normalize import NO_RULES, Rules
 
 REVIEWED = ROOT / 'mapping' / 'reviewed.csv'
 MISSING = ROOT / 'mapping' / 'missing.csv'
-MISSING_FIELDS = ['feed', 'guide_id', 'name', 'country', 'website', 'date']
+# parent and timeshift: a missing timeshift channel ("TF1 +1"), with the registry channel it repeats and its hours
+MISSING_FIELDS = ['feed', 'guide_id', 'name', 'country', 'website', 'date', 'parent', 'timeshift']
 HOURS = 48              # window looked at, from now
 TABLE_HOURS = 24        # hours shown for a disagreement
 SAMPLE = 8              # programmes shown for a guide channel

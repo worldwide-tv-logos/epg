@@ -293,10 +293,22 @@ def cmd_missing(args) -> int:
     if not re.match(r'^[a-z]{2}$', args.country):
         print('--country: a two-letter code', file=sys.stderr)
         return 1
+    if args.timeshift and not (1 <= args.timeshift <= derive.TIMESHIFT_MAX and args.parent):
+        print(f'--timeshift: hours from 1 to {derive.TIMESHIFT_MAX}, with --parent (the channel it repeats)',
+              file=sys.stderr)
+        return 1
+    if args.parent:
+        parent = next((c for c in _registry(args)['channels'] if c['id'] == args.parent), None)
+        if parent is None or parent.get('status') != 'active':
+            print(f'--parent: {args.parent} is not an active channel of the registry (`epg find`)', file=sys.stderr)
+            return 1
     review.add_missing({'feed': args.feed, 'guide_id': args.guide_id, 'name': args.name.strip(),
                         'country': args.country, 'website': args.website or '',
-                        'date': datetime.now(UTC).date().isoformat()})
-    print(f'{args.feed}:{args.guide_id}: {args.name} ({args.country}) to add to the registry')
+                        'date': datetime.now(UTC).date().isoformat(), 'parent': args.parent or '',
+                        'timeshift': str(args.timeshift or '')})
+    print(f'{args.feed}:{args.guide_id}: {args.name} ({args.country})'
+          + (f', timeshift +{args.timeshift} h of {args.parent}' if args.timeshift else
+             f', edition of {args.parent}' if args.parent else '') + ' to add to the registry')
     return 0
 
 
@@ -317,7 +329,8 @@ def cmd_find(args) -> int:
             found += 1
             print(f'{c["id"]}  {c.get("name", "")}  ({c.get("country", "")}, {c.get("status", "")})'
                   + (f'  iptv-org {",".join(c["iptv_ids"])}' if c.get('iptv_ids') else '')
-                  + (f'  edition of {c["parent"]}' if c.get('parent') else '')
+                  + (f'  timeshift +{c["timeshift"]} h of {c["parent"]}' if c.get('timeshift') and c.get('parent')
+                     else f'  edition of {c["parent"]}' if c.get('parent') else '')
                   + (f'  other names: {"; ".join(c["aliases"])}' if c.get('aliases') else ''))
             if found >= args.limit:
                 break
@@ -405,6 +418,9 @@ def main(argv: list[str] | None = None) -> int:
     m.add_argument('--name', required=True, help='the channel name, as the channel itself writes it')
     m.add_argument('--country', required=True, help='two-letter code of the country it is made for')
     m.add_argument('--website', default='', help='the channel website, when it has one')
+    m.add_argument('--parent', default='', help='an edition or a timeshift: the registry channel it is a version of')
+    m.add_argument('--timeshift', type=int, default=0, help='a timeshift ("TF1 +1"): hours its --parent is shifted by')
+    m.add_argument('--registry', default=config.REGISTRY_URL)
     m.set_defaults(func=cmd_missing)
     d = sub.add_parser('dismiss', help=f'nothing to change for a case: not proposed again for {review.KEEP_DAYS} days')
     d.add_argument('key')
