@@ -876,6 +876,7 @@ iptv-epg-us,CBSWGFL.us,ch_f8ajywz1kk
 iptv-epg-us,CBSWTSP.us,ch_87cbj60ct8
 iptv-epg-us,CBSenespañol.pluto,ch_82e7b8vzs4
 iptv-epg-us,CINEVAULTWesterns.us,ch_n8bsj35zvj
+iptv-epg-us,CNBC.sxm,none
 iptv-epg-us,CNNHEADLINES.pluto,ch_m3hxhg814y
 iptv-epg-us,CNNMax.us,ch_j1nphckfrg
 iptv-epg-us,CNNOriginals.pluto,ch_2b5d1n6f0p
@@ -1244,6 +1245,7 @@ xmltvfr,CBUFT.ca,ch_qbj4mnfxcb
 xmltvfr,CBVT.ca,ch_8ybmqvqh7g
 xmltvfr,CBWFT.ca,ch_7a55nfhwbg
 xmltvfr,CBXFT.ca,ch_tsmqyrzbc8
+xmltvfr,CGTN.fr,ch_33c1z419af
 xmltvfr,CJBR.ca,ch_rw5bx7xxn4
 xmltvfr,CKSH.ca,ch_ez19wa2a5c
 xmltvfr,CKTM.ca,ch_tdd93bpwcx
@@ -1291,3 +1293,4 @@ xmltvfr,Tivi5.fr,ch_dkvzze1rqp
 xmltvfr,TraceVanilla.frdrom,ch_zydhay0cbc
 xmltvfr,VISION.ca,ch_xrgba6k3bg
 xmltvfr,VTM4.be,none
+xmltvfr,ViaGrandParis.fr,ch_f24q54kfsh
