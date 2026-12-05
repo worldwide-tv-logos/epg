@@ -1,6 +1,6 @@
 """The published files: one XMLTV guide and one JSON guide per country and per UTC day.
 
-GitHub Pages (the window, 7 days before today to 7 days after):
+Cloudflare R2, https://cdn.worldwide-tv.dev/epg/ (the window, 7 days before today to 7 days after):
 - `<cc>/<YYYY-MM-DD>.xml.gz`: XMLTV guide of a country for one day, for IPTV players;
 - `<cc>/<YYYY-MM-DD>.json`: the same guide in JSON, for applications;
 - `index.json`: countries, days and channels published, and the source chosen for each channel;

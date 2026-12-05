@@ -1,5 +1,5 @@
 # One pass every 6 hours (docs/architecture.md): sources downloaded, mapped to the channel IDs of worldwide-tv-logos,
-# merged and published: one XMLTV and one JSON guide per country and per day, on GitHub Pages (J-7 to J+7) and in
+# merged and published: one XMLTV and one JSON guide per country and per day, on Cloudflare R2 (J-7 to J+7) and in
 # one release per day (kept 30 days, also the archives of the past days).
 # Nothing is committed: the repository holds only the code.
 # GitHub delays or drops scheduled runs when it is busy (measured: one or two passes a day instead of four), so the
@@ -79,8 +79,8 @@ jobs:
           retention-days: 3
       - name: daily releases (new or changed country guides), releases older than 30 days deleted
         run: bash .github/scripts/releases.sh upload releases archive 30
-      # The same files on Cloudflare R2 (bucket worldwide-tv), served at https://cdn.worldwide-tv.dev/epg/: GitHub
-      # Pages refuses a site over 1 GB. Only the files changed are sent; the days gone from the window are deleted.
+      # Published to Cloudflare R2 (bucket worldwide-tv), served at https://cdn.worldwide-tv.dev/epg/. Only the files
+      # changed are sent; the days gone from the window are deleted.
       - name: publish to Cloudflare R2
         env:
           RCLONE_CONFIG_R2_TYPE: s3
@@ -90,18 +90,3 @@ jobs:
           RCLONE_CONFIG_R2_ENDPOINT: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
           RCLONE_CONFIG_R2_NO_CHECK_BUCKET: 'true'
         run: bash .github/scripts/r2.sh public epg
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: public
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - id: deploy
-        uses: actions/deploy-pages@v5

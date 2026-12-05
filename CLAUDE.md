@@ -13,7 +13,7 @@ are in English.
   `mapping/aliases.csv` (one row: source, guide ID, channel ID, or `none` to map it to nothing), with its proof in the pull request (the source's
   name for it, programmes compared with another source, the consistency check).
 - Nothing is guessed: a guide channel whose name matches several registry channels maps to nothing.
-- Nothing generated is committed (`archive/`, `releases/`, `public/`): guides live on GitHub Pages and in one
+- Nothing generated is committed (`archive/`, `releases/`, `public/`): guides live on Cloudflare R2 and in one
   release per day (one XMLTV and one JSON guide per country), which are also the archives.
 - Sources are data in `sources/`: the providers in `providers.toml`, their feeds in one folder per country
   (`sources/<country>/<provider>.toml`, [docs/adding-a-source.md](docs/adding-a-source.md)).

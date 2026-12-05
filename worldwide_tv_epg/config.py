@@ -9,7 +9,7 @@ PUBLIC_URL = os.environ.get('EPG_PUBLIC_URL', 'https://cdn.worldwide-tv.dev/epg'
 
 PAST_DAYS = 7          # days kept before today (the sources do not give them back: they come from the archives)
 FUTURE_DAYS = 7        # days published after today
-SIZE_ALERT = 900 * 1024 * 1024   # GitHub Pages sites are limited to 1 GB
+SIZE_ALERT = 6 * 1024 ** 3       # the free plan of Cloudflare R2 holds 10 GB, database uses about 1.2 GB
 
 # downloads (net.py)
 USER_AGENT = 'worldwide-tv-epg (+https://github.com/worldwide-tv-logos/epg)'
