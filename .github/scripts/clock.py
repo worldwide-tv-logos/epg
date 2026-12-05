@@ -107,7 +107,9 @@ def published_age(url: str, now: dt.datetime) -> float:
     """Hours since the `generated` time of a published JSON file (a very large age when it cannot be read)."""
     import urllib.request
     try:
-        with urllib.request.urlopen(url, timeout=60) as r:
+        request = urllib.request.Request(
+            url, headers={'User-Agent': 'worldwide-tv-epg (+https://github.com/worldwide-tv-logos/epg)'})
+        with urllib.request.urlopen(request, timeout=60) as r:
             generated = dt.datetime.fromisoformat(json.load(r)['generated'])
     except Exception as exc:  # noqa: BLE001 - unreadable: the workflow is started, it publishes it again
         print(f'{url} unreadable ({exc})')

@@ -22,7 +22,8 @@ from pathlib import Path
 TITLE = 'Health check'
 LABEL = 'health'
 IGNORED = {'pages-build-deployment'}
-STATUS_URL = 'https://cdn.worldwide-tv.dev/epg/status.json'
+USER_AGENT = 'worldwide-tv-epg (+https://github.com/worldwide-tv-logos/epg)'
+STATUS_URL ='https://cdn.worldwide-tv.dev/epg/status.json'
 STALE = 8               # hours: a pass is due every 6 hours
 
 
@@ -36,7 +37,8 @@ def ago(iso: str, now: datetime.datetime) -> float:
 
 def stale(now: datetime.datetime) -> list[str]:
     try:
-        with urllib.request.urlopen(STATUS_URL, timeout=60) as r:
+        request = urllib.request.Request(STATUS_URL, headers={'User-Agent': USER_AGENT})
+        with urllib.request.urlopen(request, timeout=60) as r:
             status = json.load(r)
     except Exception as exc:  # noqa: BLE001
         return [f'- guides: {STATUS_URL} could not be read ({exc})']
