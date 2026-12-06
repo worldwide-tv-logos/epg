@@ -227,6 +227,8 @@ def _registry(args) -> dict:
 
 def cmd_review(args) -> int:
     data = review.read(Path(args.data))
+    previous = [review.read(Path(p)) for p in args.previous if (Path(p) / 'review.json').is_file()]
+    data = review.persistent(data, previous)
     day = review.select(data, review.read_reviewed(), datetime.now(UTC).date(), review.read_missing())
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -245,6 +247,15 @@ def cmd_alias(args) -> int:
     if cid != mapping.NONE and channels.get(cid, {}).get('status') != 'active':
         print(f'{cid}: not an active channel of the registry (`epg find` gives the IDs)', file=sys.stderr)
         return 1
+    proof = (args.proof or '').strip()
+    if proof and not re.match(r'^https?://\S+', proof):
+        print('--proof: the address of the page that proves it (https://...)', file=sys.stderr)
+        return 1
+    if cid == mapping.NONE and not proof:
+        print('none: --proof <url> is required, the page (the channel\'s schedule, a TV listings site) showing that '
+              'this guide is wrong; feed data alone proves nothing (dismiss the case as a doubt instead)',
+              file=sys.stderr)
+        return 1
     rows = {(s, g): c for s, g, c in mapping.read_aliases(mapping.ALIASES)}
     before = rows.get((args.source, args.guide_id))
     rows[(args.source, args.guide_id)] = cid
@@ -252,6 +263,9 @@ def cmd_alias(args) -> int:
         w = csv.writer(f, lineterminator='\n')
         w.writerow(['source', 'guide_id', 'channel'])
         w.writerows([s, g, c] for (s, g), c in sorted(rows.items()))
+    if proof:
+        review.add_proof({'source': args.source, 'guide_id': args.guide_id, 'channel': cid, 'proof': proof,
+                          'date': datetime.now(UTC).date().isoformat()})
     name = channels.get(cid, {}).get('name', 'nothing')
     print(f'{args.source}:{args.guide_id} -> {cid} ({name})' + (f', was {before}' if before else ''))
     return 0
@@ -401,11 +415,16 @@ def main(argv: list[str] | None = None) -> int:
     v = sub.add_parser('review', help="the day's cases to review -> temp/review/summary.md")
     v.add_argument('--data', default='review', help='folder of review.json (artifact of the last pass)')
     v.add_argument('--out', default='temp/review')
+    v.add_argument('--previous', nargs='*', default=[],
+                   help=f'folders of review.json of the passes before, newest first: a disagreement or a shift is a '
+                        f'case once the last {review.PASSES} passes saw it')
     v.set_defaults(func=cmd_review)
     a = sub.add_parser('alias', help='set the channel of a guide channel (mapping/aliases.csv)')
     a.add_argument('source', help='feed ID, e.g. iptv-epg-fr')
     a.add_argument('guide_id')
     a.add_argument('channel', help='registry channel ID (ch_...), or none: the guide channel maps to nothing')
+    a.add_argument('--proof', default='', help='the page that proves it (required for none), kept in '
+                                               'mapping/proofs.csv')
     a.add_argument('--registry', default=config.REGISTRY_URL)
     a.set_defaults(func=cmd_alias)
     u = sub.add_parser('unalias', help='remove an alias of mapping/aliases.csv')

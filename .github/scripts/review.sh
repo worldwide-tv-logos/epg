@@ -18,6 +18,20 @@ fi
 checks=passed
 uv run ruff check . && uv run pytest -q && uv run epg sources > /dev/null || { checks=failed; state=hold; }
 
+# Every guide channel set to `none` by this review needs the page that proves it (mapping/proofs.csv, written by
+# `epg alias ... none --proof <url>`): one edited by hand, or set on the feed data alone, is put back as it was on
+# main (the case comes back at a later review); the other decisions are kept.
+mkdir -p temp
+git show HEAD:mapping/aliases.csv > temp/aliases-main.csv
+unproven=$(python3 .github/scripts/unproven_none.py mapping/aliases.csv temp/aliases-main.csv mapping/proofs.csv)
+if [ -n "$unproven" ]; then
+  git add mapping/aliases.csv
+  report="$report
+
+Put back as on main, set to none without a proof page (epg alias ... none --proof <url>): $(echo "$unproven" | tr '\n' ' ')"
+  if git diff --cached --quiet; then echo "nothing to publish once the unproven aliases are put back"; exit 0; fi
+fi
+
 day=$(date -u +%F)
 branch="review/$day"
 title="Mapping review $day"

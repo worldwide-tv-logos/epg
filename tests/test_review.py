@@ -70,12 +70,16 @@ def test_the_commands_of_the_reviewer(tmp_path, monkeypatch, capsys):
     rules.write_text('no_guide = [\n    "No Data",\n]\n\noff_air = [\n    "Off air",\n]\n', encoding='utf-8')
     monkeypatch.setattr(mapping, 'ALIASES', aliases)
     monkeypatch.setattr(review, 'REVIEWED', tmp_path / 'reviewed.csv')
+    monkeypatch.setattr(review, 'PROOFS', tmp_path / 'proofs.csv')
     monkeypatch.setattr(cli, '_registry', lambda args: CHANNELS)
     monkeypatch.chdir(tmp_path)
     assert cli.main(['alias', 'a', 'G', 'ch_tf1']) == 0
-    assert cli.main(['alias', 'b', 'x', 'none']) == 0
+    assert cli.main(['alias', 'b', 'x', 'none']) == 1                   # none without a proof page is refused
+    assert cli.main(['alias', 'b', 'x', 'none', '--proof', 'seen in the feed']) == 1      # a page, not a text
+    assert cli.main(['alias', 'b', 'x', 'none', '--proof', 'https://tv.example/schedule']) == 0
     assert cli.main(['alias', 'a', 'H', 'ch_old']) == 1                 # a closed channel is refused
     assert aliases.read_text(encoding='utf-8') == 'source,guide_id,channel\na,G,ch_tf1\nb,x,none\n'
+    assert review.read_proofs()[('b', 'x')]['proof'] == 'https://tv.example/schedule'
     assert cli.main(['dismiss', 'u:a:Z', '--reason', 'not in the registry']) == 0
     assert 'u:a:Z' in review.read_reviewed(tmp_path / 'reviewed.csv')
     assert cli.main(['--rules', str(rules), 'title', 'no_guide', 'Pas de programme', '--reason', 'seen in x']) == 0
@@ -177,3 +181,40 @@ def test_editions_without_a_guide_are_proposed_for_an_inherited_guide():
     gone = review.select({'disagreements': [], 'unmapped': [], 'editions': cases},
                          {'e:ch_f3az': {'key': 'e:ch_f3az', 'reason': 'own', 'date': '2026-12-04'}}, now.date())
     assert gone['editions'] == []
+
+
+def test_a_disagreement_or_a_shift_is_a_case_once_the_last_passes_all_saw_it():
+    def cases(*keys):
+        return {'disagreements': [{'key': k} for k in keys if k.startswith('d:')],
+                'shifts': [{'key': k} for k in keys if k.startswith('s:')], 'unmapped': [{'key': 'u:f:x'}]}
+    def bare(data):
+        return {**data, 'unmapped': []}
+    last = cases('d:ch_a:x:y', 'd:ch_b:x:y', 's:f:+1')
+    kept = review.persistent(last, [cases('d:ch_a:x:y', 's:f:+1'), cases('d:ch_a:x:y', 'd:ch_b:x:y', 's:f:+1')])
+    assert [d['key'] for d in kept['disagreements']] == ['d:ch_a:x:y']      # ch_b: not seen by the pass before
+    assert [s['key'] for s in kept['shifts']] == ['s:f:+1']
+    assert kept['unmapped'] == last['unmapped']                              # other cases are not held back
+    assert kept['waiting'] == {'disagreements': 1, 'shifts': 0}
+    alone = review.persistent(last, [])                                      # no pass before: nothing yet
+    assert alone['disagreements'] == [] and alone['waiting'] == {'disagreements': 2, 'shifts': 1}
+    day = review.select(bare(alone), {}, date(2026, 12, 6))
+    assert 'Not shown yet, seen by fewer than the last 3 passes' in review.summary(day)
+
+
+def test_unproven_none_aliases_are_put_back_as_on_main(tmp_path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('unproven_none', review.ROOT / '.github/scripts/unproven_none.py')
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    main = tmp_path / 'main.csv'
+    main.write_text('source,guide_id,channel\nf,CANAL+.fr,ch_c\nf,Old.fr,none\n', encoding='utf-8')
+    aliases = tmp_path / 'aliases.csv'
+    aliases.write_text('source,guide_id,channel\nf,CANAL+.fr,none\nf,Filler.fr,none\nf,New.fr,none\n'
+                       'f,Old.fr,none\nf,Ok.fr,ch_ok\n', encoding='utf-8')
+    proofs = tmp_path / 'proofs.csv'
+    review.add_proof({'source': 'f', 'guide_id': 'New.fr', 'channel': 'none', 'proof': 'https://tv.example/new',
+                      'date': '2026-12-06'}, proofs)
+    assert mod.put_back(aliases, main, proofs) == [('f', 'CANAL+.fr'), ('f', 'Filler.fr')]
+    assert aliases.read_text(encoding='utf-8') == ('source,guide_id,channel\nf,CANAL+.fr,ch_c\nf,New.fr,none\n'
+                                                   'f,Ok.fr,ch_ok\nf,Old.fr,none\n')
+    assert mod.put_back(aliases, main, proofs) == []                          # nothing left to put back

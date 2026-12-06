@@ -89,6 +89,12 @@ Each pass also writes the cases to review (`review/review.json`, an artifact of 
   an iptv-org ID or the main name): published in `mapping.json` (`closed` of each feed), where `database` checks the
   channel's status.
 
+A disagreement or a feed shift becomes a case only once the last three passes (about 12 hours) all saw it
+(`review.persistent`, `epg review --previous`): a feed that lags, carries a filler or is shifted for a few hours is
+not wrong for good. A guide channel set to `none` needs the page that proves it (`epg alias ... none --proof <url>`,
+kept in `mapping/proofs.csv`); one without it is put back as on main before the merge
+(`.github/scripts/unproven_none.py`).
+
 Once a day, `review.yml` gives Claude the day's share (`epg review`: every failed feed, offset and dead alias, 30
 disagreements and 80 unmapped channels at most, the target countries first, cases dismissed less than 90 days ago
 and channels already reported missing left out). Claude checks them on the web and settles each one (CLAUDE.md):

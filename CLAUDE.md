@@ -51,9 +51,12 @@ Your tools:
 
 - `uv run epg find <name or ID> [--country cc]`: registry channels (ID, name, country, status, iptv-org IDs,
   editions). Use only channel IDs given by the summary or by `find`, never one you made up.
-- `uv run epg alias <feed> <guide ID> <channel ID>`: the guide channel is this registry channel;
-  `uv run epg alias <feed> <guide ID> none`: it is no channel of ours, or its guide is wrong (another channel's
-  programmes, a time offset, a filler): it maps to nothing and another feed is chosen for the channel.
+- `uv run epg alias <feed> <guide ID> <channel ID> [--proof <url>]`: the guide channel is this registry channel;
+  `uv run epg alias <feed> <guide ID> none --proof <url>`: it is no channel of ours, or its guide is wrong (another
+  channel's programmes, a time offset, a filler): it maps to nothing and another feed is chosen for the channel.
+  `--proof` is the page you opened that shows it (the channel's schedule, a TV listings site, the provider's
+  channel list): kept in `mapping/proofs.csv`. **`none` is never set on the feed data alone**: a `none` without a
+  proof page is put back by the workflow.
   `uv run epg unalias <feed> <guide ID>`: remove an alias (the guide channel is then mapped by ID or name again).
 - `uv run epg offset <feed> <hours> --reason "<proof>"`: the whole feed is that many hours wrong (0 removes it).
 - `uv run epg missing <feed> <guide ID> --name "<name>" --country <cc> [--website <url>]`: a real TV channel,
@@ -81,6 +84,19 @@ offset (on that feed's guide IDs) are removed with `epg unalias`. Some channels 
 
 **Dead aliases** (an alias to a channel no longer active). Closed channel: `unalias` (the guide channel is reported
 again if it still has programmes); merged into another: `alias` to it; otherwise `unalias`.
+
+**Data alone proves nothing.** Every disagreement and shift you are given was seen by the last three passes, yet a
+feed can still lag for a day (yesterday's or an old schedule), carry a filler for a while, or be shifted at its
+provider and fixed the next day: in December 2026 `none` was set on CANAL+, Marmiton TV, Blue Zoom F, Teledeporte
+and France 2/3/4/5, Arte, franceinfo of epgshare01-fr from the feed data only, and every one of those feeds was
+right again within a day, leaving the guide IDs unmapped in `mapping.json`. So:
+
+- a decision that changes a mapping (`alias`, `none`, `offset`) rests on a page you opened (WebFetch, WebSearch), named
+  in the report; when you did no web check, or the pages did not settle it, the case is dismissed as
+  `doubt: <what could not be checked>`: it comes back, a wrong `none` does not go away;
+- a feed shifted as a whole is an `epg offset` once proven, never a `none` on each of its channels; a provider that
+  gives two IDs of one channel (`France.2.fr` and `France.2..fr`) may have one right and one shifted: compare each;
+- a report that says "no web checks done" is not a review: check the cases, or dismiss them all as doubts.
 
 **Disagreements** (two feeds of one channel, the title on air in each, every hour, UTC). Find which feed is wrong:
 the channel's own schedule on the web (its website, or a TV listings site of its country) for a few of the hours
