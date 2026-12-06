@@ -5,6 +5,7 @@ d:ch_0y89spya5n:epgshare01-uk:iptv-epg-uk,"doubt: shopping/promo loop channel, b
 d:ch_17wkch9rry:epgshare01-us:iptv-epg-us,"both right: Pluto feed only gives the generic channel title, chosen epgshare01 gives playlist names",2026-12-04
 d:ch_1shjddr3e8:epgshare01-es:orangetv-es,doubt: Moto ADV orangetv guide 1081 matched by name only; epgshare01 mostly empty; not checked on the web,2026-12-05
 d:ch_1sjhddzwee:xmltvfr:orangetv-es,"regional edition: orangetv-es carries the Spanish Trace Urban programming, xmltvfr the French one; both plausibly right",2026-12-04
+d:ch_1wdnh2q8yb:orangetv-es:epgshare01-es,"nothing to change: same programmes (Trending, La Dazoneta, Resumenes), orangetv only adds episode details and overnight filler",2026-12-06
 d:ch_2360rg6yrn:iptv-epg-pt:epgshare01-pt,"same events at the same hours (Serie A, Ligue 1, Real Madrid-Barcelona, Australian Open), different title wording; both right",2026-12-03
 d:ch_28x498fyjp:iptv-epg-us:epgshare01-us,fixed by alias: CNBC.sxm (SiriusXM radio) set to none,2026-12-05
 d:ch_2aacpjp7qd:epgshare01-us:iptv-epg-us,"both right: Pluto feed only gives the generic channel title, chosen epgshare01 gives playlist names; overlapping Hot 2K Videos agree",2026-12-04
@@ -32,6 +33,7 @@ d:ch_6hb8v40vee:epgshare01-es:orangetv-es,"doubt: Sundance TV schedules differ, 
 d:ch_6n18v177qp:iptv-epg-us:epgshare01-us,"doubt: feeds agree for 8 hours then diverge, could not check the schedule",2026-12-05
 d:ch_773a0ffxda:iptv-epg-us:orangetv-es,regional edition: orangetv-es carries the Spanish Tennis Channel with padel; chosen us feed shows tennis,2026-12-04
 d:ch_7abn94vfee:epgshare01-es:orangetv-es,"doubt: DMAX schedules differ (episode level vs series level), both plausible; not checked on the web",2026-12-05
+d:ch_7m40a3d93c:iptv-epg-es:epgshare01-es,"doubt: both feeds mapped by iptv-org ID, same series in both but different slots; not provable",2026-12-06
 d:ch_835dfmzn0c:iptv-epg-de:orangetv-es,"regional edition: orangetv-es is a Spanish-language feed, the chosen German feed fits the German channel",2026-12-04
 d:ch_8zn10xgcx8:epgshare01-us:iptv-epg-us,"epgshare01 gives Kartoon Channel's own shows, iptv-epg-us is the Pluto TV lineup of the same channel; both right",2026-12-03
 d:ch_93wkjfbytw:epgshare01-us:iptv-epg-us,"both right: Pluto feed only gives the generic channel title (Vevo R&B), chosen epgshare01 gives the playlist names",2026-12-04
@@ -42,11 +44,13 @@ d:ch_caartsc18y:iptv-epg-es:epgshare01-es,"doubt: Trece schedules differ, both p
 d:ch_cfdhaddjak:xmltvfr:iptv-epg-fr,"doubt: both feeds give real, different schedules for Canal+ Docs; no official schedule checked on the web",2026-12-05
 d:ch_eaqwav06dp:iptv-epg-de:plutotv-de,"doubt: plutotv gives generic category slots, could not check the schedule",2026-12-05
 d:ch_eg4w291nqt:iptv-epg-nl:epgshare01-lu,"doubt: one-hour shift between feeds, could not check the Mediaset Italia schedule",2026-12-05
+d:ch_f4amcy4hzf:epgshare01-es:orangetv-es,doubt: both feeds give crime documentaries; AMC Crime ex Crimen & Investigacion; schedule page not checked,2026-12-06
 d:ch_f9rfpk44qg:iptv-epg-es:epgshare01-es,doubt: same Odisea programmes 2 h apart; no current listing found to prove which feed is on time,2026-12-03
 d:ch_f9rfpk44qg:iptv-epg-es:orangetv-es,"doubt: same programmes, orangetv-es agrees at +2h; which is shifted could not be checked",2026-12-04
 d:ch_ff1t28shrc:xmltvfr:epgshare01-be,doubt: live sport schedules differ and epgshare01-be is mostly a VOO SportClub filler; could not check on the web,2026-12-03
 d:ch_fm8883m2cg:iptv-epg-ca:epgshare01-ca,"doubt: schedules differ on every hour, no web schedule checked to tell which feed is right (possible east/west feed)",2026-12-04
 d:ch_fv0nkpk5c4:iptv-epg-it:epgshare01-it,"doubt: fishing programmes in one feed, hunting in the other; not checked",2026-12-03
+d:ch_g2g0apfwfy:iptv-epg-es:epgshare01-es,"doubt: 25/96 hours agree, news and sport slots match, filler differs; not provable",2026-12-06
 d:ch_hc70ktqxmx:iptv-epg-es:epgshare01-es,"doubt: Warner TV schedules differ, both plausible; not checked on the web",2026-12-05
 d:ch_hmefgsnghq:epgshare01-es:orangetv-es,doubt: Sol Musica schedules differ (programme blocks vs clip titles); not checked on the web,2026-12-05
 d:ch_hmefgsnghq:orangetv-es:epgshare01-es,"doubt: epgshare01-es is generic videoclips filler, orangetv-es detailed; no whole-hour shift, could not verify",2026-12-04
@@ -68,6 +72,8 @@ d:ch_p4t1cywnwn:iptv-epg-es:orangetv-es,"doubt: same programmes with inconsisten
 d:ch_pq84fpnhnj:xmltvfr:blue-ch,same programmes Thu 14-23 UTC in both feeds; they only differ in the night loop,2026-12-03
 d:ch_pq84fpnhnj:xmltvfr:epgshare01-ch,same programmes Thu 14-23 UTC in both feeds; they only differ in the night loop,2026-12-03
 d:ch_pq84fpnhnj:xmltvfr:iptv-epg-ch,same programmes Thu 14-23 UTC in both feeds; they only differ in the night loop,2026-12-03
+d:ch_pzkjbfe5q2:iptv-epg-es:epgshare01-es,"doubt: both feeds mapped by iptv-org ID, same titles at some hours (Mi vida con 300 kilos), different slots; no schedule page to settle it",2026-12-06
+d:ch_pzs8197r6a:iptv-epg-es:epgshare01-es,"doubt: Teleberri and Eguraldia agree at 14:00 and 15:00 UTC, other slots differ (regional/rescheduled); not provable",2026-12-06
 d:ch_qj6pbas0cq:iptv-epg-uk:epgshare01-uk,doubt: both plausible Food Network schedules; not checked,2026-12-03
 d:ch_rrpjqmeezp:iptv-epg-es:epgshare01-fr,"doubt: epgshare01-fr shows weekday shows on a Saturday, could not check the web schedule",2026-12-05
 d:ch_sb7hrzm99v:iptv-epg-es:orangetv-es,"doubt: both carry A Punt news at the same hours, could not check which schedule is right",2026-12-05
@@ -78,12 +84,34 @@ d:ch_vdw9sbws1e:epgshare01-es:orangetv-es,doubt: VinTV schedules differ (oranget
 d:ch_w1y9w620hg:epgshare01-us:iptv-epg-us,"both right: Pluto feed gives the generic channel title at times, Mike Gallagher Show agrees; chosen feed more detailed",2026-12-04
 d:ch_w2ednkde2r:iptv-epg-es:orangetv-es,both right: live match slots coincide (Fri 19-21 UTC); the rest is placeholder titles in each feed,2026-12-04
 d:ch_xkzytra6ch:xmltvfr:iptv-epg-ch,"doubt: feeds differ (channel-name-like titles in iptv-epg-ch), not checked on the web",2026-12-03
+d:ch_yfn93x680r:epgshare01-es:orangetv-es,"doubt: orangetv ETBBasque mapped by name, Gaur Egun slots agree, others differ; not provable",2026-12-06
 d:ch_yj8xtygdwt:iptv-epg-es:epgshare01-es,"doubt: La 2 schedules differ, both plausible; not checked on the web",2026-12-05
 d:ch_ym78kqt5bb:iptv-epg-es:epgshare01-es,"doubt: Canal Sur Andalucia schedules differ, both plausible; not checked on the web",2026-12-05
 d:ch_yw7w2xgx55:iptv-epg-uk:epgshare01-uk,"doubt: shopping loop channel (same show titles reordered), no public schedule to check",2026-12-04
+d:ch_z4mmeztteh:epgshare01-es:orangetv-es,"doubt: orangetv-es is filler 'Teledeporte' from 07:00 UTC, early hours differ from epgshare01; official RTVE schedule not checked",2026-12-06
 d:ch_z7vw05c4qh:iptv-epg-es:epgshare01-es,"doubt: same AMC Living titles, epgshare01-es 2 h apart; no current listing found on the web to tell which is right",2026-12-03
 d:ch_z7vw05c4qh:iptv-epg-es:orangetv-es,"doubt: same programmes, agree once orangetv-es is moved +2h; which is shifted could not be checked",2026-12-04
 d:ch_znj7dw0a0w:iptv-epg-pl:epgshare01-pl,"filler title 'Brak zaplanowanych emisji' registered as no_guide, epgshare01-pl is then chosen",2026-12-04
+e:ch_0n7afyrkek,"doubt: DAZN 2 France schedule not checked, parent is DAZN UK",2026-12-06
+e:ch_1mb0yx0h0k,"doubt: DAZN 3 France schedule not checked, parent is DAZN UK",2026-12-06
+e:ch_3t16nyr320,"doubt: Equidia Racing 8 has its own schedule, not checked",2026-12-06
+e:ch_4hn6xsbpw2,"doubt: Equidia Racing 5 has its own schedule, not checked",2026-12-06
+e:ch_4z05gwj2cq,"doubt: Equidia Racing Galop has its own schedule, not checked",2026-12-06
+e:ch_4zpx9zeq6k,"doubt: Equidia Racing 2 has its own schedule, not checked",2026-12-06
+e:ch_56jpgfbpny,"doubt: Equidia Racing 7 has its own schedule, not checked",2026-12-06
+e:ch_5fe2h5795s,"doubt: Equidia Racing 6 has its own schedule, not checked",2026-12-06
+e:ch_a9n6aysf3p,doubt: Equidia Live schedule not checked against equidia.fr,2026-12-06
+e:ch_dpjzd6h8q9,"doubt: DAZN 3 France HD schedule not checked, parent is DAZN UK",2026-12-06
+e:ch_ewnrbd5ph0,"doubt: Equidia Racing 4 has its own schedule, not checked",2026-12-06
+e:ch_gzycpxx3bq,"doubt: Equidia Racing Mag has its own schedule, not checked",2026-12-06
+e:ch_ncjmswjrxs,doubt: Eurosport 1 France HD simulcast not checked on eurosport.fr,2026-12-06
+e:ch_p9zx9r0601,"doubt: Equidia Racing 1 has its own schedule, not checked",2026-12-06
+e:ch_qxqaa998z7,"doubt: DAZN France schedule not checked, parent is DAZN UK",2026-12-06
+e:ch_r8pvk5n3ck,"doubt: Eurosport 1 Czechia likely has its own schedule, not checked",2026-12-06
+e:ch_whhr358dmc,"doubt: Equidia Racing Trot has its own schedule, not checked",2026-12-06
+e:ch_y8h0p38h8b,"doubt: BabyTV France schedule not checked on the web, parent is the UK channel",2026-12-06
+e:ch_yvc1ttzfvy,"doubt: Equidia Racing 3 has its own schedule, not checked",2026-12-06
+e:ch_z6mx0y7450,doubt: Canal+ en clair has its own schedule; not checked against canalplus.com,2026-12-06
 u:epgshare01-be:13EME.RUE.be,doubt: French channel carried in be; fr edition ch_jjr6pg4pek not proven for this feed,2026-12-05
 u:epgshare01-be:192TV.be,"could not verify it on the web, no candidate",2026-12-05
 u:epgshare01-be:3sat.HD.be,"doubt: foreign channel carried in be, de edition not proven for this feed",2026-12-05
@@ -160,6 +188,7 @@ u:epgshare01-be:C.Music.TV.be,doubt: City Music TV vs C Music TV not provable,20
 u:epgshare01-be:CANAL.J.be,doubt: Canal J is a different channel from the candidates; not verified on web,2026-12-04
 u:epgshare01-be:CBBC.HD.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
 u:epgshare01-be:CBeebies.HD.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
+u:epgshare01-be:CCTV4.HD.be,"doubt: foreign channel carried in the Belgian package; no registry channel for the be edition provable, home-country guide comes from other feeds",2026-12-06
 u:epgshare01-be:CGTN.Español.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
 u:epgshare01-be:CGTN.Français.HD.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
 u:epgshare01-be:CHASSE.&.PECHE.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
@@ -173,6 +202,7 @@ u:epgshare01-be:COMEDIE.+.be,"doubt: foreign channel in the Belgian lineup, no r
 u:epgshare01-be:CSTAR.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
 u:epgshare01-be:Canal.24H.be,"doubt: Spanish Canal 24 Horas, not a candidate",2026-12-04
 u:epgshare01-be:Canal.Algerie.be,Canal Algérie is neither Canal Atlas nor Canal Z,2026-12-05
+u:epgshare01-be:Canal.Extremadura.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
 u:epgshare01-be:Canal.J.HD.be,Canal J is neither Canal Z nor Canal Zoom,2026-12-05
 u:epgshare01-be:Challenge.Ireland.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
 u:epgshare01-be:Challenge.be,"doubt: foreign channel in the Belgian lineup, no registry candidate; not verified on the web",2026-12-05
@@ -204,11 +234,89 @@ u:epgshare01-be:Deluxe.Rap.be,"doubt: foreign channel in the Belgian lineup, no 
 u:epgshare01-be:Disney.Channel.+1.HD.be,timeshift (+1) is never its channel,2026-12-04
 u:epgshare01-be:Disney.Junior.HD.be,Disney Junior is not Ketnet Junior,2026-12-05
 u:epgshare01-be:Disney.XD.HD.be,Disney XD is neither Disney VL nor Disney Channel,2026-12-05
+u:epgshare01-be:DocuBox.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:DokuSat.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:Dorcel.TV.HD.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:Dorcel.XXX.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:Dubai.TV.HD.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:Duck.TV.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:E4.+1.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:E4.Extra.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:E4.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:EQUIDIA.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:EQUtv.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
 u:epgshare01-be:ERT.World.be,ERT World is not VOOsport World,2026-12-05
 u:epgshare01-be:EUROSPORT.2.be,"doubt: French-language Eurosport 2 feed; no matching edition, candidates are VL editions",2026-12-04
 u:epgshare01-be:EUROSPORT.NL.be,doubt: Eurosport 1 vs 2 VL edition not provable,2026-12-04
+u:epgshare01-be:EWTN.Katholisches.Fernsehen.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:Euronews.HD.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
 u:epgshare01-be:Eurosport.1.be,doubt: German-language Eurosport 1; edition of candidate not provable,2026-12-04
+u:epgshare01-be:FRANCE.2.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:FRANCE.3.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:FRANCE.4.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:FRANCE.5.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:FTV.HD.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:FTV.UHD.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:FightBox.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:Film4.+1.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:Film4.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:Folx.TV.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:Food.Network.+1.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
 u:epgshare01-be:Food.Network.be,Food Network is not Cartoon Network; not in registry,2026-12-04
+u:epgshare01-be:France.2.HD.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:France.24.English.HD.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:France.24.HD.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:France.3.HD.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:France.4.HD.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:France.5.HD.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:France.Info.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:Franken.Plus.HD.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:GB.News.HD.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:GEO.TV.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:GREAT!.ROMANCE.+1.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:GULLI.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:Geo.News.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:God.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:Great!.Action.+1.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:Great!.Action.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:Great!.Mystery.+1.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:Great!.Mystery.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:Great!.Romance.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:Great!.TV.+1.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:Great!.TV.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:Gulli.HD.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:HD1.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:HISTOIRE.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:HSE.EXTRA.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:HSE.HD.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:Histoire.HD.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:Home.&.Garden.TV.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:Horse.&.Country.TV.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:Hustler.TV.HD.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:Hustler.TV.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:HÖHENRAUSCH.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:INPLUS.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:INULTRA.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:ITV.Meridian.South.East.HD.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:ITV.Quiz.HD.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:ITV1.(London).be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:ITV1.+1.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:ITV2.+1.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:ITV2.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:ITV3.+1.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:ITV3.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:ITV4.+1.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:ITV4.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:Italian.Fishing.TV.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:Just.Cooking.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:Just.Fishing.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:K-TV.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:KBS.World.HD.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:KURIER.TV.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:KiKA.HD.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:Krone.tv.HD.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:L-TV.Landesfernsehen.HD.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
+u:epgshare01-be:L1.TV.be,"doubt: foreign channel in the Belgian package, be edition not provable",2026-12-06
 u:epgshare01-be:M6.MUSIC.be,"doubt: M6 Music is not Q-Music; not in registry, not verified on web",2026-12-04
 u:epgshare01-be:M6.Music.be,"doubt: M6 Music is not Q-Music; not in registry, not verified on web",2026-12-04
 u:epgshare01-be:MTV.be,doubt: MTV vs MTV VL edition not proven,2026-12-05

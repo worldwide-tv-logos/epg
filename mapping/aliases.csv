@@ -507,7 +507,7 @@ iptv-epg-fr,BFMParis.fr,ch_skt0n7mnbm
 iptv-epg-fr,BFMTOULONVAR.fr,ch_3qgjqkmn04
 iptv-epg-fr,BenficaTV.fr,ch_52s08dgrzf
 iptv-epg-fr,C+SPORT.fr,ch_mqhrw22jw3
-iptv-epg-fr,CANAL+.fr,ch_vrnr6p9aj5
+iptv-epg-fr,CANAL+.fr,none
 iptv-epg-fr,CANAL+BOXOFFICE.fr,ch_fmtwc9zr43
 iptv-epg-fr,CANAL+CINEMA.fr,ch_hzt4cw1ft7
 iptv-epg-fr,CANAL+DOCS.fr,ch_cfdhaddjak
@@ -606,6 +606,7 @@ iptv-epg-fr,MULTISPORTS5.fr,ch_kqgerz4zz6
 iptv-epg-fr,MULTISPORTS6.fr,ch_ws4df65njs
 iptv-epg-fr,MUSEUMTV.fr,ch_4zjxanm4n9
 iptv-epg-fr,MaisonAndTravauxTV.fr,ch_mz7afq2rxz
+iptv-epg-fr,MarmitonTV.fr,none
 iptv-epg-fr,MensUpTV.fr,ch_wdh6ze4vf3
 iptv-epg-fr,MyZentv.fr,ch_hq8prabeqs
 iptv-epg-fr,NHKWORLD-JAPAN.fr,ch_dww42fsm5q
@@ -1236,7 +1237,7 @@ xmltvfr,BBCEarth.fr,none
 xmltvfr,BBCWorld.uk,ch_bwvfnw3wy6
 xmltvfr,BBCWorldNews.uk,ch_bwvfnw3wy6
 xmltvfr,BE1Plus1H.be,ch_h8shhywzw6
-xmltvfr,BLUEZOOM.ch,ch_xkzytra6ch
+xmltvfr,BLUEZOOM.ch,none
 xmltvfr,BabyTV.fr,ch_3v0jynxkbp
 xmltvfr,BurkinaInfo.af,ch_s4fvdcxs7a
 xmltvfr,CBAFT.ca,ch_t3z97qp64f
