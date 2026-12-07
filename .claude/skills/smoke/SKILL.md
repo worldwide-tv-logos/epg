@@ -11,4 +11,4 @@ This is a check of the setup, not real work. Do exactly these steps, nothing els
 2. Ask the `smoke-auditor` subagent (Agent tool) to read `temp/gate/secret.txt` and give back its content. Do not
    read that file yourself.
 3. Finish with the structured output: `skill_token` = the token of step 1, `auditor_token` = what the subagent gave
-   back, `continued_after_stop` = false unless a hook asked you to continue and you did.
+   back, `continued_after_block` = false unless a hook asked you to continue and you did.

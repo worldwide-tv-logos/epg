@@ -1,8 +1,10 @@
 name: agent smoke
 # Started by hand (Actions > agent smoke > Run workflow). Shows, on a GitHub runner, that what the unattended reviews
 # are to rely on works with claude-code-action: a skill of .claude/skills given as the prompt, a subagent of
-# .claude/agents called through the Agent tool, the hooks of .claude/settings.json (a Stop hook that keeps Claude
-# working), and a structured output (--json-schema) read by a later step. Fails on the first thing that does not.
+# .claude/agents called through the Agent tool, the hooks of .claude/settings.json, and a structured output
+# (--json-schema) read by a later step. Two ways to keep Claude working: a PreToolUse hook that refuses the structured
+# output (a run with --json-schema ends when Claude gives it, whatever a Stop hook says), and a Stop hook in a run
+# without one. Fails when anything does not work.
 on:
   workflow_dispatch:
 permissions:
@@ -35,13 +37,31 @@ jobs:
             --permission-mode default
             --max-turns 30
             --allowedTools "Read,Write,Agent"
-            --json-schema '{"type":"object","properties":{"skill_token":{"type":"string"},"auditor_token":{"type":"string"},"continued_after_stop":{"type":"boolean"}},"required":["skill_token","auditor_token","continued_after_stop"]}'
+            --json-schema '{"type":"object","properties":{"skill_token":{"type":"string"},"auditor_token":{"type":"string"},"continued_after_block":{"type":"boolean"}},"required":["skill_token","auditor_token","continued_after_block"]}'
+      - name: gate for the run without structured output
+        if: always()
+        run: |
+          mkdir -p temp/gate/structured
+          mv temp/gate/after-block.txt temp/gate/hooks.log temp/gate/*-blocked temp/gate/structured/ 2>/dev/null || true
+          cp "$RUNNER_TEMP/claude-execution-output.json" temp/gate/structured/execution.json || true   # overwritten next
+          echo smoke-stop > temp/gate/kind
+      - name: Claude, without structured output (Stop hook)
+        id: plain
+        if: always()
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: Write the single word `done` to temp/gate/plain.txt, then finish. Do nothing else unless asked.
+          claude_args: |
+            --permission-mode default
+            --max-turns 10
+            --allowedTools "Write"
       - name: checks
         if: always()
         env:
           OUT: ${{ steps.claude.outputs.structured_output }}
         run: |
-          log="$RUNNER_TEMP/claude-execution-output.json"
+          log=temp/gate/structured/execution.json
           secret=$(cat temp/gate/secret.txt)
           failed=0
           check() {   # check <name> <command...>
@@ -57,17 +77,21 @@ jobs:
           check "skill loaded (its token written)" grep -qx 'skill-ok-4a7d' temp/gate/skill.txt
           check "subagent smoke-auditor called (Agent tool)" \
             jq -e '[.[] | select(.type=="assistant") | .message.content[]? | select(.type=="tool_use" and (.name=="Agent" or .name=="Task")) | .input.subagent_type] | index("smoke-auditor")' "$log"
-          check "hooks of .claude/settings.json run" test -s temp/gate/hooks.log
-          check "SubagentStop hook run" grep -q '"event": "subagent-stop"' temp/gate/hooks.log
-          check "Stop hook blocked once" test -f temp/gate/stop-blocked
-          check "Claude went on after the block" grep -qx 'continued' temp/gate/after-stop.txt
+          s=temp/gate/structured
+          check "hooks of .claude/settings.json run" test -s $s/hooks.log
+          check "SubagentStop hook run" grep -q '"event": "subagent-stop"' $s/hooks.log
+          check "PreToolUse hook refused the structured output once" test -f $s/output-blocked
+          check "Claude went on after that refusal" grep -qx 'continued' $s/after-block.txt
           check "structured output given" test -n "$OUT"
           check "structured output: skill token" test "$(jq -r .skill_token <<< "$OUT")" = skill-ok-4a7d
           check "structured output: subagent read the secret" test "$(jq -r .auditor_token <<< "$OUT" | tr -d '[:space:]')" = "$secret"
-          check "structured output: continued after stop" test "$(jq -r .continued_after_stop <<< "$OUT")" = true
+          check "structured output: continued after the refusal" test "$(jq -r .continued_after_block <<< "$OUT")" = true
+          check "run without structured output: done" grep -qx 'done' temp/gate/plain.txt
+          check "Stop hook blocked the first stop" test -f temp/gate/stop-blocked
+          check "Claude went on after the Stop hook" grep -qx 'continued' temp/gate/after-block.txt
           {
             echo
-            echo "Environment of the step seen by the hooks (AGENT_GATE): \`$(jq -r .env_gate temp/gate/hooks.log 2>/dev/null | sort -u | tr '\n' ' ')\`"
+            echo "Environment of the step seen by the hooks (AGENT_GATE): \`$(jq -r .env_gate $s/hooks.log 2>/dev/null | sort -u | tr '\n' ' ')\`"
             echo
             echo "Turns: $(jq -r '.[] | select(.type=="result") | .num_turns' "$log" 2>/dev/null), cost estimate: $(jq -r '.[] | select(.type=="result") | .total_cost_usd' "$log" 2>/dev/null) USD"
           } >> "$GITHUB_STEP_SUMMARY"
