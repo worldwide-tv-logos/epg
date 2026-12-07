@@ -21,7 +21,9 @@ from pathlib import Path
 
 ROOT = Path(os.environ.get('CLAUDE_PROJECT_DIR') or Path(__file__).resolve().parents[2])
 GATE = ROOT / 'temp' / 'gate'
-MAX_REFUSALS = 5
+# below the CLI's own limit of structured outputs refused (5: the run then ends with
+# error_max_structured_output_retries and no answer, measured on worldwide-tv-logos/database, 2026-12-07)
+MAX_REFUSALS = 3
 ASK = ('Gate check: before finishing, write the single word `continued` to temp/gate/after-block.txt, then finish '
        'again{} with continued_after_block set to true.')
 PROTECTED = {'review-guides': ('mapping/aliases.csv', 'mapping/proofs.csv', 'mapping/reviewed.csv',
