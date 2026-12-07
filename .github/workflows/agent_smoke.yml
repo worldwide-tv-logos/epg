@@ -1,0 +1,82 @@
+name: agent smoke
+# Started by hand (Actions > agent smoke > Run workflow). Shows, on a GitHub runner, that what the unattended reviews
+# are to rely on works with claude-code-action: a skill of .claude/skills given as the prompt, a subagent of
+# .claude/agents called through the Agent tool, the hooks of .claude/settings.json (a Stop hook that keeps Claude
+# working), and a structured output (--json-schema) read by a later step. Fails on the first thing that does not.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency: agent-smoke
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HAS_CLAUDE: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: open the gate
+        run: |
+          test "$HAS_CLAUDE" = true || { echo "::error::no CLAUDE_CODE_OAUTH_TOKEN secret"; exit 1; }
+          mkdir -p temp/gate
+          echo smoke > temp/gate/kind
+          openssl rand -hex 8 > temp/gate/secret.txt
+      - name: Claude
+        id: claude
+        uses: anthropics/claude-code-action@v1
+        env:
+          AGENT_GATE: smoke         # logged by the hook: whether the environment of the step reaches the hooks
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: /smoke
+          claude_args: |
+            --permission-mode default
+            --max-turns 30
+            --allowedTools "Read,Write,Agent"
+            --json-schema '{"type":"object","properties":{"skill_token":{"type":"string"},"auditor_token":{"type":"string"},"continued_after_stop":{"type":"boolean"}},"required":["skill_token","auditor_token","continued_after_stop"]}'
+      - name: checks
+        if: always()
+        env:
+          OUT: ${{ steps.claude.outputs.structured_output }}
+        run: |
+          log="$RUNNER_TEMP/claude-execution-output.json"
+          secret=$(cat temp/gate/secret.txt)
+          failed=0
+          check() {   # check <name> <command...>
+            local name=$1; shift
+            if "$@" > /dev/null 2>&1; then echo "| $name | ok |" >> "$GITHUB_STEP_SUMMARY"
+            else echo "| $name | FAILED |" >> "$GITHUB_STEP_SUMMARY"; echo "::error::$name"; failed=1; fi
+          }
+          {
+            echo "### Agent setup on a GitHub runner"
+            echo "| check | result |"
+            echo "|---|---|"
+          } >> "$GITHUB_STEP_SUMMARY"
+          check "skill loaded (its token written)" grep -qx 'skill-ok-4a7d' temp/gate/skill.txt
+          check "subagent smoke-auditor called (Agent tool)" \
+            jq -e '[.[] | select(.type=="assistant") | .message.content[]? | select(.type=="tool_use" and (.name=="Agent" or .name=="Task")) | .input.subagent_type] | index("smoke-auditor")' "$log"
+          check "hooks of .claude/settings.json run" test -s temp/gate/hooks.log
+          check "SubagentStop hook run" grep -q '"event": "subagent-stop"' temp/gate/hooks.log
+          check "Stop hook blocked once" test -f temp/gate/stop-blocked
+          check "Claude went on after the block" grep -qx 'continued' temp/gate/after-stop.txt
+          check "structured output given" test -n "$OUT"
+          check "structured output: skill token" test "$(jq -r .skill_token <<< "$OUT")" = skill-ok-4a7d
+          check "structured output: subagent read the secret" test "$(jq -r .auditor_token <<< "$OUT" | tr -d '[:space:]')" = "$secret"
+          check "structured output: continued after stop" test "$(jq -r .continued_after_stop <<< "$OUT")" = true
+          {
+            echo
+            echo "Environment of the step seen by the hooks (AGENT_GATE): \`$(jq -r .env_gate temp/gate/hooks.log 2>/dev/null | sort -u | tr '\n' ' ')\`"
+            echo
+            echo "Turns: $(jq -r '.[] | select(.type=="result") | .num_turns' "$log" 2>/dev/null), cost estimate: $(jq -r '.[] | select(.type=="result") | .total_cost_usd' "$log" 2>/dev/null) USD"
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit $failed
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent-smoke
+          path: |
+            temp/gate/
+            ${{ runner.temp }}/claude-execution-output.json
+          retention-days: 7

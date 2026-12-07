@@ -116,6 +116,13 @@ pass only when the last publication (`generated` of `status.json`) is 5.5 hours 
 pull request of the bot left open) and has Claude fix it in the same run; one issue labelled `health` keeps what it
 did. `claude.yml`: a maintainer writes `@claude` in an issue or a pull request.
 
+`.claude/` holds what the unattended Claude runs load with claude-code-action (it reads the project settings):
+skills, subagents, and hooks (`.claude/settings.json`, `.claude/hooks/gate.py`). The hooks do nothing unless the
+workflow opened a gate (`temp/gate/kind`, written before Claude starts), so `@claude` and local sessions are never
+held. On a pull request the action takes `.claude/` from the base branch: a change there only works once merged.
+`agent_smoke.yml`, started by hand, checks on a runner that a skill, a subagent, a Stop hook and a structured output
+(`--json-schema`) all work, before a review relies on them.
+
 ## Code
 
 | Module | Role |
