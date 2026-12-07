@@ -15,6 +15,10 @@ Each pass (`epg run`) writes the cases to review in `review/review.json` (an art
 - **editions**: editions of the registry (`parent`, not a timeshift) with no guide today while their parent has
   one, and no inherited guide yet: maybe they show its schedule (`mapping/inherit.csv`, pipeline/derive.py).
 
+A disagreement or a feed shift is only a case once the last PASSES passes all saw it (`persistent`): a feed that
+lags for a few hours, gives a filler for a while or is shifted for one run is not wrong for good, and the decisions
+of the review (`none` above all) are.
+
 `epg review` picks the day's cases (LIMITS, the target countries first: PRIORITY), leaving out the ones dismissed
 less than KEEP_DAYS ago (mapping/reviewed.csv) and the channels already reported missing (mapping/missing.csv), and
 writes them for Claude (temp/review/summary.md). Claude settles each one with `epg alias`, `epg unalias`,
@@ -36,6 +40,11 @@ from worldwide_tv_epg.pipeline.normalize import NO_RULES, Rules
 
 REVIEWED = ROOT / 'mapping' / 'reviewed.csv'
 MISSING = ROOT / 'mapping' / 'missing.csv'
+# the page that proves an alias set by the reviewer (always one for `none`): source, guide_id, channel, proof, date
+PROOFS = ROOT / 'mapping' / 'proofs.csv'
+PROOF_FIELDS = ['source', 'guide_id', 'channel', 'proof', 'date']
+PASSES = 3              # a disagreement or a shift is a case once this many passes in a row saw it (about 12 hours)
+PERSISTENT = ('disagreements', 'shifts')
 # parent and timeshift: a missing timeshift channel ("TF1 +1"), with the registry channel it repeats and its hours
 MISSING_FIELDS = ['feed', 'guide_id', 'name', 'country', 'website', 'date', 'parent', 'timeshift']
 HOURS = 48              # window looked at, from now
@@ -266,6 +275,36 @@ def published_missing(mapped: dict, generated: str, path: Path | None = None) ->
     return {'generated': generated, 'channels': rows}
 
 
+def add_proof(row: dict, path: Path | None = None) -> None:
+    """The page that proves an alias set by the reviewer (the last one kept per guide channel)."""
+    path = path or PROOFS
+    rows = {(r['source'], r['guide_id']): r for r in _read_csv(path)}
+    rows[(row['source'], row['guide_id'])] = {k: row.get(k, '') for k in PROOF_FIELDS}
+    _write_csv(path, PROOF_FIELDS, sorted(rows.values(), key=lambda r: (r['source'], r['guide_id'])))
+
+
+def read_proofs(path: Path | None = None) -> dict[tuple[str, str], dict]:
+    return {(r['source'], r['guide_id']): r for r in _read_csv(path or PROOFS)}
+
+
+def persistent(data: dict, previous: list[dict]) -> dict:
+    """The cases of the last pass, its disagreements and shifts kept only when the PASSES - 1 passes before it saw
+    them too (`previous`: their review.json, newest first). Those left out are counted in `waiting`."""
+    out = dict(data)
+    waiting = {}
+    for kind in PERSISTENT:
+        cases = data.get(kind, [])
+        if len(previous) < PASSES - 1:
+            kept = []
+        else:
+            seen = [{c['key'] for c in p.get(kind, [])} for p in previous[:PASSES - 1]]
+            kept = [c for c in cases if all(c['key'] in s for s in seen)]
+        out[kind] = kept
+        waiting[kind] = len(cases) - len(kept)
+    out['waiting'] = waiting
+    return out
+
+
 def _rank(countries) -> int:
     return min((PRIORITY.index(c) for c in countries if c in PRIORITY), default=len(PRIORITY))
 
@@ -288,7 +327,7 @@ def select(data: dict, reviewed: dict[str, dict], today: date, missing: list[dic
     return {'failed': list(filter(fresh, data.get('failed', []))),
             'shifts': list(filter(fresh, data.get('shifts', []))), 'dead': list(filter(fresh, data.get('dead', []))),
             'disagreements': dis[:LIMITS['disagreements']], 'unmapped': unm[:LIMITS['unmapped']],
-            'editions': eds[:LIMITS['editions']],
+            'editions': eds[:LIMITS['editions']], 'waiting': data.get('waiting', {}),
             'left': {'disagreements': max(0, len(dis) - LIMITS['disagreements']),
                      'unmapped': max(0, len(unm) - LIMITS['unmapped']),
                      'editions': max(0, len(eds) - LIMITS['editions'])}}
@@ -310,6 +349,14 @@ def summary(day: dict) -> str:
            f'unmapped guide channels, {len(day.get("editions", []))} editions without a guide to review (left for '
            f'the next days: {day["left"]["disagreements"]} disagreements, {day["left"]["unmapped"]} unmapped '
            f'guide channels and {day["left"].get("editions", 0)} editions).']
+    waiting = day.get('waiting') or {}
+    if any(waiting.values()):
+        out += ['', f'Not shown yet, seen by fewer than the last {PASSES} passes (maybe a passing state of a feed): '
+                    f'{waiting.get("disagreements", 0)} disagreements, {waiting.get("shifts", 0)} feed shifts.']
+    if day['disagreements'] or day['shifts']:
+        out += ['', f'Every disagreement and shift below was seen by the last {PASSES} passes (about 12 hours). '
+                    'Data alone never proves which feed is wrong: check the channel\'s schedule on the web; '
+                    '`epg alias ... none` needs `--proof <url>`.']
     if day['failed']:
         out += ['', '## Failed feeds', '']
     for i, f in enumerate(day['failed'], 1):

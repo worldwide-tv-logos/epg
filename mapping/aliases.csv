@@ -66,7 +66,6 @@ epgshare01-fr,ANDALUCIA.TV.fr,ch_v8r33eerr6
 epgshare01-fr,Alaraby.1.fr,ch_v2vb5m0pw5
 epgshare01-fr,Alaraby.2.fr,ch_ydzvjdr2fx
 epgshare01-fr,Arte...fr,none
-epgshare01-fr,Arte.fr,none
 epgshare01-fr,BBC.NEWS.fr,ch_bwvfnw3wy6
 epgshare01-fr,BFM.MARSEILLE.PROVENCE.fr,ch_e9rm6c099b
 epgshare01-fr,Benfica.TV.fr,ch_52s08dgrzf
@@ -78,7 +77,6 @@ epgshare01-fr,DAZN.1.fr,ch_rrvystdkbm
 epgshare01-fr,DW-TV.fr,ch_27cr2st4xk
 epgshare01-fr,E!.Entertainment.fr,ch_0x7tvwanrw
 epgshare01-fr,France.2..fr,none
-epgshare01-fr,France.2.fr,none
 epgshare01-fr,France.24.Anglais.fr,ch_7ndpsxcm7j
 epgshare01-fr,France.24.Arabe.fr,ch_2aa3e2jbpe
 epgshare01-fr,France.24.Espanol.fr,ch_8k2htnzzk8
@@ -89,11 +87,8 @@ epgshare01-fr,France.3.-.Pays.de.Loire.fr,ch_xjb7q0wnrt
 epgshare01-fr,France.3.-.Via.Stella.fr,ch_0806pggh2p
 epgshare01-fr,France.3..fr,none
 epgshare01-fr,France.3.Nouvelle.Aquitaine.fr,ch_frct59pzyv
-epgshare01-fr,France.3.fr,none
 epgshare01-fr,France.4..fr,none
-epgshare01-fr,France.4.fr,none
 epgshare01-fr,France.5..fr,none
-epgshare01-fr,France.5.fr,none
 epgshare01-fr,France.info.fr,none
 epgshare01-fr,LCP-AN-PS.fr,ch_zdafcss4pz
 epgshare01-fr,La.chaine.l’Équipe.fr,ch_8wmbgzc1xb
@@ -105,7 +100,6 @@ epgshare01-fr,Rai.Uno.fr,ch_szzva81910
 epgshare01-fr,Science.et.Vie.TV.fr,ch_jfa3rh3p3r
 epgshare01-fr,TELE.MADRID.fr,ch_rrpjqmeezp
 epgshare01-fr,TVP.Polonia.fr,ch_yr22yhkqhr
-epgshare01-fr,franceinfo:.fr,none
 epgshare01-fr,i24.News.Arabe.fr,ch_p8msaafx5f
 epgshare01-fr,i24.news.fr,ch_09v4h3m2ps
 epgshare01-lu,Eurosport.1.Portugal.lu,ch_zcbq7vgaza
@@ -486,7 +480,6 @@ iptv-epg-es,Super3.es,ch_zg3rs863rv
 iptv-epg-es,TPA.es,ch_dx81jha1fy
 iptv-epg-es,TV3Cat.es,ch_x4w3mcd7hp
 iptv-epg-es,TVGEuropa.es,ch_q7799t3svr
-iptv-epg-es,Teledeporte.es,none
 iptv-epg-es,Ten.es,ch_n4cymm62we
 iptv-epg-fr,13emerue.fr,ch_jjr6pg4pek
 iptv-epg-fr,7ALIMOGES.fr,ch_sa4fzhbhep
@@ -507,7 +500,7 @@ iptv-epg-fr,BFMParis.fr,ch_skt0n7mnbm
 iptv-epg-fr,BFMTOULONVAR.fr,ch_3qgjqkmn04
 iptv-epg-fr,BenficaTV.fr,ch_52s08dgrzf
 iptv-epg-fr,C+SPORT.fr,ch_mqhrw22jw3
-iptv-epg-fr,CANAL+.fr,none
+iptv-epg-fr,CANAL+.fr,ch_vrnr6p9aj5
 iptv-epg-fr,CANAL+BOXOFFICE.fr,ch_fmtwc9zr43
 iptv-epg-fr,CANAL+CINEMA.fr,ch_hzt4cw1ft7
 iptv-epg-fr,CANAL+DOCS.fr,ch_cfdhaddjak
@@ -606,7 +599,6 @@ iptv-epg-fr,MULTISPORTS5.fr,ch_kqgerz4zz6
 iptv-epg-fr,MULTISPORTS6.fr,ch_ws4df65njs
 iptv-epg-fr,MUSEUMTV.fr,ch_4zjxanm4n9
 iptv-epg-fr,MaisonAndTravauxTV.fr,ch_mz7afq2rxz
-iptv-epg-fr,MarmitonTV.fr,none
 iptv-epg-fr,MensUpTV.fr,ch_wdh6ze4vf3
 iptv-epg-fr,MyZentv.fr,ch_hq8prabeqs
 iptv-epg-fr,NHKWORLD-JAPAN.fr,ch_dww42fsm5q
@@ -1237,7 +1229,7 @@ xmltvfr,BBCEarth.fr,none
 xmltvfr,BBCWorld.uk,ch_bwvfnw3wy6
 xmltvfr,BBCWorldNews.uk,ch_bwvfnw3wy6
 xmltvfr,BE1Plus1H.be,ch_h8shhywzw6
-xmltvfr,BLUEZOOM.ch,none
+xmltvfr,BLUEZOOM.ch,ch_xkzytra6ch
 xmltvfr,BabyTV.fr,ch_3v0jynxkbp
 xmltvfr,BurkinaInfo.af,ch_s4fvdcxs7a
 xmltvfr,CBAFT.ca,ch_t3z97qp64f

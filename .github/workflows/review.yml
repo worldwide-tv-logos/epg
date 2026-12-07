@@ -28,9 +28,17 @@ jobs:
       - name: cases of the last pass
         id: cases
         run: |
-          id=$(gh run list -R "$GITHUB_REPOSITORY" -w run -s success -L 1 --json databaseId --jq '.[0].databaseId')
-          gh run download "$id" -R "$GITHUB_REPOSITORY" -n review -D review
-          uv run epg review --data review --out temp/review
+          # the last pass and the two before it: a disagreement or a shift is a case once all three saw it
+          ids=$(gh run list -R "$GITHUB_REPOSITORY" -w run -s success -L 3 --json databaseId --jq '.[].databaseId')
+          set -- $ids
+          gh run download "$1" -R "$GITHUB_REPOSITORY" -n review -D review
+          previous=()
+          for i in 2 3; do
+            id=${!i:-}
+            [ -n "$id" ] && gh run download "$id" -R "$GITHUB_REPOSITORY" -n review -D "review-$i" \
+              && previous+=("review-$i") || true
+          done
+          uv run epg review --data review --previous "${previous[@]}" --out temp/review
       - name: review by Claude
         id: claude
         if: steps.cases.outputs.cases != '0' && env.HAS_CLAUDE == 'true'
