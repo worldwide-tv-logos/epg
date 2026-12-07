@@ -18,7 +18,12 @@ Daily review of the guides by Claude (review.py, .github/workflows/review.yml):
   dismiss            a case with nothing to change, or not provable: not proposed again for 90 days
   find               registry channels by name or ID
   title              add a title to rules/normalize.toml (`no_guide`, `off_air`, or a description: `no_desc`)
+  settle             a case settled by editing a file (a feed fixed in sources/, mapping/inherit.csv)
+  pending            the day's cases without a decision yet (ledger.py: temp/decisions.jsonl)
   verdict            the reviewer's decision for the workflow (temp/verdict.json)
+
+With a gate open (temp/gate/kind, written by the workflow), every decision needs `--case <key>` and `--reason`, and
+the ones that take something away a `--proof <url>` (ledger.py).
 """
 import argparse
 import csv
@@ -32,7 +37,7 @@ from collections import Counter
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from worldwide_tv_epg import checks, config, review, sources
+from worldwide_tv_epg import checks, config, ledger, review, sources
 from worldwide_tv_epg.net import Downloader
 from worldwide_tv_epg.pipeline import consistency, derive, mapping, merge, normalize, window
 from worldwide_tv_epg.publish import files
@@ -233,6 +238,7 @@ def cmd_review(args) -> int:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / 'summary.md').write_text(review.summary(day), encoding='utf-8')
+    ledger.write_cases(ledger.catalogue(day), out / 'cases.json')
     n = review.count(day)
     print(f'cases: {n}')
     if os.environ.get('GITHUB_OUTPUT'):
@@ -258,6 +264,14 @@ def cmd_alias(args) -> int:
         return 1
     rows = {(s, g): c for s, g, c in mapping.read_aliases(mapping.ALIASES)}
     before = rows.get((args.source, args.guide_id))
+    # class B: set to none, or a live alias replaced by another channel
+    cls = 'B' if before != cid and (cid == mapping.NONE or before not in (None, mapping.NONE)) else 'A'
+    target = (args.source, args.guide_id)
+    try:
+        ledger.check(args.case, 'alias', target, reason=args.reason, proof=proof, cls=cls)
+    except ledger.Refused as exc:
+        print(exc, file=sys.stderr)
+        return 1
     rows[(args.source, args.guide_id)] = cid
     with mapping.ALIASES.open('w', encoding='utf-8', newline='') as f:
         w = csv.writer(f, lineterminator='\n')
@@ -266,6 +280,8 @@ def cmd_alias(args) -> int:
     if proof:
         review.add_proof({'source': args.source, 'guide_id': args.guide_id, 'channel': cid, 'proof': proof,
                           'date': datetime.now(UTC).date().isoformat()})
+    ledger.record(args.case, 'alias', target=target, value=cid, before=before, reason=args.reason, proof=proof,
+                  cls=cls)
     name = channels.get(cid, {}).get('name', 'nothing')
     print(f'{args.source}:{args.guide_id} -> {cid} ({name})' + (f', was {before}' if before else ''))
     return 0
@@ -273,19 +289,35 @@ def cmd_alias(args) -> int:
 
 def cmd_unalias(args) -> int:
     rows = {(s, g): c for s, g, c in mapping.read_aliases(mapping.ALIASES)}
-    if rows.pop((args.source, args.guide_id), None) is None:
+    target = (args.source, args.guide_id)
+    before = rows.pop(target, None)
+    if before is None:
         print(f'{args.source}:{args.guide_id}: no alias', file=sys.stderr)
+        return 1
+    # removing a `none` or an alias to a channel gone repairs; removing a live alias takes it away
+    dead = (ledger.read_cases().get(args.case) or {}).get('kind') == 'a'
+    cls = 'A' if before == mapping.NONE or dead else 'B'
+    try:
+        ledger.check(args.case, 'unalias', target, reason=args.reason, proof=args.proof, cls=cls)
+    except ledger.Refused as exc:
+        print(exc, file=sys.stderr)
         return 1
     with mapping.ALIASES.open('w', encoding='utf-8', newline='') as f:
         w = csv.writer(f, lineterminator='\n')
         w.writerow(['source', 'guide_id', 'channel'])
         w.writerows([s, g, c] for (s, g), c in sorted(rows.items()))
+    ledger.record(args.case, 'unalias', target=target, before=before, reason=args.reason, proof=args.proof, cls=cls)
     print(f'{args.source}:{args.guide_id}: alias removed')
     return 0
 
 
 def cmd_offset(args) -> int:
     """`time_offset` of one feed, in its [[feed]] block (sources/<country>/<provider>.toml)."""
+    try:
+        ledger.check(args.case, 'offset', feed=args.feed, reason=args.reason, proof=args.proof, cls='B')
+    except ledger.Refused as exc:
+        print(exc, file=sys.stderr)
+        return 1
     for path in sorted(Path(args.sources).glob('*/*.toml')):
         text = path.read_text(encoding='utf-8')
         m = re.search(rf'^id = "{re.escape(args.feed)}"[^\n]*\n', text, re.M)
@@ -302,6 +334,8 @@ def cmd_offset(args) -> int:
             block = block.replace(line, '')
         path.write_text(text[:m.end()] + block + text[end:], encoding='utf-8')
         sources.load(Path(args.sources))                # still valid
+        ledger.record(args.case, 'offset', feed=args.feed, value=value, reason=args.reason, proof=args.proof,
+                      cls='B')
         print(f'{args.feed}: time_offset {value} h ({path.parent.name}/{path.name})')
         return 0
     print(f'{args.feed}: no such feed in {args.sources}', file=sys.stderr)
@@ -316,6 +350,12 @@ def cmd_missing(args) -> int:
         print(f'--timeshift: hours from 1 to {derive.TIMESHIFT_MAX}, with --parent (the channel it repeats)',
               file=sys.stderr)
         return 1
+    target = (args.feed, args.guide_id)
+    try:
+        ledger.check(args.case, 'missing', target, reason=args.reason or args.name, proof=args.website)
+    except ledger.Refused as exc:
+        print(exc, file=sys.stderr)
+        return 1
     if args.parent:
         parent = next((c for c in _registry(args)['channels'] if c['id'] == args.parent), None)
         if parent is None or parent.get('status') != 'active':
@@ -325,6 +365,8 @@ def cmd_missing(args) -> int:
                         'country': args.country, 'website': args.website or '',
                         'date': datetime.now(UTC).date().isoformat(), 'parent': args.parent or '',
                         'timeshift': str(args.timeshift or '')})
+    ledger.record(args.case, 'missing', target=target, value=args.name.strip(), reason=args.reason or args.name,
+                  proof=args.website or '')
     print(f'{args.feed}:{args.guide_id}: {args.name} ({args.country})'
           + (f', timeshift +{args.timeshift} h of {args.parent}' if args.timeshift else
              f', edition of {args.parent}' if args.parent else '') + ' to add to the registry')
@@ -332,7 +374,14 @@ def cmd_missing(args) -> int:
 
 
 def cmd_dismiss(args) -> int:
+    try:
+        ledger.check(args.key, 'dismiss', reason=args.reason)
+    except ledger.Refused as exc:
+        print(exc, file=sys.stderr)
+        return 1
     review.dismiss(args.key, args.reason, datetime.now(UTC).date())
+    if ledger.gate_open() or args.key in ledger.read_cases():
+        ledger.record(args.key, 'dismiss', reason=args.reason)
     print(f'{args.key}: dismissed for {review.KEEP_DAYS} days')
     return 0
 
@@ -359,6 +408,12 @@ def cmd_find(args) -> int:
 
 
 def cmd_title(args) -> int:
+    try:
+        ledger.check(args.case, 'title', reason=args.reason)
+    except ledger.Refused as exc:
+        print(exc, file=sys.stderr)
+        return 1
+    ledger.record(args.case, 'title', value=f'{args.kind}: {args.title}', reason=args.reason)
     path = Path(args.rules)
     text = path.read_text(encoding='utf-8')
     if normalize.title_key(args.title) in getattr(normalize.load(path), args.kind):
@@ -373,6 +428,33 @@ def cmd_title(args) -> int:
     normalize.load(path)                # still valid
     print(f'{args.kind}: added {args.title!r}')
     return 0
+
+
+def cmd_settle(args) -> int:
+    """A case settled by editing a file: a feed of sources/ fixed (`fixed`), mapping/inherit.csv (`inherited`)."""
+    case = ledger.read_cases().get(args.case)
+    if case is not None and ledger.SETTLE.get(case['kind']) != args.how:
+        how = ledger.SETTLE.get(case['kind'], '(not settled this way)')
+        print(f'{args.case}: settle a case of kind `{case["kind"]}` as {how}', file=sys.stderr)
+        return 1
+    try:
+        ledger.check(args.case, 'settle', reason=args.reason, proof=args.proof)
+    except ledger.Refused as exc:
+        print(exc, file=sys.stderr)
+        return 1
+    ledger.record(args.case, 'settle', value=args.how, reason=args.reason, proof=args.proof,
+                  feed=(case or {}).get('feeds', [''])[0] if case and case['feeds'] else '')
+    print(f'{args.case}: {args.how}')
+    return 0
+
+
+def cmd_pending(args) -> int:
+    cases = ledger.read_cases(Path(args.cases))
+    left = ledger.pending(cases, ledger.read(Path(args.ledger)))
+    for key in left:
+        print(key)
+    print(f'{len(left)} of {len(cases)} cases without a decision', file=sys.stderr)
+    return 1 if left else 0
 
 
 def cmd_verdict(args) -> int:
@@ -425,16 +507,23 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument('channel', help='registry channel ID (ch_...), or none: the guide channel maps to nothing')
     a.add_argument('--proof', default='', help='the page that proves it (required for none), kept in '
                                                'mapping/proofs.csv')
+    a.add_argument('--reason', default='', help='why, in a few words (required with a gate open)')
+    a.add_argument('--case', default='', help='key of the case this settles (required with a gate open)')
     a.add_argument('--registry', default=config.REGISTRY_URL)
     a.set_defaults(func=cmd_alias)
     u = sub.add_parser('unalias', help='remove an alias of mapping/aliases.csv')
     u.add_argument('source')
     u.add_argument('guide_id')
+    u.add_argument('--reason', default='')
+    u.add_argument('--proof', default='', help='the page that proves it (required to remove a live alias)')
+    u.add_argument('--case', default='', help='key of the case this settles (required with a gate open)')
     u.set_defaults(func=cmd_unalias)
     o = sub.add_parser('offset', help='set the time offset of a feed, in hours (0 removes it)')
     o.add_argument('feed')
     o.add_argument('hours', type=float)
     o.add_argument('--reason', default='')
+    o.add_argument('--proof', default='', help='the page that proves it (the channel\'s own schedule)')
+    o.add_argument('--case', default='', help='key of the case this settles (required with a gate open)')
     o.set_defaults(func=cmd_offset)
     m = sub.add_parser('missing', help='a guide channel of a channel not in the registry yet: database adds it')
     m.add_argument('feed')
@@ -444,6 +533,8 @@ def main(argv: list[str] | None = None) -> int:
     m.add_argument('--website', default='', help='the channel website, when it has one')
     m.add_argument('--parent', default='', help='an edition or a timeshift: the registry channel it is a version of')
     m.add_argument('--timeshift', type=int, default=0, help='a timeshift ("TF1 +1"): hours its --parent is shifted by')
+    m.add_argument('--reason', default='')
+    m.add_argument('--case', default='', help='key of the case this settles (required with a gate open)')
     m.add_argument('--registry', default=config.REGISTRY_URL)
     m.set_defaults(func=cmd_missing)
     d = sub.add_parser('dismiss', help=f'nothing to change for a case: not proposed again for {review.KEEP_DAYS} days')
@@ -460,7 +551,18 @@ def main(argv: list[str] | None = None) -> int:
     t.add_argument('kind', choices=['no_guide', 'off_air', 'no_desc'])
     t.add_argument('title')
     t.add_argument('--reason', default='')
+    t.add_argument('--case', default='', help='key of the case this settles (required with a gate open)')
     t.set_defaults(func=cmd_title)
+    st = sub.add_parser('settle', help='a case settled by editing a file (sources/, mapping/inherit.csv)')
+    st.add_argument('case')
+    st.add_argument('how', choices=sorted(set(ledger.SETTLE.values())))
+    st.add_argument('--reason', required=True)
+    st.add_argument('--proof', default='', help='the page that shows it (the new address of a feed...)')
+    st.set_defaults(func=cmd_settle)
+    pe = sub.add_parser('pending', help="the day's cases without a decision yet (fails when there are some)")
+    pe.add_argument('--cases', default=str(ledger.CASES))
+    pe.add_argument('--ledger', default=str(ledger.LEDGER))
+    pe.set_defaults(func=cmd_pending)
     w = sub.add_parser('verdict', help='the reviewer decision: ready (merged) or hold (left open)')
     w.add_argument('state', choices=['ready', 'hold'])
     w.add_argument('text')
