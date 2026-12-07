@@ -128,6 +128,27 @@ def check(case: str, action: str, target: tuple[str, str] | None = None, feed: s
         raise Refused(f'{case}: {feed} is not a feed of this case ({", ".join(c["feeds"])})')
 
 
+# a dismissal that says the case was not looked at is not a decision (December 2026: 100 cases dismissed as
+# "doubt: no web check done", hidden for 90 days)
+_NOT_LOOKED = re.compile(r'\b(no|without|not)\b.{0,20}\b(web|check|checks|checked|search|lookup|looked)\b', re.I)
+
+
+def check_dismissal(reason: str, tried: list[str], gate: Path | None = None) -> None:
+    """With a gate open, a case dismissed as a doubt names the pages opened for it (`--tried`), and no dismissal
+    says that the case was not checked."""
+    if not gate_open(gate):
+        return
+    if _NOT_LOOKED.search(reason):
+        raise Refused('a case is dismissed for what the pages showed, never because it was not checked: open the '
+                      "channel's website or a TV listings site first")
+    bad = [t for t in tried if not _URL.match(t)]
+    if bad:
+        raise Refused(f'--tried: addresses of the pages you opened (https://...), not {bad[0]!r}')
+    if reason.strip().lower().startswith('doubt') and not tried:
+        raise Refused('a doubt names the pages you opened for this case and that did not settle it: '
+                      '--tried <url> (repeat it for each page)')
+
+
 def record(case: str, action: str, *, target: tuple[str, str] | None = None, feed: str = '', value: str = '',
            before: str | None = None, reason: str = '', proof: str = '', cls: str = 'A',
            path: Path | None = None) -> None:

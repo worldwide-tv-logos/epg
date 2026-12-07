@@ -72,7 +72,7 @@ def test_settle_dismiss_and_pending(tmp_path, monkeypatch, capsys):
     setup(tmp_path, monkeypatch)
     assert cli.main(['settle', 'f:bad', 'inherited', '--reason', 'r']) == 1      # a feed is fixed, not inherited
     assert cli.main(['settle', 'f:bad', 'fixed', '--reason', 'moved', '--proof', 'https://p/new']) == 0
-    assert cli.main(['dismiss', 'e:ch_la1', '--reason', 'doubt: no schedule found']) == 0
+    assert cli.main(['dismiss', 'e:ch_la1', '--reason', 'doubt: no schedule found', '--tried', 'https://p']) == 0
     assert cli.main(['dismiss', 'u:x:Y', '--reason', 'r']) == 1                  # not a case of the day
     capsys.readouterr()
     assert cli.main(['pending']) == 1
@@ -85,3 +85,13 @@ def test_without_a_gate_the_commands_work_as_before(tmp_path, monkeypatch):
     assert cli.main(['unalias', 'a', 'F2']) == 0
     assert 'a,New,ch_tf1' in path.read_text(encoding='utf-8')
     assert ledger.read() == []
+
+
+def test_a_case_is_never_dismissed_unchecked(tmp_path, monkeypatch):
+    setup(tmp_path, monkeypatch)
+    assert cli.main(['dismiss', 'u:a:New', '--reason', 'doubt: no web check done in this pass']) == 1
+    assert cli.main(['dismiss', 'u:a:New', '--reason', 'doubt: nothing found', '--tried', 'https://tv.x']) == 0
+    assert cli.main(['dismiss', 'e:ch_la1', '--reason', 'doubt: no schedule online']) == 1     # which pages?
+    assert cli.main(['dismiss', 'e:ch_la1', '--reason', 'doubt: x', '--tried', 'the website']) == 1
+    assert cli.main(['dismiss', 'e:ch_la1', '--reason', 'its own schedule (rtbf.be)']) == 0    # not a doubt
+    assert ledger.read()[0]['proof'] == 'https://tv.x'

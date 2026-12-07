@@ -65,9 +65,12 @@ jobs:
             `settle <key>`) and says why (`--reason`). Check on the web whatever the summary alone does not prove:
             a change that takes something away (`none`, an offset, a live alias removed or replaced) needs
             `--proof <url>` of a page that names the channel, and the workflow reads that page before merging.
-            `uv run epg pending` lists the cases left. Finish with the structured output: state `ready` (or `hold`
+            Every case gets at least one page opened (WebFetch, WebSearch) before its decision; a doubt names
+            those pages (`dismiss <key> --reason "doubt: ..." --tried <url>`). `uv run epg pending` lists the
+            cases left. Finish with the structured output: state `ready` (or `hold`
             only if the change itself is broken) and short notes; the report of the decisions is made from them.
           claude_args: |
+            --model claude-opus-5-5
             --permission-mode default
             --max-turns 400
             --allowedTools "Read,Edit,Glob,Grep,WebFetch,WebSearch,Bash(uv run epg find:*),Bash(uv run epg alias:*),Bash(uv run epg unalias:*),Bash(uv run epg offset:*),Bash(uv run epg missing:*),Bash(uv run epg dismiss:*),Bash(uv run epg title:*),Bash(uv run epg sources:*),Bash(uv run epg settle:*),Bash(uv run epg pending:*),Bash(curl -sI:*)"
