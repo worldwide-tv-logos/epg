@@ -60,6 +60,7 @@ d:ch_hy9wwy8k3r:xmltvfr:epgshare01-ch,"both feeds give only a tagline for the wh
 d:ch_hy9wwy8k3r:xmltvfr:iptv-epg-ch,"both feeds give only a tagline for the whole day (De / Fr vs TB2 - Der zweisprachige Sender), no real programmes to compare",2026-12-03
 d:ch_hzt4cw1ft7:xmltvfr:iptv-epg-fr,"doubt: could not read a Canal+ Cinéma(s) schedule for 7 December 2026 (programme-television.org refused; search.ch has Canal+ only); a canal+ calendar puts Ceux qui comptent on 3 November, which does not settle today's grid",2026-12-07
 d:ch_j9rj971wtc:epgshare01-us:iptv-epg-us,"both right: Pluto feed only gives the generic channel title, chosen epgshare01 gives playlist names",2026-12-04
+d:ch_k1vbtntfz2:orangetv-es:epgshare01-es,"no programme on air in the compared hours: futbolenlatv.es lists the next matches on M+ Liga de Campeones 2 from Tue 08/12 14:00 CET (Youth League), so orangetv's 'Próximo partido' filler and epgshare01's empty hours both say the channel is idle; no feed gives another channel's programmes",2026-12-07
 d:ch_kb0xz5dndm:iptv-epg-us:epgshare01-us,same programme sequence shifted about 3 h (us2 is the other coast feed); both right,2026-12-03
 d:ch_kbkcn61t59:iptv-epg-be:epgshare01-be,"both right: DiscoveryVl is the Flemish edition, DISCOVERY.CHANNEL.be the French-language one",2026-12-05
 d:ch_kkwxqnhycg:iptv-epg-pt:epgshare01-pt,doubt: same MTV programmes 1 h apart; could not check which feed is on time,2026-12-03
@@ -98,14 +99,18 @@ d:ch_z7vw05c4qh:iptv-epg-es:orangetv-es,"doubt: same programmes, agree once oran
 d:ch_znj7dw0a0w:iptv-epg-pl:epgshare01-pl,"filler title 'Brak zaplanowanych emisji' registered as no_guide, epgshare01-pl is then chosen",2026-12-04
 e:ch_0n7afyrkek,"doubt: DAZN 2 France schedule not checked, parent is DAZN UK",2026-12-06
 e:ch_1mb0yx0h0k,"doubt: DAZN 3 France schedule not checked, parent is DAZN UK",2026-12-06
+e:ch_20qc66xhkc,doubt: Trace Gospel South Africa is a separate DStv feed (lyngsat: Trace Gospel South Africa) but no schedule found to compare with Trace Gospel's; tracegospel.tv unreachable,2026-12-07
 e:ch_3t16nyr320,"doubt: Equidia Racing 8 has its own schedule, not checked",2026-12-06
 e:ch_4hn6xsbpw2,"doubt: Equidia Racing 5 has its own schedule, not checked",2026-12-06
 e:ch_4z05gwj2cq,"doubt: Equidia Racing Galop has its own schedule, not checked",2026-12-06
 e:ch_4zpx9zeq6k,"doubt: Equidia Racing 2 has its own schedule, not checked",2026-12-06
 e:ch_56jpgfbpny,"doubt: Equidia Racing 7 has its own schedule, not checked",2026-12-06
 e:ch_5fe2h5795s,"doubt: Equidia Racing 6 has its own schedule, not checked",2026-12-06
+e:ch_65n9mgzd8z,"doubt: whether MTV Classic France exists and what it shows; searches found only MTV Classic as a US channel and the closure of MTV's music channels in France on 31 Dec 2025, no French MTV Classic schedule",2026-12-07
 e:ch_6v38y2qhbb,"own schedule: en.wikipedia France 24 lists a separate English line-up, so France 24 English does not show the parent's French programmes",2026-12-07
 e:ch_81hs9qpeeh,"doubt: en.wikipedia France 24 lists KPVT-LD (2.5, Las Vegas) among US stations carrying France 24 but not in which language (the English line-up is the likely one) nor whether all day",2026-12-07
+e:ch_8rwynss1px,doubt: Trace Gospel has separate African feeds (lyngsat: Trace Gospel English Speaking Africa) but no schedule found to compare with Trace Gospel's; tracegospel.tv unreachable (certificate error),2026-12-07
+e:ch_99k709kap8,doubt: no schedule found for Trace Urban Africa Franco; fr.trace.tv/trace-urban now redirects to trace.plus with no schedule,2026-12-07
 e:ch_a9n6aysf3p,doubt: Equidia Live schedule not checked against equidia.fr,2026-12-06
 e:ch_bjpcnwe725,"doubt: WPPT (Philadelphia PBS, sister of WLVT-TV) lists 39EXTRA and WORLD on its subchannels; France 24 is on WLVT 39.3 and PBS stations carry France 24 English (pbs.org, October 2026), not the French parent's line-up; could not confirm what WPPT airs",2026-12-07
 e:ch_dpjzd6h8q9,"doubt: DAZN 3 France HD schedule not checked, parent is DAZN UK",2026-12-06
@@ -113,18 +118,24 @@ e:ch_ewnrbd5ph0,"doubt: Equidia Racing 4 has its own schedule, not checked",2026
 e:ch_gzycpxx3bq,"doubt: Equidia Racing Mag has its own schedule, not checked",2026-12-06
 e:ch_hxrd5qhv5k,"doubt: en.wikipedia France 24 lists WTBS-LD (26.4, Atlanta) among US stations carrying France 24 but not in which language (the English line-up is the likely one) nor whether all day",2026-12-07
 e:ch_jvgfe6v5ar,"doubt: en.wikipedia France 24 lists KPJK (60.2, San Francisco) among US stations carrying France 24 but not in which language (the English line-up is the likely one for a US station) nor whether all day; not the French parent's schedule unless proven",2026-12-07
+e:ch_kfx4ahenxj,"own schedule: L'Équipe Live 2 is a digital channel for parallel events (emerging sports) when the main channel is busy (fr.themedialeader.com; arcom.fr L'Equipe Live 2 convention), not a simulcast of L'Équipe",2026-12-07
 e:ch_kxs21x5atw,doubt: a Czech edition of Eurosport 2 (listed with Czech carriers in en.wikipedia Eurosport 2) has local rights and commentary; could not confirm it shows the French Eurosport 2's programmes,2026-12-07
+e:ch_mekd2xsj5r,doubt: no schedule found for Trace Urban Caribbean and Indian Ocean; fr.trace.tv/trace-urban now redirects to trace.plus with no schedule,2026-12-07
 e:ch_ncjmswjrxs,doubt: Eurosport 1 France HD simulcast not checked on eurosport.fr,2026-12-06
 e:ch_p9zx9r0601,"doubt: Equidia Racing 1 has its own schedule, not checked",2026-12-06
 e:ch_qxqaa998z7,"doubt: DAZN France schedule not checked, parent is DAZN UK",2026-12-06
 e:ch_r8pvk5n3ck,"doubt: Eurosport 1 Czechia likely has its own schedule, not checked",2026-12-06
 e:ch_svh4x28y6n,"doubt: the pages opened name nothing that K31CT-D (a US low-power station) carries: rabbitears.info returned an empty result and the search results were about other transmitters; US stations carry France 24 English (pbs.org), not the French parent's line-up, so a guide is not inherited without a page that shows it",2026-12-07
 e:ch_v0hhfaxtpd,doubt: en.wikipedia Eurosport 2 says an HD version exists with some exclusive programmes in parts of Europe; could not confirm that Eurosport 2 France HD shows the French Eurosport 2's programmes all day,2026-12-07
+e:ch_vs7ssd8w32,"doubt: no page found for Tastemade France's schedule; a French-language edition likely has its own programmes, not the US Andrew Zimmern block",2026-12-07
 e:ch_whhr358dmc,"doubt: Equidia Racing Trot has its own schedule, not checked",2026-12-06
 e:ch_y8h0p38h8b,"doubt: BabyTV France schedule not checked on the web, parent is the UK channel",2026-12-06
 e:ch_yvc1ttzfvy,"doubt: Equidia Racing 3 has its own schedule, not checked",2026-12-06
 e:ch_z6mx0y7450,doubt: Canal+ en clair has its own schedule; not checked against canalplus.com,2026-12-06
+e:ch_zak178hz28,doubt: no page shows MovieSphere FR's schedule or that it simulcasts the US MovieSphere; searches found only the US channel on Samsung TV Plus,2026-12-07
 e:ch_zb685emvst,"own schedule: L'Équipe Live 1 is a digital channel that carries extra live events in parallel with the main L'Équipe channel (alloforfait.fr, themedialeader.fr), not the parent's programmes",2026-12-07
+e:ch_zk825nhmcj,"doubt: no page found for The Pet Collective France or its schedule; only the US channel (fubo, IMDb TV) found",2026-12-07
+e:ch_zm9y5sp6v2,"own schedule: L'Équipe Live Foot is a separate pay football channel for L'Équipe digital subscribers (fr.themedialeader.com), not a simulcast of L'Équipe",2026-12-07
 u:epgshare01-be:13EME.RUE.be,doubt: French channel carried in be; fr edition ch_jjr6pg4pek not proven for this feed,2026-12-05
 u:epgshare01-be:192TV.be,"could not verify it on the web, no candidate",2026-12-05
 u:epgshare01-be:3sat.HD.be,"doubt: foreign channel carried in be, de edition not proven for this feed",2026-12-05
@@ -338,6 +349,7 @@ u:epgshare01-be:M6.Music.be,"doubt: M6 Music is not Q-Music; not in registry, no
 u:epgshare01-be:MENTpop.be,"doubt: MENT TV split in May 2024 into MENT Pop and MENT55 TV channels and also launched a MENTpop-radio on DAB+ (worlddab.org); could not tell whether this guide is the radio or the TV channel, or whether the registry's Ment TV is now MENT Pop",2026-12-07
 u:epgshare01-be:MTV.be,doubt: MTV vs MTV VL edition not proven,2026-12-05
 u:epgshare01-be:Mediaset.TGCOM24.be,TGCom24 is not Mediaset Italia,2026-12-05
+u:epgshare01-be:Musiq’3.be,"radio station: Musiq'3 is RTBF's classical radio (rtbf.be/musiq3/grille-programme; Wikipedia Musiq'3), its morning show La grande matinée as in this feed; not a TV channel",2026-12-07
 u:epgshare01-be:NATIONAL.GEOGRAPHIC.CHANNEL.be,"doubt: French-language feed, candidate is the VL edition",2026-12-04
 u:epgshare01-be:NDR.Fernsehen.HH.HD.be,"German NDR regional channel, not BRF TV",2026-12-05
 u:epgshare01-be:NDR.Fernsehen.MV.HD.be,"German NDR regional channel, not BRF TV",2026-12-05
@@ -346,6 +358,7 @@ u:epgshare01-be:NDR.Fernsehen.SH.HD.be,"German NDR regional channel, not BRF TV"
 u:epgshare01-be:NICKELODEON.be,"doubt: Flanders or Wallonia, not provable",2026-12-05
 u:epgshare01-be:Nat.Geo.Wild.(Flanders).HD.be,doubt: Nat Geo Wild VL edition not proven,2026-12-05
 u:epgshare01-be:National.Geographic.Wild.HD.be,"doubt: French-language feed, candidates are VL editions",2026-12-04
+u:epgshare01-be:New.Tang.Dynasty.TV.be,"doubt: which NTD edition: titles (Tang Jingyuan's Commentary, Health One Plus One, News Duet) are NTD Chinese-language shows, so NTD TV Europe, China or Asia-Pacific could all fit; ntd.com does not list them",2026-12-07
 u:epgshare01-be:Nickelodeon.HD.be,doubt: two candidate editions,2026-12-04
 u:epgshare01-be:Nickelodeon.be,doubt: Flemish titles suggest Flanders but not proven,2026-12-05
 u:epgshare01-be:Play.be,doubt: several Play channels possible,2026-12-04
