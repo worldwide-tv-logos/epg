@@ -1,35 +1,53 @@
 #!/usr/bin/env bash
-# The decisions of the daily review (review.yml) as a pull request, merged when the reviewer said `ready`
-# (temp/verdict.json), the tests pass here and check.yml passes on the branch. Only mapping/, rules/ and
-# sources/ are committed. Not merged: left open, with the reason, and reported by the health workflow.
+# The decisions of the daily review (review.yml) as a pull request, merged when the reviewer said `ready` (its
+# structured output, REVIEW_OUTPUT), the gate (epg gate) did not hold, the tests pass here and check.yml passes on the
+# branch. DRY_RUN=true: the report in the job summary and the diff in temp/review/changes.diff, nothing pushed.
+# Only mapping/, rules/ and sources/ are committed. Not merged: left open, with the reason, and reported by the
+# health workflow; held by the gate: label needs-human.
 set -euo pipefail
 git config user.name 'github-actions[bot]'
 git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 
-git add mapping rules sources
-if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+# What is merged is decided here, not by the reviewer (worldwide_tv_epg/gate.py): proof pages checked, changes
+# without a decision of the ledger put back as on main, more than 10 removals held for a maintainer.
+uv run epg gate
+gate_hold=$(python3 -c 'import json; print(json.load(open("temp/review/gate.json"))["hold"])')
 
-state=hold
-report="No review recorded (Claude did not finish): the cases come back at the next review."
-if [ -s temp/verdict.json ]; then
-  state=$(python3 -c 'import json; print(json.load(open("temp/verdict.json"))["state"])')
-  report=$(python3 -c 'import json; print(json.load(open("temp/verdict.json"))["text"])')
+git add mapping rules sources
+if git diff --cached --quiet; then
+  echo "nothing to publish"
+  [ -n "${GITHUB_STEP_SUMMARY:-}" ] && cat temp/review/report.md >> "$GITHUB_STEP_SUMMARY"
+  exit 0
 fi
+
+# the reviewer's answer: the structured output of claude-code-action (state, notes); none: Claude did not finish
+state=hold
+notes="No answer from the reviewer (Claude did not finish): the cases without a decision come back at the next review."
+if [ -n "${REVIEW_OUTPUT:-}" ]; then
+  state=$(python3 -c 'import json, os; print(json.loads(os.environ["REVIEW_OUTPUT"])["state"])')
+  notes=$(python3 -c 'import json, os; print(json.loads(os.environ["REVIEW_OUTPUT"]).get("notes", ""))')
+fi
+[ "$gate_hold" = True ] && state=hold
 checks=passed
 uv run ruff check . && uv run pytest -q && uv run epg sources > /dev/null || { checks=failed; state=hold; }
+report="$(cat temp/review/report.md)
 
-# Every guide channel set to `none` by this review needs the page that proves it (mapping/proofs.csv, written by
-# `epg alias ... none --proof <url>`): one edited by hand, or set on the feed data alone, is put back as it was on
-# main (the case comes back at a later review); the other decisions are kept.
-mkdir -p temp
-git show HEAD:mapping/aliases.csv > temp/aliases-main.csv
-unproven=$(python3 .github/scripts/unproven_none.py mapping/aliases.csv temp/aliases-main.csv mapping/proofs.csv)
-if [ -n "$unproven" ]; then
-  git add mapping/aliases.csv
-  report="$report
+### Reviewer notes
 
-Put back as on main, set to none without a proof page (epg alias ... none --proof <url>): $(echo "$unproven" | tr '\n' ' ')"
-  if git diff --cached --quiet; then echo "nothing to publish once the unproven aliases are put back"; exit 0; fi
+$notes"
+
+if [ "${DRY_RUN:-false}" = true ]; then
+  {
+    echo "## Dry run: nothing pushed nor merged"
+    echo
+    git diff --cached --stat | tail -1
+    echo
+    echo "Tests and ruff: $checks. Review: $state."
+    echo
+    echo "$report"
+  } >> "${GITHUB_STEP_SUMMARY:-/dev/stdout}"
+  git diff --cached > temp/review/changes.diff
+  exit 0
 fi
 
 day=$(date -u +%F)
@@ -59,6 +77,10 @@ else
   gh pr edit "$number" --body-file temp/pr-body.md > /dev/null
 fi
 echo "pull request #$number, review: $state, checks: $checks"
+if [ "$gate_hold" = True ]; then
+  gh label create needs-human --color d93f0b --description "held by the gate of the review: a maintainer looks"     > /dev/null 2>&1 || true
+  gh pr edit "$number" --add-label needs-human > /dev/null 2>&1 || true
+fi
 [ "$state" = ready ] || { gh pr comment "$number" --body "Not merged: review $state, tests $checks."; exit 1; }
 # A pull request opened with the workflow token starts no workflow: check.yml is started here on the branch, and
 # the merge waits for it to pass.

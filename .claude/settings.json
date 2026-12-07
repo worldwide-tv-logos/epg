@@ -32,6 +32,16 @@
             "timeout": 60
           }
         ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/gate.py\" edit",
+            "timeout": 60
+          }
+        ]
       }
     ]
   }

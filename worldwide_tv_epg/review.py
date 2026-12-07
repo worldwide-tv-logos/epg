@@ -23,7 +23,8 @@ of the review (`none` above all) are.
 less than KEEP_DAYS ago (mapping/reviewed.csv) and the channels already reported missing (mapping/missing.csv), and
 writes them for Claude (temp/review/summary.md). Claude settles each one with `epg alias`, `epg unalias`,
 `epg offset`, `epg title`, `epg missing` (a channel to add to the registry: published in missing.json, where
-database adds it) or `epg dismiss` (nothing to change, or not provable: back after KEEP_DAYS), then `epg verdict`."""
+database adds it) or `epg dismiss` (nothing to change, or not provable: back after KEEP_DAYS), each with `--case`
+(ledger.py); `epg gate` then decides what is merged (gate.py)."""
 import csv
 import json
 import re

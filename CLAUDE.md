@@ -44,34 +44,56 @@ day: say what is missing.
 ## Daily review of the guides (autonomous)
 
 `.github/workflows/review.yml` gives you every day the cases of the last pass (`worldwide_tv_epg/review.py`):
-`temp/review/summary.md`. Nobody reviews after you: what you decide is merged. Settle **every** case, then finish
-with exactly one `uv run epg verdict ready "<report>"`.
+`temp/review/summary.md`, each case with its key (`d:...`, `u:...`). Nobody reviews after you. Settle **every**
+case with a command that names it, then finish with the structured output (`state`: `ready`, or `hold` only if
+the change itself is broken; `notes`: anything the decisions do not say).
+
+How your work is checked (`worldwide_tv_epg/ledger.py`, `gate.py`, `.claude/hooks/gate.py`), so that nothing is
+forgotten nor changed without a reason:
+
+- every command that decides takes `--case <key>` (`dismiss <key>`, `settle <key>`) and `--reason "<why>"`; it is
+  refused for a key that is not a case of the day, an action that kind of case does not allow, or a guide channel
+  the case is not about; each decision goes to `temp/decisions.jsonl`, from which the report of the pull request
+  is made (case, action, proof, check);
+- `uv run epg pending` lists the cases without a decision; your final answer is refused while there are some;
+- a change that takes something away (class B: `none`, `offset`, removing or replacing a live alias) needs
+  `--proof <url>`. Before merging, the workflow reads that page: it must answer, must not be one of the feeds of
+  the case, and must name the channel (or the channels of a shifted feed); otherwise the decision is put back and
+  the case comes back. A site that refuses robots proves nothing: pick a page that can be read (the channel's
+  site, a TV listings site, Wikipedia);
+- the mapping files, the ledger and `.claude/` are never edited by hand (refused); any change the ledger does not
+  explain is put back as on main; more than 10 class B decisions in a day: nothing is merged, a maintainer looks.
 
 Your tools:
 
 - `uv run epg find <name or ID> [--country cc]`: registry channels (ID, name, country, status, iptv-org IDs,
   editions). Use only channel IDs given by the summary or by `find`, never one you made up.
-- `uv run epg alias <feed> <guide ID> <channel ID> [--proof <url>]`: the guide channel is this registry channel;
+- `uv run epg alias <feed> <guide ID> <channel ID> --case <key> --reason "<why>" [--proof <url>]`: the guide
+  channel is this registry channel;
   `uv run epg alias <feed> <guide ID> none --proof <url>`: it is no channel of ours, or its guide is wrong (another
   channel's programmes, a time offset, a filler): it maps to nothing and another feed is chosen for the channel.
   `--proof` is the page you opened that shows it (the channel's schedule, a TV listings site, the provider's
   channel list): kept in `mapping/proofs.csv`. **`none` is never set on the feed data alone**: a `none` without a
   proof page is put back by the workflow.
-  `uv run epg unalias <feed> <guide ID>`: remove an alias (the guide channel is then mapped by ID or name again).
-- `uv run epg offset <feed> <hours> --reason "<proof>"`: the whole feed is that many hours wrong (0 removes it).
-- `uv run epg missing <feed> <guide ID> --name "<name>" --country <cc> [--website <url>]`: a real TV channel,
-  checked on the web, that is not in the registry: `database` adds it, then the guide channel is mapped by name.
+  `uv run epg unalias <feed> <guide ID> --case <key> --reason "<why>"`: remove an alias (the guide channel is then
+  mapped by ID or name again); removing a live alias (not `none`, not a dead one) needs `--proof <url>`.
+- `uv run epg offset <feed> <hours> --case <key> --reason "<why>" --proof <url>`: the whole feed is that many
+  hours wrong (0 removes it).
+- `uv run epg missing <feed> <guide ID> --name "<name>" --country <cc> [--website <url>] --case <key>`: a real TV
+  channel, checked on the web, that is not in the registry: `database` adds it, then the guide channel is mapped
+  by name.
   An edition of a registry channel: add `--parent <its ID>`; a timeshift ("TF1 +1"): `--parent <the channel it
   repeats> --timeshift <hours>`.
-- `Edit` on `mapping/inherit.csv` (inherited guides, below).
-- `uv run epg title no_guide "<title>" --reason "<where seen>"`: a title that only says the source has no guide
+- `Edit` on `mapping/inherit.csv` (inherited guides, below), then `uv run epg settle <key> inherited --reason
+  "<page>"`.
+- `uv run epg title no_guide "<title>" --reason "<where seen>" --case <key>`: a title that only says the source has no guide
   ("No Data", "Programme non communiqué"); `off_air` for one that says the channel is off air; `no_desc` for a
   description that says nothing about the programme ("Aucune description": removed, the programme kept). Never a real
   programme's title.
 - `uv run epg dismiss <key> --reason "<why>"`: nothing to change (both feeds right), or not provable: the case
   comes back in 90 days. A doubt is dismissed as `doubt: <what could not be checked>`, never guessed.
-- `Edit` on a feed file of `sources/<country>/` only, for a failed feed (below); `uv run epg sources` checks
-  the files.
+- `Edit` on a feed file of `sources/<country>/` only, for a failed feed (below), then `uv run epg settle <key>
+  fixed --reason "<what changed>" --proof <page of the new address>`; `uv run epg sources` checks the files.
 
 **Failed feeds** (the download or the grabber failed at the last pass). Look at the error and at the address
 (`curl -sI <url>`): a file moved by the provider (the new address found on its site) is fixed in `sources/`; a site
@@ -91,8 +113,8 @@ provider and fixed the next day: in December 2026 `none` was set on CANAL+, Marm
 and France 2/3/4/5, Arte, franceinfo of epgshare01-fr from the feed data only, and every one of those feeds was
 right again within a day, leaving the guide IDs unmapped in `mapping.json`. So:
 
-- a decision that changes a mapping (`alias`, `none`, `offset`) rests on a page you opened (WebFetch, WebSearch), named
-  in the report; when you did no web check, or the pages did not settle it, the case is dismissed as
+- a decision that changes a mapping (`alias`, `none`, `offset`) rests on a page you opened (WebFetch, WebSearch),
+  given as `--proof`; when you did no web check, or the pages did not settle it, the case is dismissed as
   `doubt: <what could not be checked>`: it comes back, a wrong `none` does not go away;
 - a feed shifted as a whole is an `epg offset` once proven, never a `none` on each of its channels; a provider that
   gives two IDs of one channel (`France.2.fr` and `France.2..fr`) may have one right and one shifted: compare each;
@@ -150,5 +172,5 @@ gives: a real TV channel (its website or another page shows it, with programmes 
 `epg missing`; a radio, a pay-per-view or event slot, a channel that no longer exists or one you cannot check is
 dismissed with the reason.
 
-The report of the verdict lists every case with its decision and its proof (one short line each, the page that
-showed it). Use `hold` only if the change itself is broken.
+The report is made from your decisions (`--reason`, `--proof`): write them so that each one says what the page
+showed. Use `hold` only if the change itself is broken.
