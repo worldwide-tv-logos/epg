@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import csv
 import io
-import json
 import re
 import subprocess
 from dataclasses import dataclass, field
@@ -130,17 +129,32 @@ def run(root: Path, cases: dict[str, dict], decisions: list[dict], feed_hosts: d
     # reviewed.csv and missing.csv: the rows added must come from a dismiss / missing decision
     dismissed = {d['case'] for d in standing if d['action'] == 'dismiss'}
     missing = {tuple(d['target']) for d in standing if d['action'] == 'missing' and d.get('target')}
-    for path, ok in ((REVIEWED, lambda r: r['key'] in dismissed),
-                     (MISSING, lambda r: (r['feed'], r['guide_id']) in missing)):
+    # rows compared by their key, never as whole rows: a command may rewrite the file with more columns (missing.csv
+    # gained `parent` and `timeshift`), and main's rows must then stay
+    for path, key, ok in ((REVIEWED, lambda r: r['key'], lambda r: r['key'] in dismissed),
+                          (MISSING, lambda r: (r['feed'], r['guide_id']),
+                           lambda r: (r['feed'], r['guide_id']) in missing)):
         if path not in files:
             continue
         mf, mrows = _rows(_head(root, path))
         cf, crows = _rows((root / path).read_text(encoding='utf-8'))
-        before = {json.dumps(r, sort_keys=True) for r in mrows}
-        keep = [r for r in crows if json.dumps(r, sort_keys=True) in before or ok(r)]
-        if len(keep) != len(crows):
-            out.put_back.append(f'{path}: {len(crows) - len(keep)} row(s) without a decision removed')
-            _write(root, path, cf or mf, keep)
+        main_rows = {key(r): r for r in mrows}
+        keep, dropped, restored = [], 0, 0
+        for r in crows:
+            if ok(r):
+                keep.append(r)
+            elif key(r) in main_rows:
+                keep.append(main_rows[key(r)])          # as on main (a change without a decision put back)
+                restored += main_rows[key(r)] != {f: v for f, v in r.items() if f in main_rows[key(r)]}
+            else:
+                dropped += 1
+        seen = {key(r) for r in keep}
+        lost = [r for k, r in main_rows.items() if k not in seen]
+        keep += lost
+        if dropped or restored or lost:
+            out.put_back.append(f'{path}: {dropped} row(s) without a decision removed, {restored + len(lost)} '
+                                'row(s) of main put back')
+            _write(root, path, cf or mf, sorted(keep, key=lambda r: str(key(r))) if path == REVIEWED else keep)
 
     # whole files: sources/ (an offset or a fix of one of their feeds), inherit.csv, rules
     offsets = {d['feed'] for d in standing if d['action'] == 'offset'}
