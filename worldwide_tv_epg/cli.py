@@ -20,6 +20,7 @@ Daily review of the guides by Claude (review.py, .github/workflows/review.yml):
   title              add a title to rules/normalize.toml (`no_guide`, `off_air`, or a description: `no_desc`)
   settle             a case settled by editing a file (a feed fixed in sources/, mapping/inherit.csv)
   pending            the day's cases without a decision yet (ledger.py: temp/decisions.jsonl)
+  gate               what of the review is merged (gate.py): proofs checked, changes without a decision put back
   verdict            the reviewer's decision for the workflow (temp/verdict.json)
 
 With a gate open (temp/gate/kind, written by the workflow), every decision needs `--case <key>` and `--reason`, and
@@ -457,6 +458,19 @@ def cmd_pending(args) -> int:
     return 1 if left else 0
 
 
+def cmd_gate(args) -> int:
+    from worldwide_tv_epg import gate, proofs
+    hosts = {f.id: proofs.host(f.url) for f in sources.load(Path(args.sources)) if f.url}
+    out = gate.run(ROOT, ledger.read_cases(Path(args.cases)), ledger.read(Path(args.ledger)), hosts)
+    Path(args.report).parent.mkdir(parents=True, exist_ok=True)
+    Path(args.report).write_text(out.report, encoding='utf-8')
+    result = {'hold': out.hold, 'why': out.why, 'put_back': out.put_back,
+              'checks': {str(i): {'ok': r.ok, 'why': r.why, 'sha256': r.sha256} for i, r in out.checks.items()}}
+    Path(args.result).write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding='utf-8')
+    print(f'gate: {"hold" if out.hold else "go"}, {len(out.put_back)} put back')
+    return 0
+
+
 def cmd_verdict(args) -> int:
     out = Path('temp') / 'verdict.json'
     out.parent.mkdir(exist_ok=True)
@@ -563,6 +577,12 @@ def main(argv: list[str] | None = None) -> int:
     pe.add_argument('--cases', default=str(ledger.CASES))
     pe.add_argument('--ledger', default=str(ledger.LEDGER))
     pe.set_defaults(func=cmd_pending)
+    ga = sub.add_parser('gate', help='what of the review is merged: proofs checked, the rest put back (review.sh)')
+    ga.add_argument('--cases', default=str(ledger.CASES))
+    ga.add_argument('--ledger', default=str(ledger.LEDGER))
+    ga.add_argument('--report', default='temp/review/report.md')
+    ga.add_argument('--result', default='temp/review/gate.json')
+    ga.set_defaults(func=cmd_gate)
     w = sub.add_parser('verdict', help='the reviewer decision: ready (merged) or hold (left open)')
     w.add_argument('state', choices=['ready', 'hold'])
     w.add_argument('text')
