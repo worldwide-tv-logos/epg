@@ -120,8 +120,10 @@ did. `claude.yml`: a maintainer writes `@claude` in an issue or a pull request.
 skills, subagents, and hooks (`.claude/settings.json`, `.claude/hooks/gate.py`). The hooks do nothing unless the
 workflow opened a gate (`temp/gate/kind`, written before Claude starts), so `@claude` and local sessions are never
 held. On a pull request the action takes `.claude/` from the base branch: a change there only works once merged.
-`agent_smoke.yml`, started by hand, checks on a runner that a skill, a subagent, a Stop hook and a structured output
-(`--json-schema`) all work, before a review relies on them.
+A run with a structured output (`--json-schema`) ends as soon as Claude gives it, whatever a Stop hook says (measured
+on a runner): such a run is kept working by a PreToolUse hook that refuses the `StructuredOutput` tool; a Stop hook
+only holds runs without one. `agent_smoke.yml`, started by hand, checks on a runner that a skill, a subagent, both
+hooks and a structured output all work, before a review relies on them.
 
 ## Code
 
