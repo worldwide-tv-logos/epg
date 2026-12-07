@@ -55,7 +55,8 @@ KEEP_DAYS = 90          # a dismissed case comes back after this
 CANDIDATES = 0.6        # similarity of names (0-1) for a registry channel to be shown as a candidate
 SHIFT_PAIRS = 3         # a feed is suspected of a wrong offset from this many channels shifted the same way...
 SHIFT_SHARE = 0.5       # ... being at least this share of the channels it shares with other feeds
-LIMITS = {'disagreements': 30, 'unmapped': 80, 'editions': 20}
+# cases a day: few enough for each one to get a web check (100 a day were all dismissed unchecked, December 2026)
+LIMITS = {'disagreements': 30, 'unmapped': 30, 'editions': 10}
 # the countries looked at first (target countries of the applications), then every other one
 PRIORITY = ('fr', 'be', 'ch', 'lu', 'mc', 'ca', 'ma', 'dz', 'tn', 'sn', 'es', 'pt', 'it', 'de', 'at', 'nl', 'uk', 'ie',
             'us', 'ar', 'br', 'cl', 'co', 'mx', 'pe', 'uy', 'ec')

@@ -375,14 +375,16 @@ def cmd_missing(args) -> int:
 
 
 def cmd_dismiss(args) -> int:
+    tried = [t.strip() for t in args.tried if t.strip()]
     try:
         ledger.check(args.key, 'dismiss', reason=args.reason)
+        ledger.check_dismissal(args.reason, tried)
     except ledger.Refused as exc:
         print(exc, file=sys.stderr)
         return 1
     review.dismiss(args.key, args.reason, datetime.now(UTC).date())
     if ledger.gate_open() or args.key in ledger.read_cases():
-        ledger.record(args.key, 'dismiss', reason=args.reason)
+        ledger.record(args.key, 'dismiss', reason=args.reason, proof=' '.join(tried))
     print(f'{args.key}: dismissed for {review.KEEP_DAYS} days')
     return 0
 
@@ -554,6 +556,8 @@ def main(argv: list[str] | None = None) -> int:
     d = sub.add_parser('dismiss', help=f'nothing to change for a case: not proposed again for {review.KEEP_DAYS} days')
     d.add_argument('key')
     d.add_argument('--reason', required=True)
+    d.add_argument('--tried', action='append', default=[],
+                   help='a page you opened for this case (repeat it): required for a doubt with a gate open')
     d.set_defaults(func=cmd_dismiss)
     f = sub.add_parser('find', help='registry channels by name, other name, iptv-org ID or our ID')
     f.add_argument('text')

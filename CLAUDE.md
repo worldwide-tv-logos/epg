@@ -90,8 +90,11 @@ Your tools:
   ("No Data", "Programme non communiqué"); `off_air` for one that says the channel is off air; `no_desc` for a
   description that says nothing about the programme ("Aucune description": removed, the programme kept). Never a real
   programme's title.
-- `uv run epg dismiss <key> --reason "<why>"`: nothing to change (both feeds right), or not provable: the case
-  comes back in 90 days. A doubt is dismissed as `doubt: <what could not be checked>`, never guessed.
+- `uv run epg dismiss <key> --reason "<why>" [--tried <url>]...`: nothing to change (both feeds right), or not
+  provable: the case comes back in 90 days. A doubt is dismissed as `doubt: <what could not be checked>`, never
+  guessed, with `--tried` for each page you opened that did not settle it. Every case gets at least one page opened
+  before its decision: a dismissal that says the case was not checked ("no web check done") is refused, and a doubt
+  without `--tried` too (in December 2026 a review dismissed its 100 cases unchecked, hiding them for 90 days).
 - `Edit` on a feed file of `sources/<country>/` only, for a failed feed (below), then `uv run epg settle <key>
   fixed --reason "<what changed>" --proof <page of the new address>`; `uv run epg sources` checks the files.
 
