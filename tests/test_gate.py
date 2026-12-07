@@ -78,3 +78,20 @@ def test_an_offset_stands_with_its_proof_and_too_many_removals_hold_everything(t
     assert 'time_offset = 1' in (root / 'sources' / 'fr' / 'p.toml').read_text(encoding='utf-8')
     assert out.hold and 'Not merged' in out.report
     assert 'Cases without a decision' in out.report and '`u:a:New`' in out.report
+
+
+def test_rows_of_main_stay_when_a_command_rewrites_the_file_with_more_columns(tmp_path):
+    def git(*a):
+        subprocess.run(['git', *a], cwd=root, check=True, capture_output=True)
+    root = repo(tmp_path)
+    (root / 'mapping' / 'missing.csv').write_text('feed,guide_id,name,country,website,date\n'
+                                                  'x,Old.fr,Old TV,fr,,2026-12-03\n', encoding='utf-8')
+    git('-c', 'user.name=t', '-c', 'user.email=t@t', 'add', '.')
+    git('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'missing')
+    rewritten = ('feed,guide_id,name,country,website,date,parent,timeshift\n'
+                 'x,Old.fr,Old TV,fr,,2026-12-03,,\na,New,New TV,fr,,2026-12-08,,\nz,Hand,Hand TV,fr,,2026-12-08,,\n')
+    (root / 'mapping' / 'missing.csv').write_text(rewritten, encoding='utf-8')
+    out = gate.run(root, CASES, [d('u:a:New', 'missing', target=['a', 'New'], value='New TV')], {}, fetch)
+    text = (root / 'mapping' / 'missing.csv').read_text(encoding='utf-8')
+    assert 'x,Old.fr,Old TV' in text and 'a,New,New TV' in text and 'Hand' not in text
+    assert out.put_back == ['mapping/missing.csv: 1 row(s) without a decision removed, 0 row(s) of main put back']
