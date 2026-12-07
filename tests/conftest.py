@@ -1,5 +1,6 @@
 import pytest
 
+from worldwide_tv_epg import ledger
 from worldwide_tv_epg.pipeline import mapping
 
 CHANNELS = {'channels': [
@@ -24,3 +25,12 @@ ALIASES = [('iptv-epg-fr', 'Deux.fr', 'ch_fr2'),        # reviewed
 @pytest.fixture
 def reg():
     return mapping.build(CHANNELS, ALIASES)
+
+
+@pytest.fixture(autouse=True)
+def no_gate(tmp_path, monkeypatch):
+    """The tests never see the gate, cases or ledger of the working copy: review.sh runs them in the workflow's
+    checkout, where the gate of the review is open (review of 2026-12-07: two tests refused for a missing --case)."""
+    monkeypatch.setattr(ledger, 'GATE', tmp_path / 'no-gate')
+    monkeypatch.setattr(ledger, 'CASES', tmp_path / 'no-gate' / 'cases.json')
+    monkeypatch.setattr(ledger, 'LEDGER', tmp_path / 'no-gate' / 'decisions.jsonl')
