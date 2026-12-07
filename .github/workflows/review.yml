@@ -1,11 +1,19 @@
 # Every day: the guides reviewed by Claude, with nobody after it (CLAUDE.md, "Daily review of the guides").
 # The cases come from the last successful pass (artifact `review`, worldwide_tv_epg/review.py): failed feeds, feeds
 # with a wrong time offset, feeds that disagree on a channel, dead aliases, guide channels with a real guide mapped
-# to nothing. Claude settles each one (mapping/, rules/, sources/); the change is merged when Claude says ready and
-# the tests and check.yml (started on its branch) pass, and used by the next pass.
+# to nothing. Claude settles each one with the commands of the reviewer (`--case <key>`: temp/decisions.jsonl,
+# worldwide_tv_epg/ledger.py); a hook refuses its final answer while a case has no decision (.claude/hooks/gate.py).
+# Then code, not Claude, decides what is merged (`epg gate`: proofs checked, changes without a decision put back,
+# more than 10 removals held), and the change is merged when Claude says ready and the tests and check.yml (started
+# on its branch) pass. Started by hand with dry_run: the report in the job summary, nothing pushed.
 name: review
 on:
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Report only: nothing pushed nor merged'
+        type: boolean
+        default: false
   schedule:
     - cron: '50 2 * * *'       # after the pass of 00:17
 permissions:
@@ -39,6 +47,9 @@ jobs:
               && previous+=("review-$i") || true
           done
           uv run epg review --data review --previous "${previous[@]}" --out temp/review
+      - name: open the gate (hooks of .claude/settings.json)
+        if: steps.cases.outputs.cases != '0'
+        run: mkdir -p temp/gate && echo review-guides > temp/gate/kind
       - name: review by Claude
         id: claude
         if: steps.cases.outputs.cases != '0' && env.HAS_CLAUDE == 'true'
@@ -49,22 +60,33 @@ jobs:
           allowed_bots: github-actions    # started by the clock (.github/scripts/clock.py)
           prompt: |
             You review the guides of ${{ github.repository }}, following CLAUDE.md ("Daily review of the guides").
-            The cases of the day are in temp/review/summary.md: settle EVERY one of them yourself, nobody reviews
-            after you. Check on the web whatever the summary alone does not prove. Finish with exactly one
-            `uv run epg verdict ready "<report>"`, the report listing every case, its decision and its proof.
+            The cases of the day are in temp/review/summary.md, each with its key: settle EVERY one of them
+            yourself, nobody reviews after you, with a command that names it (`--case <key>`, `dismiss <key>`,
+            `settle <key>`) and says why (`--reason`). Check on the web whatever the summary alone does not prove:
+            a change that takes something away (`none`, an offset, a live alias removed or replaced) needs
+            `--proof <url>` of a page that names the channel, and the workflow reads that page before merging.
+            `uv run epg pending` lists the cases left. Finish with the structured output: state `ready` (or `hold`
+            only if the change itself is broken) and short notes; the report of the decisions is made from them.
           claude_args: |
             --permission-mode default
             --max-turns 400
-            --allowedTools "Read,Edit,Glob,Grep,WebFetch,WebSearch,Bash(uv run epg find:*),Bash(uv run epg alias:*),Bash(uv run epg unalias:*),Bash(uv run epg offset:*),Bash(uv run epg missing:*),Bash(uv run epg dismiss:*),Bash(uv run epg title:*),Bash(uv run epg sources:*),Bash(uv run epg verdict:*),Bash(curl -sI:*)"
+            --allowedTools "Read,Edit,Glob,Grep,WebFetch,WebSearch,Bash(uv run epg find:*),Bash(uv run epg alias:*),Bash(uv run epg unalias:*),Bash(uv run epg offset:*),Bash(uv run epg missing:*),Bash(uv run epg dismiss:*),Bash(uv run epg title:*),Bash(uv run epg sources:*),Bash(uv run epg settle:*),Bash(uv run epg pending:*),Bash(curl -sI:*)"
+            --json-schema '{"type":"object","properties":{"state":{"type":"string","enum":["ready","hold"]},"notes":{"type":"string"}},"required":["state","notes"]}'
       - name: why Claude stopped
         if: steps.claude.outcome == 'failure'
         run: jq -r '.[] | select(.type == "result") | .result // .subtype' "$RUNNER_TEMP/claude-execution-output.json" || true
-      - name: pull request, merged when Claude says ready and the tests and checks pass
+      - name: pull request, merged when Claude says ready, the gate lets it and the tests and checks pass
         if: steps.cases.outputs.cases != '0'
+        env:
+          REVIEW_OUTPUT: ${{ steps.claude.outputs.structured_output }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
         run: bash .github/scripts/review.sh
       - uses: actions/upload-artifact@v4
         if: always() && steps.cases.outputs.cases != '0'
         with:
           name: review-summary
-          path: temp/review/summary.md
+          path: |
+            temp/review/
+            temp/decisions.jsonl
+            temp/gate/hooks.log
           retention-days: 30

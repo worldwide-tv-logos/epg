@@ -91,9 +91,18 @@ Each pass also writes the cases to review (`review/review.json`, an artifact of 
 
 A disagreement or a feed shift becomes a case only once the last three passes (about 12 hours) all saw it
 (`review.persistent`, `epg review --previous`): a feed that lags, carries a filler or is shifted for a few hours is
-not wrong for good. A guide channel set to `none` needs the page that proves it (`epg alias ... none --proof <url>`,
-kept in `mapping/proofs.csv`); one without it is put back as on main before the merge
-(`.github/scripts/unproven_none.py`).
+not wrong for good.
+
+Every decision of the review is tied to a case (`ledger.py`): `epg review` also writes `cases.json` (each case, the
+guide channels and feeds it is about, the names a proof page should show); with the gate of the workflow open
+(`temp/gate/kind`) every command needs `--case` and `--reason`, is refused outside what the case allows, and appends
+to `temp/decisions.jsonl`, with its class (A adds or repairs, B takes something away and needs `--proof <url>`). A
+hook (`.claude/hooks/gate.py`) refuses Claude's final answer while a case has no decision (`epg pending`) and any
+hand edit of the mapping, the ledger or `.claude/`. Then `epg gate` (`gate.py`, run by `review.sh`) decides what is
+merged: each class B proof page is read (it must answer, not be a feed of the case, and name the channel:
+`proofs.py`), a decision whose proof fails and any change the ledger does not explain are put back as on main, and
+more than 10 class B decisions hold everything (label `needs-human`). The pull request's report is made from the
+ledger, Claude's notes after it. `review.yml` started by hand with `dry_run` does all this and only writes the report.
 
 Once a day, `review.yml` gives Claude the day's share (`epg review`: every failed feed, offset and dead alias, 30
 disagreements and 80 unmapped channels at most, the target countries first, cases dismissed less than 90 days ago
@@ -148,7 +157,9 @@ hooks and a structured output all work, before a review relies on them.
 | `publish/files.py` | guides per country and per day (site and releases), `index.json` |
 | `checks.py` | checks of a published folder, report of the disagreements |
 | `review.py` | cases of the daily review by Claude, the day's share, dismissed cases |
-| `cli.py` | `epg sources` (`--country`), `epg grab` (the iptv-org grabbers), `epg run`, `epg check`; the reviewer's commands `epg review`, `find`, `alias`, `dismiss`, `title`, `verdict` |
+| `ledger.py` | the day's cases (`cases.json`) and the decisions of the reviewer (`temp/decisions.jsonl`), checked with a gate open |
+| `gate.py`, `proofs.py` | what of the review is merged: proof pages read, changes without a decision put back, circuit breaker, report |
+| `cli.py` | `epg sources` (`--country`), `epg grab` (the iptv-org grabbers), `epg run`, `epg check`; the reviewer's commands `epg review`, `find`, `alias`, `unalias`, `offset`, `missing`, `dismiss`, `title`, `settle`, `pending`, `gate` |
 
 Tests follow the same split (`tests/test_<module>.py`); `tests/fixtures/` holds a small real extract of each
 provider's file.

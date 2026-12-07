@@ -199,22 +199,3 @@ def test_a_disagreement_or_a_shift_is_a_case_once_the_last_passes_all_saw_it():
     assert alone['disagreements'] == [] and alone['waiting'] == {'disagreements': 2, 'shifts': 1}
     day = review.select(bare(alone), {}, date(2026, 12, 6))
     assert 'Not shown yet, seen by fewer than the last 3 passes' in review.summary(day)
-
-
-def test_unproven_none_aliases_are_put_back_as_on_main(tmp_path):
-    import importlib.util
-    spec = importlib.util.spec_from_file_location('unproven_none', review.ROOT / '.github/scripts/unproven_none.py')
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    main = tmp_path / 'main.csv'
-    main.write_text('source,guide_id,channel\nf,CANAL+.fr,ch_c\nf,Old.fr,none\n', encoding='utf-8')
-    aliases = tmp_path / 'aliases.csv'
-    aliases.write_text('source,guide_id,channel\nf,CANAL+.fr,none\nf,Filler.fr,none\nf,New.fr,none\n'
-                       'f,Old.fr,none\nf,Ok.fr,ch_ok\n', encoding='utf-8')
-    proofs = tmp_path / 'proofs.csv'
-    review.add_proof({'source': 'f', 'guide_id': 'New.fr', 'channel': 'none', 'proof': 'https://tv.example/new',
-                      'date': '2026-12-06'}, proofs)
-    assert mod.put_back(aliases, main, proofs) == [('f', 'CANAL+.fr'), ('f', 'Filler.fr')]
-    assert aliases.read_text(encoding='utf-8') == ('source,guide_id,channel\nf,CANAL+.fr,ch_c\nf,New.fr,none\n'
-                                                   'f,Ok.fr,ch_ok\nf,Old.fr,none\n')
-    assert mod.put_back(aliases, main, proofs) == []                          # nothing left to put back
