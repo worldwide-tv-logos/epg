@@ -29,6 +29,7 @@ if [ -n "${REVIEW_OUTPUT:-}" ]; then
 fi
 [ "$gate_hold" = True ] && state=hold
 checks=passed
+rm -f temp/gate/kind    # the gate is closed: Claude is done, the tests run as anywhere else
 uv run ruff check . && uv run pytest -q && uv run epg sources > /dev/null || { checks=failed; state=hold; }
 report="$(cat temp/review/report.md)
 
