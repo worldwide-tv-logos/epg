@@ -10,6 +10,7 @@ d:ch_2360rg6yrn:iptv-epg-pt:epgshare01-pt,"same events at the same hours (Serie 
 d:ch_28x498fyjp:iptv-epg-us:epgshare01-us,fixed by alias: CNBC.sxm (SiriusXM radio) set to none,2026-12-05
 d:ch_2aacpjp7qd:epgshare01-us:iptv-epg-us,"both right: Pluto feed only gives the generic channel title, chosen epgshare01 gives playlist names; overlapping Hot 2K Videos agree",2026-12-04
 d:ch_2tc47eje88:orangetv-es:epgshare01-es,"doubt: Canal Sur schedules differ, both plausible; not checked on the web",2026-12-05
+d:ch_2xg0xg1af8:xmltvfr:epgshare01-be,"doubt: the feeds agree 14:00-22:00 UTC and differ only on the night/morning slots (xmltvfr 'Pause', epgshare01 'MMA : UFC'); tv-programme.com's VOOsport World 2 page redirects endlessly and search found no schedule for 8 Dec",2026-12-08
 d:ch_2yh6zy9yaw:iptv-epg-uk:epgshare01-uk,"doubt: shopping loop channel (same show titles reordered), no public schedule to check",2026-12-04
 d:ch_32efw0p7sn:iptv-epg-es:epgshare01-es,"doubt: both feeds mapped by iptv-org ID with full, different schedules; which is right not checked on the web",2026-12-05
 d:ch_3jy0s0scwa:iptv-epg-es:epgshare01-es,"doubt: same Somos films, 2-3 h apart; could not find which feed is on time (no current Somos listing found on the web)",2026-12-03
@@ -28,8 +29,10 @@ d:ch_530gv54pzb:iptv-epg-es:epgshare01-es,other feed is a filler (every slot tit
 d:ch_530gv54pzb:orangetv-es:epgshare01-es,"doubt: Be Mad schedules differ completely, both plausible films; not checked on the web",2026-12-05
 d:ch_56egv4am3d:xmltvfr:iptv-epg-fr,iptv-epg-fr is sparse (mostly empty); where it has programmes they fit Ligue 1+; doubt: nothing proves a wrong feed,2026-12-03
 d:ch_57vz2083he:iptv-epg-uk:epgshare01-uk,"both right: QVC Style feeds agree at prime time, differ only in filler/granularity of shopping slots",2026-12-05
+d:ch_5pxdjzhkeg:iptv-epg-us:epgshare01-us,doubt: 365BLK has many local editions (registry lists 20+ stations) and epgshare01's 365BLK.us2 may be another market's lineup; tvinsider's The365 schedule refuses fetch (403) and search found no dated schedule for 8 Dec,2026-12-08
 d:ch_5v6zeghkp8:blue-ch:epgshare01-ch,both loop the same programmes (getroffen); epgshare01-ch only adds ALF-TV HD filler; both right,2026-12-03
 d:ch_6hb8v40vee:epgshare01-es:orangetv-es,"doubt: Sundance TV schedules differ, both plausible; not checked on the web",2026-12-05
+d:ch_6hb8v40vee:orangetv-es:epgshare01-es,"doubt: the two feeds give different film lineups (orangetv: El juego, La vida de los otros, Aftersun; epgshare01: Lingui, Billy Elliot, Chungking Express); formulatv's Sundance TV page is gone (404) and search found no Sundance TV Spain schedule for 8 Dec",2026-12-08
 d:ch_6n18v177qp:iptv-epg-us:epgshare01-us,"doubt: feeds agree for 8 hours then diverge, could not check the schedule",2026-12-05
 d:ch_773a0ffxda:iptv-epg-us:orangetv-es,regional edition: orangetv-es carries the Spanish Tennis Channel with padel; chosen us feed shows tennis,2026-12-04
 d:ch_7abn94vfee:epgshare01-es:orangetv-es,"doubt: DMAX schedules differ (episode level vs series level), both plausible; not checked on the web",2026-12-05
@@ -43,6 +46,9 @@ d:ch_c7jahnbq12:iptv-epg-es:epgshare01-es,"doubt: Movistar Plus+ schedules diffe
 d:ch_caartsc18y:iptv-epg-es:epgshare01-es,"doubt: Trece schedules differ, both plausible; not checked on the web",2026-12-05
 d:ch_caartsc18y:iptv-epg-es:orangetv-es,"doubt: both feeds agree on Santa Misa and Ángelus; orangetv-es gives generic Cine slots and El cascabel where iptv-epg-es gives film titles; could not read Trece's schedule for 7 December 2026 (trecetv.es 404, formulatv 404, elmundo refused, movistarplus channel codes not found)",2026-12-07
 d:ch_cfdhaddjak:xmltvfr:iptv-epg-fr,"doubt: both feeds give real, different schedules for Canal+ Docs; no official schedule checked on the web",2026-12-05
+d:ch_csgn8kzvgq:xmltvfr:blue-ch,"doubt: de.wikipedia says 4+ (now 3+ Movies) shows mainly films, fitting the chosen xmltvfr guide; blue-ch shows Bumann/Bauer ledig sucht/MasterChef Schweiz, listed by fernsehserien on 3+ Emotion, but tonight's schedule of either channel could not be read, so the other feed is not proven wrong",2026-12-08
+d:ch_csgn8kzvgq:xmltvfr:epgshare01-ch,"doubt: de.wikipedia says 4+ (now 3+ Movies) shows mainly films, fitting the chosen xmltvfr guide; epgshare01-ch shows Bumann/Bauer ledig sucht/MasterChef Schweiz, listed by fernsehserien on 3+ Emotion, but tonight's schedule of either channel could not be read, so the other feed is not proven wrong",2026-12-08
+d:ch_csgn8kzvgq:xmltvfr:iptv-epg-ch,"doubt: de.wikipedia says 4+ (now marketed as 3+ Movies) shows mainly films, which fits the chosen xmltvfr guide (Wonder Woman, Transformers 4, Iron Man); iptv-epg-ch shows Bumann/Bauer ledig sucht/MasterChef Schweiz, which fernsehserien lists on 3+ Emotion, but no page showed tonight's schedule of either channel, so the other feed's guide ID is not proven wrong",2026-12-08
 d:ch_eaqwav06dp:iptv-epg-de:plutotv-de,"doubt: plutotv gives generic category slots, could not check the schedule",2026-12-05
 d:ch_eg4w291nqt:iptv-epg-nl:epgshare01-lu,"doubt: one-hour shift between feeds, could not check the Mediaset Italia schedule",2026-12-05
 d:ch_f4amcy4hzf:epgshare01-es:orangetv-es,doubt: both feeds give crime documentaries; AMC Crime ex Crimen & Investigacion; schedule page not checked,2026-12-06
@@ -88,12 +94,15 @@ d:ch_w1y9w620hg:epgshare01-us:iptv-epg-us,"both right: Pluto feed gives the gene
 d:ch_w2ednkde2r:iptv-epg-es:orangetv-es,both right: live match slots coincide (Fri 19-21 UTC); the rest is placeholder titles in each feed,2026-12-04
 d:ch_w3wfxwye1v:iptv-epg-es:epgshare01-es,"doubt: both feeds carry the same Caza y Pesca titles in a different order (Play Caza, Con arco al límite, Cazarrecetas); could not read the channel's schedule for 7 December 2026 (the movistarplus page tried gave La 1)",2026-12-07
 d:ch_w5vjjv5yga:xmltvfr:iptv-epg-fr,"doubt: could not read Mezzo's schedule for 7 December 2026 (mezzo.tv and programme-tv.net refused, tv-programme.com loops on redirects, a search found no dated listing); iptv-epg-fr's 13 hours of La Traviata look like a filler, but this was not proven",2026-12-07
+d:ch_xkzytra6ch:xmltvfr:blue-ch,"doubt: blue-ch is 1 h later than xmltvfr; the tv.blue.ch guide shows no schedule without script and no other page gave Blue Zoom F times for 8 Dec, so which feed is shifted is not proven (a none on Blue Zoom F from data alone was wrong in December 2026)",2026-12-08
+d:ch_xkzytra6ch:xmltvfr:epgshare01-ch,"doubt: epgshare01-ch is 1 h later than xmltvfr; no page gave Blue Zoom F times for 8 Dec (tv.blue.ch renders by script, search found no listing), so which feed is shifted is not proven",2026-12-08
 d:ch_xkzytra6ch:xmltvfr:iptv-epg-ch,"doubt: feeds differ (channel-name-like titles in iptv-epg-ch), not checked on the web",2026-12-03
 d:ch_yfn93x680r:epgshare01-es:orangetv-es,"doubt: orangetv ETBBasque mapped by name, Gaur Egun slots agree, others differ; not provable",2026-12-06
 d:ch_yj8xtygdwt:iptv-epg-es:epgshare01-es,"doubt: La 2 schedules differ, both plausible; not checked on the web",2026-12-05
 d:ch_ym78kqt5bb:iptv-epg-es:epgshare01-es,"doubt: Canal Sur Andalucia schedules differ, both plausible; not checked on the web",2026-12-05
 d:ch_yw7w2xgx55:iptv-epg-uk:epgshare01-uk,"doubt: shopping loop channel (same show titles reordered), no public schedule to check",2026-12-04
 d:ch_z4mmeztteh:epgshare01-es:orangetv-es,"doubt: orangetv-es is filler 'Teledeporte' from 07:00 UTC, early hours differ from epgshare01; official RTVE schedule not checked",2026-12-06
+d:ch_z4mmeztteh:iptv-epg-es:epgshare01-es,"doubt: iptv-epg-es shows the filler 'Teledeporte' from 05:00 UTC; epgshare01-es's Tuesday hours (OK Liga 05 UTC, voleibol 07, Estudio Estadio La Jornada 09, El Debate 22) match formulatv's schedule of Monday 7 Dec in Spanish time, so epgshare01-es may be a day late; neither feed is proven right for 8 Dec (a none on Teledeporte from data alone was wrong in December 2026)",2026-12-08
 d:ch_z7vw05c4qh:iptv-epg-es:epgshare01-es,"doubt: same AMC Living titles, epgshare01-es 2 h apart; no current listing found on the web to tell which is right",2026-12-03
 d:ch_z7vw05c4qh:iptv-epg-es:orangetv-es,"doubt: same programmes, agree once orangetv-es is moved +2h; which is shifted could not be checked",2026-12-04
 d:ch_znj7dw0a0w:iptv-epg-pl:epgshare01-pl,"filler title 'Brak zaplanowanych emisji' registered as no_guide, epgshare01-pl is then chosen",2026-12-04
@@ -101,6 +110,7 @@ e:ch_0n7afyrkek,"doubt: DAZN 2 France schedule not checked, parent is DAZN UK",2
 e:ch_1mb0yx0h0k,"doubt: DAZN 3 France schedule not checked, parent is DAZN UK",2026-12-06
 e:ch_20qc66xhkc,doubt: Trace Gospel South Africa is a separate DStv feed (lyngsat: Trace Gospel South Africa) but no schedule found to compare with Trace Gospel's; tracegospel.tv unreachable,2026-12-07
 e:ch_3t16nyr320,"doubt: Equidia Racing 8 has its own schedule, not checked",2026-12-06
+e:ch_45f1hwh4nx,"doubt: the World Poker Tour France page given answers 404; a French Pluto channel is likely dubbed and scheduled on its own, a simulcast of the US channel is unproven",2026-12-08
 e:ch_4hn6xsbpw2,"doubt: Equidia Racing 5 has its own schedule, not checked",2026-12-06
 e:ch_4z05gwj2cq,"doubt: Equidia Racing Galop has its own schedule, not checked",2026-12-06
 e:ch_4zpx9zeq6k,"doubt: Equidia Racing 2 has its own schedule, not checked",2026-12-06
@@ -110,7 +120,10 @@ e:ch_65n9mgzd8z,"doubt: whether MTV Classic France exists and what it shows; sea
 e:ch_6v38y2qhbb,"own schedule: en.wikipedia France 24 lists a separate English line-up, so France 24 English does not show the parent's French programmes",2026-12-07
 e:ch_81hs9qpeeh,"doubt: en.wikipedia France 24 lists KPVT-LD (2.5, Las Vegas) among US stations carrying France 24 but not in which language (the English line-up is the likely one) nor whether all day",2026-12-07
 e:ch_8rwynss1px,doubt: Trace Gospel has separate African feeds (lyngsat: Trace Gospel English Speaking Africa) but no schedule found to compare with Trace Gospel's; tracegospel.tv unreachable (certificate error),2026-12-07
+e:ch_95rk5qg8jz,"doubt: the website given (fr.trace.tv/trace-urban) now redirects to trace.plus and shows no schedule, so a simulcast of Trace Urban by Trace Urban International HD is unproven",2026-12-08
 e:ch_99k709kap8,doubt: no schedule found for Trace Urban Africa Franco; fr.trace.tv/trace-urban now redirects to trace.plus with no schedule,2026-12-07
+e:ch_9dyjj6v1er,"doubt: a separate RTL II Switzerland satellite feed exists (en.wikipedia RTL II), but no page said whether it differs from RTL Zwei only by Swiss advertising or also by programmes",2026-12-08
+e:ch_a83ztdh5s0,"doubt: Trace Urban Southern Africa may run its own African schedule; fr.trace.tv redirects to trace.plus with no schedule, so a simulcast is unproven",2026-12-08
 e:ch_a9n6aysf3p,doubt: Equidia Live schedule not checked against equidia.fr,2026-12-06
 e:ch_bjpcnwe725,"doubt: WPPT (Philadelphia PBS, sister of WLVT-TV) lists 39EXTRA and WORLD on its subchannels; France 24 is on WLVT 39.3 and PBS stations carry France 24 English (pbs.org, October 2026), not the French parent's line-up; could not confirm what WPPT airs",2026-12-07
 e:ch_dpjzd6h8q9,"doubt: DAZN 3 France HD schedule not checked, parent is DAZN UK",2026-12-06
@@ -123,19 +136,28 @@ e:ch_kxs21x5atw,doubt: a Czech edition of Eurosport 2 (listed with Czech carrier
 e:ch_mekd2xsj5r,doubt: no schedule found for Trace Urban Caribbean and Indian Ocean; fr.trace.tv/trace-urban now redirects to trace.plus with no schedule,2026-12-07
 e:ch_ncjmswjrxs,doubt: Eurosport 1 France HD simulcast not checked on eurosport.fr,2026-12-06
 e:ch_p9zx9r0601,"doubt: Equidia Racing 1 has its own schedule, not checked",2026-12-06
+e:ch_qf6s5cvdw4,"doubt: Pluto TV's Bonanza page (Bonanza 24/7) shows no listings and says nothing of the Canadian channel, so same episodes at the same times is unproven",2026-12-08
+e:ch_qjf7eh4ge2,"doubt: CFJC-TV Kamloops is a Citytv affiliate with its own local newscasts (wikipedia) in Pacific time, so the Toronto schedule likely runs about 3 h later there plus local slots; no schedule page settled it",2026-12-08
 e:ch_qxqaa998z7,"doubt: DAZN France schedule not checked, parent is DAZN UK",2026-12-06
 e:ch_r8pvk5n3ck,"doubt: Eurosport 1 Czechia likely has its own schedule, not checked",2026-12-06
 e:ch_svh4x28y6n,"doubt: the pages opened name nothing that K31CT-D (a US low-power station) carries: rabbitears.info returned an empty result and the search results were about other transmitters; US stations carry France 24 English (pbs.org), not the French parent's line-up, so a guide is not inherited without a page that shows it",2026-12-07
+e:ch_tmy53yybvd,"doubt: CHMI-DT is a Citytv station in Manitoba (Central time, with local programmes); search found no schedule showing it airs the Toronto schedule at the same UTC times",2026-12-08
 e:ch_v0hhfaxtpd,doubt: en.wikipedia Eurosport 2 says an HD version exists with some exclusive programmes in parts of Europe; could not confirm that Eurosport 2 France HD shows the French Eurosport 2's programmes all day,2026-12-07
 e:ch_vs7ssd8w32,"doubt: no page found for Tastemade France's schedule; a French-language edition likely has its own programmes, not the US Andrew Zimmern block",2026-12-07
 e:ch_whhr358dmc,"doubt: Equidia Racing Trot has its own schedule, not checked",2026-12-06
+e:ch_xrezcx7gdz,"doubt: dobbit.be/fr lists French web series (L'artisan, Dr. Matos, Suivez le pro) and no TV schedule; that Dobbit TV FR airs the Dutch channel's programmes at the same times is unproven",2026-12-08
 e:ch_y8h0p38h8b,"doubt: BabyTV France schedule not checked on the web, parent is the UK channel",2026-12-06
 e:ch_yvc1ttzfvy,"doubt: Equidia Racing 3 has its own schedule, not checked",2026-12-06
+e:ch_z48y9515xx,"doubt: Pluto TV's Bar Rescue page shows no listings and says nothing of the Canadian channel, so same episodes at the same times in Canada is unproven",2026-12-08
 e:ch_z6mx0y7450,doubt: Canal+ en clair has its own schedule; not checked against canalplus.com,2026-12-06
 e:ch_zak178hz28,doubt: no page shows MovieSphere FR's schedule or that it simulcasts the US MovieSphere; searches found only the US channel on Samsung TV Plus,2026-12-07
 e:ch_zb685emvst,"own schedule: L'Équipe Live 1 is a digital channel that carries extra live events in parallel with the main L'Équipe channel (alloforfait.fr, themedialeader.fr), not the parent's programmes",2026-12-07
 e:ch_zk825nhmcj,"doubt: no page found for The Pet Collective France or its schedule; only the US channel (fubo, IMDb TV) found",2026-12-07
 e:ch_zm9y5sp6v2,"own schedule: L'Équipe Live Foot is a separate pay football channel for L'Équipe digital subscribers (fr.themedialeader.com), not a simulcast of L'Équipe",2026-12-07
+e:ch_zppgwgqfg6,"doubt: Dobbit TV NL HD is likely the HD of the Dutch channel, but dobbit.be shows no TV schedule, so the simulcast is unproven",2026-12-08
+f:beinsports-fr,"beinsports.com/fr-fr/tv-guide still answers at the same address (the 'Grille TV beIN SPORTS 1, 2' page, schedule rendered by script); the grabber read no channel once, no source file to change",2026-12-08
+f:beinsports-mena,"beinsports.com/en-mena/tv-guide still answers at the same address (TV Guide & Schedules page, schedule rendered by script); the grabber read no channel once",2026-12-08
+f:telecablesat-fr,"doubt: tv-programme.telecablesat.fr answers 403 to curl and cannot be fetched, so a move cannot be checked; a passing grabber failure is likely, it comes back if it keeps failing",2026-12-08
 u:epgshare01-be:13EME.RUE.be,doubt: French channel carried in be; fr edition ch_jjr6pg4pek not proven for this feed,2026-12-05
 u:epgshare01-be:192TV.be,"could not verify it on the web, no candidate",2026-12-05
 u:epgshare01-be:3sat.HD.be,"doubt: foreign channel carried in be, de edition not proven for this feed",2026-12-05
@@ -361,7 +383,12 @@ u:epgshare01-be:National.Geographic.Wild.HD.be,"doubt: French-language feed, can
 u:epgshare01-be:New.Tang.Dynasty.TV.be,"doubt: which NTD edition: titles (Tang Jingyuan's Commentary, Health One Plus One, News Duet) are NTD Chinese-language shows, so NTD TV Europe, China or Asia-Pacific could all fit; ntd.com does not list them",2026-12-07
 u:epgshare01-be:Nickelodeon.HD.be,doubt: two candidate editions,2026-12-04
 u:epgshare01-be:Nickelodeon.be,doubt: Flemish titles suggest Flanders but not proven,2026-12-05
+u:epgshare01-be:PENTHOUSE.REALITY.TV.be,doubt: no page found for a 'Penthouse Reality TV' channel (search for Penthouse channels on Telenet returned Penthouse Gold and Penthouse Passion only),2026-12-08
+u:epgshare01-be:PLAYBOY.TV.be,"doubt: Telenet lists a Playboy TV (adult, channel 800) in Belgium, but which Playboy TV edition (Europe or another) and its country could not be established, and the registry has no Playboy TV",2026-12-08
+u:epgshare01-be:Penthouse.Gold.be,"doubt: Telenet's channel list shows Penthouse Gold (adult, 812), but its country/licence could not be established to report it",2026-12-08
 u:epgshare01-be:Play.be,doubt: several Play channels possible,2026-12-04
+u:epgshare01-be:Playboy.TV.HD.(Blacked.out).be,doubt: a 'blacked out' variant of a Playboy TV feed; which channel and edition it is could not be established (only a Playboy TV on Telenet and Playboy TV Europe on Ziggo were found),2026-12-08
+u:epgshare01-be:QVC.be,"doubt: English titles ('Christmas Gifts with Shark') so not QVC Germany; it could be QVC UK or QVC US, and no page tied the segment to either",2026-12-08
 u:epgshare01-be:RBB.Berlin.Fernsehen.HD.be,"German RBB channel, not BRF TV",2026-12-05
 u:epgshare01-be:RMC.SPORT.1.be,"doubt: RMC Sport 1 is a French channel, the candidate Sport 10 is not it",2026-12-05
 u:epgshare01-be:RTL.Lëtzebuerg.be,RTL Lëtzebuerg is not RTL Plug,2026-12-05
