@@ -97,6 +97,7 @@ d:ch_w5vjjv5yga:xmltvfr:iptv-epg-fr,"doubt: could not read Mezzo's schedule for 
 d:ch_xkzytra6ch:xmltvfr:blue-ch,"doubt: blue-ch is 1 h later than xmltvfr; the tv.blue.ch guide shows no schedule without script and no other page gave Blue Zoom F times for 8 Dec, so which feed is shifted is not proven (a none on Blue Zoom F from data alone was wrong in December 2026)",2026-12-08
 d:ch_xkzytra6ch:xmltvfr:epgshare01-ch,"doubt: epgshare01-ch is 1 h later than xmltvfr; no page gave Blue Zoom F times for 8 Dec (tv.blue.ch renders by script, search found no listing), so which feed is shifted is not proven",2026-12-08
 d:ch_xkzytra6ch:xmltvfr:iptv-epg-ch,"doubt: feeds differ (channel-name-like titles in iptv-epg-ch), not checked on the web",2026-12-03
+d:ch_xskjvnm71s:epgshare01-be:orangetv-es,"both right: filmweb.pl Nautical Channel schedule of 8 Dec 2026 (CET) has H2O Racing 10:00, Sail-Ho 11:00, Wind Masters 12:00, Anchored in Paradise 13:00, 52 Super Series 14:00 = epgshare01-be in UTC; orangetv-es gives Spanish-language programmes (Conexion Surfing, Atando Cabos) listed on nauticalchannel.com's Spanish pages: the Spanish version, not in the registry",2026-12-08
 d:ch_yfn93x680r:epgshare01-es:orangetv-es,"doubt: orangetv ETBBasque mapped by name, Gaur Egun slots agree, others differ; not provable",2026-12-06
 d:ch_yj8xtygdwt:iptv-epg-es:epgshare01-es,"doubt: La 2 schedules differ, both plausible; not checked on the web",2026-12-05
 d:ch_ym78kqt5bb:iptv-epg-es:epgshare01-es,"doubt: Canal Sur Andalucia schedules differ, both plausible; not checked on the web",2026-12-05
@@ -109,8 +110,11 @@ d:ch_znj7dw0a0w:iptv-epg-pl:epgshare01-pl,"filler title 'Brak zaplanowanych emis
 e:ch_0n7afyrkek,"doubt: DAZN 2 France schedule not checked, parent is DAZN UK",2026-12-06
 e:ch_1mb0yx0h0k,"doubt: DAZN 3 France schedule not checked, parent is DAZN UK",2026-12-06
 e:ch_20qc66xhkc,doubt: Trace Gospel South Africa is a separate DStv feed (lyngsat: Trace Gospel South Africa) but no schedule found to compare with Trace Gospel's; tracegospel.tv unreachable,2026-12-07
+e:ch_22aaycz71z,"doubt: Wikipedia shows CJNT-DT Montreal airs its own hour-long CityNews Montreal newscasts in place of Toronto's; whether the rest is Toronto's programmes at the same times (approx) is unproven, citytv.com refused the fetch",2026-12-08
+e:ch_3kznnp92kc,"doubt: Wikipedia shows CKEM-DT Edmonton has its own CityNews Edmonton at 6 and 11 p.m., Mountain time; whether it shows Toronto's programmes at local times (a shift) is unproven, citytv.com refused the fetch",2026-12-08
 e:ch_3t16nyr320,"doubt: Equidia Racing 8 has its own schedule, not checked",2026-12-06
 e:ch_45f1hwh4nx,"doubt: the World Poker Tour France page given answers 404; a French Pluto channel is likely dubbed and scheduled on its own, a simulcast of the US channel is unproven",2026-12-08
+e:ch_480tbbxbfj,"doubt: Wikipedia shows CKVU-DT Vancouver airs its own CityNews Vancouver at 6 and 11 p.m. Pacific time, so it is not Toronto's guide; whether the rest is Toronto's programmes 3 hours later is unproven, citytv.com refused the fetch and tvpassport gave another station",2026-12-08
 e:ch_4hn6xsbpw2,"doubt: Equidia Racing 5 has its own schedule, not checked",2026-12-06
 e:ch_4z05gwj2cq,"doubt: Equidia Racing Galop has its own schedule, not checked",2026-12-06
 e:ch_4zpx9zeq6k,"doubt: Equidia Racing 2 has its own schedule, not checked",2026-12-06
@@ -128,13 +132,17 @@ e:ch_a9n6aysf3p,doubt: Equidia Live schedule not checked against equidia.fr,2026
 e:ch_bjpcnwe725,"doubt: WPPT (Philadelphia PBS, sister of WLVT-TV) lists 39EXTRA and WORLD on its subchannels; France 24 is on WLVT 39.3 and PBS stations carry France 24 English (pbs.org, October 2026), not the French parent's line-up; could not confirm what WPPT airs",2026-12-07
 e:ch_dpjzd6h8q9,"doubt: DAZN 3 France HD schedule not checked, parent is DAZN UK",2026-12-06
 e:ch_ewnrbd5ph0,"doubt: Equidia Racing 4 has its own schedule, not checked",2026-12-06
+e:ch_exasvjpsyg,CKSA-TV (CKSA-DT) Lloydminster closed on 13 May 2025 and the CRTC revoked its licence on 18 July 2025 (Wikipedia): nothing to inherit,2026-12-08
 e:ch_gzycpxx3bq,"doubt: Equidia Racing Mag has its own schedule, not checked",2026-12-06
 e:ch_hxrd5qhv5k,"doubt: en.wikipedia France 24 lists WTBS-LD (26.4, Atlanta) among US stations carrying France 24 but not in which language (the English line-up is the likely one) nor whether all day",2026-12-07
+e:ch_jvfxmmnpag,"doubt: Wikipedia shows CKPG-TV Prince George is a Citytv affiliate with its own CKPG News (about 15 hours a week), Pacific time; whether the rest is Toronto's programmes 3 hours later is unproven, citytv.com refused the fetch",2026-12-08
 e:ch_jvgfe6v5ar,"doubt: en.wikipedia France 24 lists KPJK (60.2, San Francisco) among US stations carrying France 24 but not in which language (the English line-up is the likely one for a US station) nor whether all day; not the French parent's schedule unless proven",2026-12-07
 e:ch_kfx4ahenxj,"own schedule: L'Équipe Live 2 is a digital channel for parallel events (emerging sports) when the main channel is busy (fr.themedialeader.com; arcom.fr L'Equipe Live 2 convention), not a simulcast of L'Équipe",2026-12-07
+e:ch_kgz9vmdftn,"doubt: CKEM-TV is the Edmonton station CKEM, which Wikipedia shows with its own CityNews Edmonton, Mountain time; whether it shows Toronto's programmes at local times (a shift) is unproven, citytv.com refused the fetch",2026-12-08
 e:ch_kxs21x5atw,doubt: a Czech edition of Eurosport 2 (listed with Czech carriers in en.wikipedia Eurosport 2) has local rights and commentary; could not confirm it shows the French Eurosport 2's programmes,2026-12-07
 e:ch_mekd2xsj5r,doubt: no schedule found for Trace Urban Caribbean and Indian Ocean; fr.trace.tv/trace-urban now redirects to trace.plus with no schedule,2026-12-07
 e:ch_ncjmswjrxs,doubt: Eurosport 1 France HD simulcast not checked on eurosport.fr,2026-12-06
+e:ch_p6aykd3zxq,"doubt: Wikipedia shows CKAL-DT Calgary has its own CityNews Calgary at 6 and 11 p.m., Mountain time, two hours behind Toronto; whether it shows Toronto's programmes at local times (a shift) is unproven, citytv.com refused the fetch",2026-12-08
 e:ch_p9zx9r0601,"doubt: Equidia Racing 1 has its own schedule, not checked",2026-12-06
 e:ch_qf6s5cvdw4,"doubt: Pluto TV's Bonanza page (Bonanza 24/7) shows no listings and says nothing of the Canadian channel, so same episodes at the same times is unproven",2026-12-08
 e:ch_qjf7eh4ge2,"doubt: CFJC-TV Kamloops is a Citytv affiliate with its own local newscasts (wikipedia) in Pacific time, so the Toronto schedule likely runs about 3 h later there plus local slots; no schedule page settled it",2026-12-08
@@ -145,6 +153,7 @@ e:ch_tmy53yybvd,"doubt: CHMI-DT is a Citytv station in Manitoba (Central time, w
 e:ch_v0hhfaxtpd,doubt: en.wikipedia Eurosport 2 says an HD version exists with some exclusive programmes in parts of Europe; could not confirm that Eurosport 2 France HD shows the French Eurosport 2's programmes all day,2026-12-07
 e:ch_vs7ssd8w32,"doubt: no page found for Tastemade France's schedule; a French-language edition likely has its own programmes, not the US Andrew Zimmern block",2026-12-07
 e:ch_whhr358dmc,"doubt: Equidia Racing Trot has its own schedule, not checked",2026-12-06
+e:ch_wwpfbmspe4,CKSA-DT Lloydminster closed on 13 May 2025 and the CRTC revoked its licence on 18 July 2025 (Wikipedia): nothing to inherit,2026-12-08
 e:ch_xrezcx7gdz,"doubt: dobbit.be/fr lists French web series (L'artisan, Dr. Matos, Suivez le pro) and no TV schedule; that Dobbit TV FR airs the Dutch channel's programmes at the same times is unproven",2026-12-08
 e:ch_y8h0p38h8b,"doubt: BabyTV France schedule not checked on the web, parent is the UK channel",2026-12-06
 e:ch_yvc1ttzfvy,"doubt: Equidia Racing 3 has its own schedule, not checked",2026-12-06
@@ -155,6 +164,7 @@ e:ch_zb685emvst,"own schedule: L'Équipe Live 1 is a digital channel that carrie
 e:ch_zk825nhmcj,"doubt: no page found for The Pet Collective France or its schedule; only the US channel (fubo, IMDb TV) found",2026-12-07
 e:ch_zm9y5sp6v2,"own schedule: L'Équipe Live Foot is a separate pay football channel for L'Équipe digital subscribers (fr.themedialeader.com), not a simulcast of L'Équipe",2026-12-07
 e:ch_zppgwgqfg6,"doubt: Dobbit TV NL HD is likely the HD of the Dutch channel, but dobbit.be shows no TV schedule, so the simulcast is unproven",2026-12-08
+e:ch_zv0cr6qhb0,"doubt: Wikipedia shows CKVU (Vancouver) airs its own CityNews Vancouver at 6 and 11 p.m. Pacific time, so it is not Toronto's guide; whether the rest is Toronto's programmes 3 hours later is unproven, citytv.com refused the fetch",2026-12-08
 f:beinsports-fr,"beinsports.com/fr-fr/tv-guide still answers at the same address (the 'Grille TV beIN SPORTS 1, 2' page, schedule rendered by script); the grabber read no channel once, no source file to change",2026-12-08
 f:beinsports-mena,"beinsports.com/en-mena/tv-guide still answers at the same address (TV Guide & Schedules page, schedule rendered by script); the grabber read no channel once",2026-12-08
 f:telecablesat-fr,"doubt: tv-programme.telecablesat.fr answers 403 to curl and cannot be fetched, so a move cannot be checked; a passing grabber failure is likely, it comes back if it keeps failing",2026-12-08
@@ -395,6 +405,7 @@ u:epgshare01-be:RTL.Lëtzebuerg.be,RTL Lëtzebuerg is not RTL Plug,2026-12-05
 u:epgshare01-be:RTL.be,"doubt: German RTL programmes, no candidate fits",2026-12-05
 u:epgshare01-be:RTS.DEUX.be,"RTS Deux is a Swiss channel, not Tipik",2026-12-05
 u:epgshare01-be:Radio.Italia.TV.be,Radio Italia TV is not Mediaset Italia,2026-12-05
+u:epgshare01-be:Rai.Scuola.HD.be,"doubt: Rai Scuola closed on 1 Oct 2026 (Wikipedia), replaced by Italiana (ch_fqkawxebms); staseraintv's Rai Scuola page stops on 2 Oct; the feed's shows (Linea Blu, Generazione Bellezza) are Italiana's per dilei.it, but no Italiana schedule of today could be read to compare",2026-12-08
 u:epgshare01-be:Rai.Sport.HD.be,Rai Sport is not Sport 10,2026-12-05
 u:epgshare01-be:SR.Fernsehen.HD.be,doubt: SR is not BRF; not in registry,2026-12-04
 u:epgshare01-be:SWR.Fernsehen.BW.HD.be,"German SWR regional channel, not BRF TV",2026-12-05
@@ -458,6 +469,7 @@ u:epgshare01-fr:RAI.STORIA.fr,doubt: no registry candidate; not checked,2026-12-
 u:epgshare01-fr:RTPI.fr,doubt: no registry candidate; not checked,2026-12-03
 u:epgshare01-fr:RTS.1.fr,doubt: Senegal vs Swiss RTS 1 not checked,2026-12-03
 u:epgshare01-fr:Rai.Italia.fr,doubt: not checked,2026-12-03
+u:epgshare01-fr:Rotana.Cinéma+.FR.fr,"doubt: no page shows a 'Rotana Cinema+ FR'; search results show Rotana Cinema (Egyptian films, distributed in France by THEMA) but not this channel, and the registry has no Rotana Cinema; the candidates (Cine+ Frisson, OCS, Persiana Cinema) are other channels",2026-12-08
 u:epgshare01-fr:SUNU.YEUF.fr,doubt: no registry candidate; not checked,2026-12-03
 u:epgshare01-fr:Super.RTL.fr,doubt: French-language feed of Super RTL; edition not checked,2026-12-03
 u:epgshare01-fr:TEST2.fr,doubt: not checked,2026-12-03
