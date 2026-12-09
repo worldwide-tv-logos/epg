@@ -2,6 +2,9 @@
 
 - the last run on main of a workflow failed (in the last eight days);
 - the guides were last published more than STALE hours ago, or a feed failed (status.json);
+- channels that lost their guide (index.json): programmes every day for LOST_RUN days, then none from a recent day
+  on (Canal+ Sport 1 to 5, 2026-12-07: their feed kept listing them, without programmes); channels of matches only,
+  with days without programmes, are not listed;
 - a pull request of the bot still open after two days, or labelled review:redo for more than a day (redo.sh did not
   manage to do it again), or labelled needs:maintainer (an old label);
 - an issue labelled needs:maintainer (an old label).
@@ -25,6 +28,10 @@ IGNORED = {'pages-build-deployment'}
 USER_AGENT = 'worldwide-tv-epg (+https://github.com/worldwide-tv-logos/epg)'
 STATUS_URL = 'https://cdn.worldwide-tv.dev/epg/status.json'
 STALE = 8               # hours: a pass is due every 6 hours
+INDEX_URL = 'https://cdn.worldwide-tv.dev/epg/index.json'
+LOST_RUN = 4            # days in a row with programmes before the loss
+LOST_SINCE = 3          # days: a loss is listed while its last day with programmes is that recent
+LOST_NAMES = 12         # channels named per country (then a count)
 
 
 def gh(*args: str) -> str:
@@ -35,11 +42,37 @@ def ago(iso: str, now: datetime.datetime) -> float:
     return (now - datetime.datetime.fromisoformat(iso)).total_seconds() / 86400
 
 
+def read_json(url: str):
+    request = urllib.request.Request(url, headers={'User-Agent': USER_AGENT})
+    with urllib.request.urlopen(request, timeout=60) as r:
+        return json.load(r)
+
+
+def lost(index: dict, today: datetime.date) -> list[str]:
+    """One line per country: the channels whose guide stopped (index.json `channels`: country, name, days)."""
+    by_country: dict[str, list[tuple[str, str, str]]] = {}
+    for cid, c in index.get('channels', {}).items():
+        days = set(c.get('days') or ())
+        if not days:
+            continue
+        last = datetime.date.fromisoformat(max(days))
+        if not today - datetime.timedelta(days=LOST_SINCE) <= last < today:
+            continue
+        if all((last - datetime.timedelta(days=i)).isoformat() in days for i in range(LOST_RUN)):
+            by_country.setdefault(c.get('country') or '?', []).append((c.get('name') or cid, cid, last.isoformat()))
+    out = []
+    for cc, chans in sorted(by_country.items(), key=lambda x: (-len(x[1]), x[0])):
+        chans.sort()
+        names = ', '.join(f'{n} (`{i}`, last {d[5:]})' for n, i, d in chans[:LOST_NAMES])
+        more = f' and {len(chans) - LOST_NAMES} more' if len(chans) > LOST_NAMES else ''
+        out.append(f'- **{cc}**: {len(chans)} channel(s) lost their guide (programmes every day, then none): '
+                   f'{names}{more}')
+    return out
+
+
 def stale(now: datetime.datetime) -> list[str]:
     try:
-        request = urllib.request.Request(STATUS_URL, headers={'User-Agent': USER_AGENT})
-        with urllib.request.urlopen(request, timeout=60) as r:
-            status = json.load(r)
+        status = read_json(STATUS_URL)
     except Exception as exc:  # noqa: BLE001
         return [f'- guides: {STATUS_URL} could not be read ({exc})']
     generated = datetime.datetime.fromisoformat(status['generated'].replace('Z', '+00:00'))
@@ -49,6 +82,10 @@ def stale(now: datetime.datetime) -> list[str]:
     failed = [f for f, s in status.get('sources', {}).items() if not s.get('ok')]
     if failed:
         out.append(f'- feeds that failed at the last pass: {", ".join(failed)} (the daily review handles them)')
+    try:
+        out += lost(read_json(INDEX_URL), now.date())
+    except Exception as exc:  # noqa: BLE001
+        out.append(f'- guides: {INDEX_URL} could not be read ({exc})')
     return out
 
 

@@ -36,6 +36,12 @@ Every day `temp/health.md` lists what went wrong; you fix each problem, nobody c
 - **Guides not published for 8 hours**: see why the last passes did not run or failed (`gh run list -w run`,
   `gh run list -w clock`); start one (`gh workflow run run.yml`) and fix the cause as above.
 - **A feed that failed**: the daily review handles it; nothing to do here unless it has failed for days.
+- **Channels without programmes since a recent day** (one line per country): their feed stopped giving them (it
+  dropped them, or gives placeholders such as iptv-epg.org's "No Data", removed by the normalisation). For each
+  channel, look for another feed that has its programmes (`uv run epg find`, the feeds of its country in `sources/`,
+  their guide channels in the last pass): an alias to it, with its proof, on a branch as above. None has it: say so
+  in the comment, with the feeds you looked at (a missing source is added by a maintainer, see
+  docs/adding-a-source.md). A loss is listed three days, then no longer.
 - **A pull request of the bot left open**: see why in its workflow run; close it, or merge it once its checks pass.
 
 Comment on the `health` issue what you did, one line per problem. A problem you could not fix stays listed the next
