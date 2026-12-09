@@ -108,9 +108,12 @@ d:ch_z7vw05c4qh:iptv-epg-es:epgshare01-es,"doubt: same AMC Living titles, epgsha
 d:ch_z7vw05c4qh:iptv-epg-es:orangetv-es,"doubt: same programmes, agree once orangetv-es is moved +2h; which is shifted could not be checked",2026-12-04
 d:ch_znj7dw0a0w:iptv-epg-pl:epgshare01-pl,"filler title 'Brak zaplanowanych emisji' registered as no_guide, epgshare01-pl is then chosen",2026-12-04
 e:ch_0n7afyrkek,"doubt: DAZN 2 France schedule not checked, parent is DAZN UK",2026-12-06
+e:ch_1dq2s91mkr,"doubt: EWTN publishes separate Canada and United States weekly schedules; both start with the same devotions but the pages give no start times and the Canada grid has items (Concert With the Poor...) not seen on the US one, so same or approx is unproven",2026-12-09
 e:ch_1mb0yx0h0k,"doubt: DAZN 3 France schedule not checked, parent is DAZN UK",2026-12-06
+e:ch_1rc4fc75tx,"doubt: Samsung TV Plus Canada lists FilmRise Classic TV (1093) but shows no schedule, filmrise.com lists none; same programmes as the US channel unproven",2026-12-09
 e:ch_20qc66xhkc,doubt: Trace Gospel South Africa is a separate DStv feed (lyngsat: Trace Gospel South Africa) but no schedule found to compare with Trace Gospel's; tracegospel.tv unreachable,2026-12-07
 e:ch_22aaycz71z,"doubt: Wikipedia shows CJNT-DT Montreal airs its own hour-long CityNews Montreal newscasts in place of Toronto's; whether the rest is Toronto's programmes at the same times (approx) is unproven, citytv.com refused the fetch",2026-12-08
+e:ch_2sph0gtm5d,doubt: Pluto TV page names Classic TV: Families (US site) with no schedule; a Pluto TV Canada channel list shows Classic TV channels but not Families; a simulcast of the US schedule in Canada is unproven,2026-12-09
 e:ch_3kznnp92kc,"doubt: Wikipedia shows CKEM-DT Edmonton has its own CityNews Edmonton at 6 and 11 p.m., Mountain time; whether it shows Toronto's programmes at local times (a shift) is unproven, citytv.com refused the fetch",2026-12-08
 e:ch_3t16nyr320,"doubt: Equidia Racing 8 has its own schedule, not checked",2026-12-06
 e:ch_45f1hwh4nx,"doubt: the World Poker Tour France page given answers 404; a French Pluto channel is likely dubbed and scheduled on its own, a simulcast of the US channel is unproven",2026-12-08
@@ -127,6 +130,7 @@ e:ch_8rwynss1px,doubt: Trace Gospel has separate African feeds (lyngsat: Trace G
 e:ch_95rk5qg8jz,"doubt: the website given (fr.trace.tv/trace-urban) now redirects to trace.plus and shows no schedule, so a simulcast of Trace Urban by Trace Urban International HD is unproven",2026-12-08
 e:ch_99k709kap8,doubt: no schedule found for Trace Urban Africa Franco; fr.trace.tv/trace-urban now redirects to trace.plus with no schedule,2026-12-07
 e:ch_9dyjj6v1er,"doubt: a separate RTL II Switzerland satellite feed exists (en.wikipedia RTL II), but no page said whether it differs from RTL Zwei only by Swiss advertising or also by programmes",2026-12-08
+e:ch_a5nhpyxg37,"doubt: Samsung TV Plus Canada lists Filmrise Action (1463) but shows no schedule, filmrise.com lists none; same programmes as the US channel unproven",2026-12-09
 e:ch_a83ztdh5s0,"doubt: Trace Urban Southern Africa may run its own African schedule; fr.trace.tv redirects to trace.plus with no schedule, so a simulcast is unproven",2026-12-08
 e:ch_a9n6aysf3p,doubt: Equidia Live schedule not checked against equidia.fr,2026-12-06
 e:ch_bjpcnwe725,"doubt: WPPT (Philadelphia PBS, sister of WLVT-TV) lists 39EXTRA and WORLD on its subchannels; France 24 is on WLVT 39.3 and PBS stations carry France 24 English (pbs.org, October 2026), not the French parent's line-up; could not confirm what WPPT airs",2026-12-07
@@ -134,6 +138,8 @@ e:ch_dpjzd6h8q9,"doubt: DAZN 3 France HD schedule not checked, parent is DAZN UK
 e:ch_ewnrbd5ph0,"doubt: Equidia Racing 4 has its own schedule, not checked",2026-12-06
 e:ch_exasvjpsyg,CKSA-TV (CKSA-DT) Lloydminster closed on 13 May 2025 and the CRTC revoked its licence on 18 July 2025 (Wikipedia): nothing to inherit,2026-12-08
 e:ch_gzycpxx3bq,"doubt: Equidia Racing Mag has its own schedule, not checked",2026-12-06
+e:ch_h6hjddp1ds,"doubt: no FilmRise Sci-Fi channel on Samsung TV Plus Canada's list, filmrise.com lists no channels or schedules; what the CA edition shows is unproven",2026-12-09
+e:ch_h9wedxh927,doubt: Pluto TV Dynasty page is the US site with no schedule and no Canada mention; Pluto TV Canada lists seen do not name Dynasty; a CA simulcast is unproven,2026-12-09
 e:ch_hxrd5qhv5k,"doubt: en.wikipedia France 24 lists WTBS-LD (26.4, Atlanta) among US stations carrying France 24 but not in which language (the English line-up is the likely one) nor whether all day",2026-12-07
 e:ch_jvfxmmnpag,"doubt: Wikipedia shows CKPG-TV Prince George is a Citytv affiliate with its own CKPG News (about 15 hours a week), Pacific time; whether the rest is Toronto's programmes 3 hours later is unproven, citytv.com refused the fetch",2026-12-08
 e:ch_jvgfe6v5ar,"doubt: en.wikipedia France 24 lists KPJK (60.2, San Francisco) among US stations carrying France 24 but not in which language (the English line-up is the likely one for a US station) nor whether all day; not the French parent's schedule unless proven",2026-12-07
@@ -144,11 +150,15 @@ e:ch_mekd2xsj5r,doubt: no schedule found for Trace Urban Caribbean and Indian Oc
 e:ch_ncjmswjrxs,doubt: Eurosport 1 France HD simulcast not checked on eurosport.fr,2026-12-06
 e:ch_p6aykd3zxq,"doubt: Wikipedia shows CKAL-DT Calgary has its own CityNews Calgary at 6 and 11 p.m., Mountain time, two hours behind Toronto; whether it shows Toronto's programmes at local times (a shift) is unproven, citytv.com refused the fetch",2026-12-08
 e:ch_p9zx9r0601,"doubt: Equidia Racing 1 has its own schedule, not checked",2026-12-06
+e:ch_pwm3xksh6a,doubt: Pluto TV page for Comedy Central CA lists no schedule; mobilesyrup reports Comedy Central channels added to Pluto TV Canada in Oct 2023 but no schedule; same programmes as the US channel unproven,2026-12-09
 e:ch_qf6s5cvdw4,"doubt: Pluto TV's Bonanza page (Bonanza 24/7) shows no listings and says nothing of the Canadian channel, so same episodes at the same times is unproven",2026-12-08
 e:ch_qjf7eh4ge2,"doubt: CFJC-TV Kamloops is a Citytv affiliate with its own local newscasts (wikipedia) in Pacific time, so the Toronto schedule likely runs about 3 h later there plus local slots; no schedule page settled it",2026-12-08
 e:ch_qxqaa998z7,"doubt: DAZN France schedule not checked, parent is DAZN UK",2026-12-06
 e:ch_r8pvk5n3ck,"doubt: Eurosport 1 Czechia likely has its own schedule, not checked",2026-12-06
+e:ch_rc4ghvt7st,"doubt: Samsung TV Plus Canada lists FilmRise: True Crime (1134) but shows no schedule, filmrise.com lists none; same programmes as the US channel unproven",2026-12-09
+e:ch_s2aht7477s,"doubt: Samsung TV Plus Canada lists Filmrise Westerns (1488) but shows no schedule, filmrise.com lists none; same programmes as the US channel unproven",2026-12-09
 e:ch_svh4x28y6n,"doubt: the pages opened name nothing that K31CT-D (a US low-power station) carries: rabbitears.info returned an empty result and the search results were about other transmitters; US stations carry France 24 English (pbs.org), not the French parent's line-up, so a guide is not inherited without a page that shows it",2026-12-07
+e:ch_t44mj0r1jc,"doubt: Samsung TV Plus Canada lists FilmRise Free Movies (1459) but shows no schedule, filmrise.com lists none; same programmes as the US channel unproven",2026-12-09
 e:ch_tmy53yybvd,"doubt: CHMI-DT is a Citytv station in Manitoba (Central time, with local programmes); search found no schedule showing it airs the Toronto schedule at the same UTC times",2026-12-08
 e:ch_v0hhfaxtpd,doubt: en.wikipedia Eurosport 2 says an HD version exists with some exclusive programmes in parts of Europe; could not confirm that Eurosport 2 France HD shows the French Eurosport 2's programmes all day,2026-12-07
 e:ch_vs7ssd8w32,"doubt: no page found for Tastemade France's schedule; a French-language edition likely has its own programmes, not the US Andrew Zimmern block",2026-12-07
@@ -407,10 +417,16 @@ u:epgshare01-be:RTS.DEUX.be,"RTS Deux is a Swiss channel, not Tipik",2026-12-05
 u:epgshare01-be:Radio.Italia.TV.be,Radio Italia TV is not Mediaset Italia,2026-12-05
 u:epgshare01-be:Rai.Scuola.HD.be,"doubt: Rai Scuola closed on 1 Oct 2026 (Wikipedia), replaced by Italiana (ch_fqkawxebms); staseraintv's Rai Scuola page stops on 2 Oct; the feed's shows (Linea Blu, Generazione Bellezza) are Italiana's per dilei.it, but no Italiana schedule of today could be read to compare",2026-12-08
 u:epgshare01-be:Rai.Sport.HD.be,Rai Sport is not Sport 10,2026-12-05
+u:epgshare01-be:SEASONS.+.be,"doubt: programmes (Seasons hebdo, hunting/nature documentaries) are Seasons (fr) per echosdunet, but no page shows a channel named Seasons + or says it is the same channel as Seasons",2026-12-09
 u:epgshare01-be:SR.Fernsehen.HD.be,doubt: SR is not BRF; not in registry,2026-12-04
 u:epgshare01-be:SWR.Fernsehen.BW.HD.be,"German SWR regional channel, not BRF TV",2026-12-05
 u:epgshare01-be:SWR.Fernsehen.RP.HD.be,"German SWR regional channel, not BRF TV",2026-12-05
+u:epgshare01-be:Sky.Mix.HD.be,"doubt: https://www.tvguide.co.uk/channel/sky-mix matches the feed (World's Most Evil Killers 00:00, Road Wars 01:00, The Force: Manchester 02:00), but the name matches both Sky Mix (uk) and Sky Mix (ie) and nothing in the ID tells which edition",2026-12-09
+u:epgshare01-be:Sky.News.HD.be,"doubt: https://www.tvguide.co.uk/channel/sky-news matches the feed (The Wrap with Anna Botting 23:30, Sky News hourly), but the name matches Sky News (uk), Sky News (ie) and Sky News International (uk, the feed usually carried abroad); the page does not say which feed",2026-12-09
+u:epgshare01-be:Sky.News.be,"doubt: https://www.tvguide.co.uk/channel/sky-news matches the feed (The Wrap with Anna Botting 23:30, Sky News hourly), but the name matches Sky News (uk), Sky News (ie) and Sky News International (uk, the feed usually carried abroad); the page does not say which feed",2026-12-09
+u:epgshare01-be:SonLife.Broadcasting.Network.be,"doubt: SonLife = SBN TV, which has many registry channels (SBN TV au, SBN TV International, SBN TV Global, US stations); the search shows SBN International on Astra 19.2E for Europe but no schedule to tell which registry channel this feed is",2026-12-09
 u:epgshare01-be:Super.RTL.be,"Super RTL is a German channel, not Bel RTL",2026-12-05
+u:epgshare01-be:Super.RTL.Österreich.be,"doubt: registry has only RTL Super (de); no page found confirming an Austrian Super RTL edition (de.wikipedia Super RTL article and a search on Austrian ad windows do not mention one), so neither an alias to the German channel nor epg missing is proven",2026-12-09
 u:epgshare01-be:TCM.CINEMA.be,TCM Cinema is not Play More Cinema,2026-12-05
 u:epgshare01-be:TLC.be,"doubt: German-titled programmes, TLC VL edition not proven",2026-12-05
 u:epgshare01-be:TRT.World.HD.be,TRT World is not VOOsport World,2026-12-05
