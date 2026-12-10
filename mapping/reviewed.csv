@@ -67,6 +67,7 @@ d:ch_hy9wwy8k3r:xmltvfr:iptv-epg-ch,"both feeds give only a tagline for the whol
 d:ch_hzt4cw1ft7:xmltvfr:iptv-epg-fr,"doubt: could not read a Canal+ Cinéma(s) schedule for 7 December 2026 (programme-television.org refused; search.ch has Canal+ only); a canal+ calendar puts Ceux qui comptent on 3 November, which does not settle today's grid",2026-12-07
 d:ch_j9rj971wtc:epgshare01-us:iptv-epg-us,"both right: Pluto feed only gives the generic channel title, chosen epgshare01 gives playlist names",2026-12-04
 d:ch_k1vbtntfz2:orangetv-es:epgshare01-es,"no programme on air in the compared hours: futbolenlatv.es lists the next matches on M+ Liga de Campeones 2 from Tue 08/12 14:00 CET (Youth League), so orangetv's 'Próximo partido' filler and epgshare01's empty hours both say the channel is idle; no feed gives another channel's programmes",2026-12-07
+d:ch_k3t8q1h0hm:epgshare01-es:orangetv-es,"doubt: lag of epgshare01-es may be one day only. formulatv AMC Break Thu 10 Dec (05:55 CET ¿Quién da más? Soy Gary, 07:25 Mountain Men Código rojo, 09:55 Empeños en Beverly Hills Traje espacial, 16:00 Trato hecho, 19:20 El liquidador, 23:15 Los más virales) = orangetv-es; epgshare01-es shows on Thursday the Wed 9 Dec schedule of formulatv (Policías en acción, El liquidador, Cazatesoros, ¿Quién da más? Miami, Accidentes en cámara), one day late",2026-12-10
 d:ch_kb0xz5dndm:iptv-epg-us:epgshare01-us,same programme sequence shifted about 3 h (us2 is the other coast feed); both right,2026-12-03
 d:ch_kbkcn61t59:iptv-epg-be:epgshare01-be,"both right: DiscoveryVl is the Flemish edition, DISCOVERY.CHANNEL.be the French-language one",2026-12-05
 d:ch_kkwxqnhycg:iptv-epg-pt:epgshare01-pt,doubt: same MTV programmes 1 h apart; could not check which feed is on time,2026-12-03
@@ -107,6 +108,7 @@ d:ch_z4mmeztteh:iptv-epg-es:epgshare01-es,"doubt: iptv-epg-es shows the filler '
 d:ch_z7vw05c4qh:iptv-epg-es:epgshare01-es,"doubt: same AMC Living titles, epgshare01-es 2 h apart; no current listing found on the web to tell which is right",2026-12-03
 d:ch_z7vw05c4qh:iptv-epg-es:orangetv-es,"doubt: same programmes, agree once orangetv-es is moved +2h; which is shifted could not be checked",2026-12-04
 d:ch_znj7dw0a0w:iptv-epg-pl:epgshare01-pl,"filler title 'Brak zaplanowanych emisji' registered as no_guide, epgshare01-pl is then chosen",2026-12-04
+e:ch_0j9z2p5jgc,doubt: what CFGS-DT shows outside news. https://en.wikipedia.org/wiki/Noovo says CFGS-DT Gatineau is an affiliate owned by RNC Media that produces its own local newscasts; the page does not say whether it carries the rest of the Noovo schedule unchanged,2026-12-10
 e:ch_0n7afyrkek,"doubt: DAZN 2 France schedule not checked, parent is DAZN UK",2026-12-06
 e:ch_1dq2s91mkr,"doubt: EWTN publishes separate Canada and United States weekly schedules; both start with the same devotions but the pages give no start times and the Canada grid has items (Concert With the Poor...) not seen on the US one, so same or approx is unproven",2026-12-09
 e:ch_1mb0yx0h0k,"doubt: DAZN 3 France schedule not checked, parent is DAZN UK",2026-12-06
@@ -129,6 +131,7 @@ e:ch_65n9mgzd8z,"doubt: whether MTV Classic France exists and what it shows; sea
 e:ch_6v38y2qhbb,"own schedule: en.wikipedia France 24 lists a separate English line-up, so France 24 English does not show the parent's French programmes",2026-12-07
 e:ch_7svht1nprp,doubt: pluto.tv MTV Biggest Pop page is the US one with no schedule and no Canadian feed; simulcast not provable,2026-12-09
 e:ch_81hs9qpeeh,"doubt: en.wikipedia France 24 lists KPVT-LD (2.5, Las Vegas) among US stations carrying France 24 but not in which language (the English line-up is the likely one) nor whether all day",2026-12-07
+e:ch_87d103wfrr,"doubt: whether Pluto TV Canada's Mission Impossible runs the US schedule. pluto.tv shows the US channel, dedicated to the 1960s series, with no schedule on the page; no Canadian listing found to compare times",2026-12-10
 e:ch_8rwynss1px,doubt: Trace Gospel has separate African feeds (lyngsat: Trace Gospel English Speaking Africa) but no schedule found to compare with Trace Gospel's; tracegospel.tv unreachable (certificate error),2026-12-07
 e:ch_95rk5qg8jz,"doubt: the website given (fr.trace.tv/trace-urban) now redirects to trace.plus and shows no schedule, so a simulcast of Trace Urban by Trace Urban International HD is unproven",2026-12-08
 e:ch_99k709kap8,doubt: no schedule found for Trace Urban Africa Franco; fr.trace.tv/trace-urban now redirects to trace.plus with no schedule,2026-12-07
@@ -139,6 +142,7 @@ e:ch_a83ztdh5s0,"doubt: Trace Urban Southern Africa may run its own African sche
 e:ch_a9n6aysf3p,doubt: Equidia Live schedule not checked against equidia.fr,2026-12-06
 e:ch_bjpcnwe725,"doubt: WPPT (Philadelphia PBS, sister of WLVT-TV) lists 39EXTRA and WORLD on its subchannels; France 24 is on WLVT 39.3 and PBS stations carry France 24 English (pbs.org, October 2026), not the French parent's line-up; could not confirm what WPPT airs",2026-12-07
 e:ch_dpjzd6h8q9,"doubt: DAZN 3 France HD schedule not checked, parent is DAZN UK",2026-12-06
+e:ch_dz2ab02745,"doubt: pluto.tv shows the US Nick Jr. Pluto TV channel (Bubble Guppies, Blue's Clues) without a schedule on the page; no Canadian listing found to compare times",2026-12-10
 e:ch_ewnrbd5ph0,"doubt: Equidia Racing 4 has its own schedule, not checked",2026-12-06
 e:ch_exasvjpsyg,CKSA-TV (CKSA-DT) Lloydminster closed on 13 May 2025 and the CRTC revoked its licence on 18 July 2025 (Wikipedia): nothing to inherit,2026-12-08
 e:ch_fnf2h0ndhk,"doubt: pluto.tv Happy Days page is the US one, no times and no Canadian feed; simulcast with the US channel not provable",2026-12-09
@@ -155,6 +159,7 @@ e:ch_kgz9vmdftn,"doubt: CKEM-TV is the Edmonton station CKEM, which Wikipedia sh
 e:ch_ksq8vb339w,"doubt: pluto.tv Ink Master page is the US one, no times and no Canadian feed; simulcast with the US channel not provable",2026-12-09
 e:ch_kxs21x5atw,doubt: a Czech edition of Eurosport 2 (listed with Czech carriers in en.wikipedia Eurosport 2) has local rights and commentary; could not confirm it shows the French Eurosport 2's programmes,2026-12-07
 e:ch_mekd2xsj5r,doubt: no schedule found for Trace Urban Caribbean and Indian Ocean; fr.trace.tv/trace-urban now redirects to trace.plus with no schedule,2026-12-07
+e:ch_n7hxx8wncw,"doubt: no Canadian Nicktoons schedule found; search results show Corus closed Nickelodeon Canada on 1 Sep 2025 and programmed its kids channels itself, not as US simulcasts; the Wikipedia page for Canadian Nicktoons gave 404",2026-12-10
 e:ch_ncjmswjrxs,doubt: Eurosport 1 France HD simulcast not checked on eurosport.fr,2026-12-06
 e:ch_p6aykd3zxq,"doubt: Wikipedia shows CKAL-DT Calgary has its own CityNews Calgary at 6 and 11 p.m., Mountain time, two hours behind Toronto; whether it shows Toronto's programmes at local times (a shift) is unproven, citytv.com refused the fetch",2026-12-08
 e:ch_p9zx9r0601,"doubt: Equidia Racing 1 has its own schedule, not checked",2026-12-06
@@ -162,6 +167,7 @@ e:ch_pwm3xksh6a,doubt: Pluto TV page for Comedy Central CA lists no schedule; mo
 e:ch_qf6s5cvdw4,"doubt: Pluto TV's Bonanza page (Bonanza 24/7) shows no listings and says nothing of the Canadian channel, so same episodes at the same times is unproven",2026-12-08
 e:ch_qjf7eh4ge2,"doubt: CFJC-TV Kamloops is a Citytv affiliate with its own local newscasts (wikipedia) in Pacific time, so the Toronto schedule likely runs about 3 h later there plus local slots; no schedule page settled it",2026-12-08
 e:ch_qxqaa998z7,"doubt: DAZN France schedule not checked, parent is DAZN UK",2026-12-06
+e:ch_r1r1ra7rmn,doubt: lionsgatechannels.com MovieSphere page shows no schedule and nothing about Canada; whether MovieSphere CA follows the US schedule could not be compared,2026-12-10
 e:ch_r8pvk5n3ck,"doubt: Eurosport 1 Czechia likely has its own schedule, not checked",2026-12-06
 e:ch_rc4ghvt7st,"doubt: Samsung TV Plus Canada lists FilmRise: True Crime (1134) but shows no schedule, filmrise.com lists none; same programmes as the US channel unproven",2026-12-09
 e:ch_s2aht7477s,"doubt: Samsung TV Plus Canada lists Filmrise Westerns (1488) but shows no schedule, filmrise.com lists none; same programmes as the US channel unproven",2026-12-09
@@ -442,7 +448,13 @@ u:epgshare01-be:TRACE.URBAN.be,"doubt: registry has Trace Urban and several edit
 u:epgshare01-be:TRT.World.HD.be,TRT World is not VOOsport World,2026-12-05
 u:epgshare01-be:Talk.Sport.be,"Talk Sport is a UK radio station, not Sport 10",2026-12-05
 u:epgshare01-be:Tele.5.be,doubt: Tele 5 is not Tele MB or Notele,2026-12-04
+u:epgshare01-be:That’s.Christmas.(Freeview).be,"doubt: which channel. The registry gives 'That's Christmas' as another name of That's 70s (ch_xjr3aerxka), which also has an MCR Freeview edition, but this guide plays 60s music (Your 60s - Best Music Live) before Christmas hits; no listings page for That's Christmas or That's 70s could be opened to compare",2026-12-10
+u:epgshare01-be:Travelxp.Europe.HD.be,"doubt: which registry entry. Same guide as Travelxp.Europe.be; travelxp.com lists Travelxp carriage in Belgium (Digi Belgium, Xiaomi) without naming a European feed; the registry has only Travelxp (in); a Travelxp Europe edition could not be confirmed",2026-12-10
+u:epgshare01-be:Travelxp.Europe.be,"doubt: which registry entry. travelxp.com lists Travelxp carriage in Belgium (Digi Belgium, Xiaomi) without naming a European feed; the registry has only Travelxp (in) and Travelxp Tamil; the name and market of a Travelxp Europe edition could not be confirmed",2026-12-10
+u:epgshare01-be:True.Crime.Xtra.be,"doubt: tvguide.co.uk True Crime Xtra (Freeview 68) lists only from 06:00 (Teleshopping, 09:00 Killers: Caught on Camera) while this guide shows only the night (Judge Judy 23:40 to 02:40, a strand tvguide gives True Crime); the overlap could not be compared",2026-12-10
 u:epgshare01-be:True.Crime.be,doubt: True Crime vs Play Crime not provable,2026-12-05
+u:epgshare01-be:TéléToon.+1.HD.be,"doubt: fr.wikipedia confirms Télétoon+1 (Télétoon+ one hour later; registry ch_hje08k2j3v), but this guide gives the very same times as TéléTOON.+.HD.be (Les sisters 23:30, 23:40, 23:55..., Les mystérieuses cités d'or 00:50), not one hour later; aliasing it to the timeshift would give wrong times, and the timeshift is derived from its parent already",2026-12-10
+u:epgshare01-be:Ulster.TV.be,"doubt: tvguide.co.uk UTV Thu 10 Dec: 01:20 Shop on TV, 03:00 Payback, 03:50 Unwind with ITV, 05:05 For the Love of Dogs, 06:00 Good Morning Britain; this guide: 03:00 Tonight, 03:25 Payback, 04:15 Unwind with ITV, 05:30 Pictionary, 06:00 Good Morning Britain; same strands but other times overnight, may be another ITV region or day",2026-12-10
 u:epgshare01-be:VTM.KIDS.be,"VTM Kids is not VTM 3, 4 or Gold",2026-12-05
 u:epgshare01-be:VTM.Series.be,"doubt: candidate Be Series is another channel, VTM Series not proven",2026-12-05
 u:epgshare01-be:hr-fernsehen.HD.be,doubt: hr is not BRF; not in registry,2026-12-04
@@ -622,6 +634,7 @@ u:xmltvfr:DorcelTVAfrica.af,"doubt: no registry candidate found by epg find, not
 u:xmltvfr:DorcelXXX.fr,"doubt: no registry candidate found by epg find, not verified on the web",2026-12-04
 u:xmltvfr:DriveInMovieChannel.fr,"doubt: not in registry (epg find), not verified on web",2026-12-04
 u:xmltvfr:ElevenProL1.be,"doubt: Belgian Eleven Pro League, only Polish Eleven Sports in registry",2026-12-04
+u:xmltvfr:ElevenProL2.be,"doubt: which edition. lalibre.be confirms the linear channel DAZN Pro League 2 (ex Eleven Pro League 2) on Proximus, Telenet, Orange, without its languages; the registry has DAZN Pro League 2 (ch_p5nd81z1e8), DAZN Pro League 2 FR (be, ch_a5se966g1c) and DAZN Pro League 2 Belgium HD (ch_ds1q271qw9); the guide gives only 'DAZN Pro League' slots, which do not tell the edition",2026-12-10
 u:xmltvfr:ElevenSports1FR.be,"doubt: Belgian Eleven Sports 1, only Polish editions in registry",2026-12-04
 u:xmltvfr:ElevenSports2FR.be,"doubt: Belgian Eleven Sports 2, only Polish editions in registry",2026-12-04
 u:xmltvfr:ElleGirl.fr,"doubt: no registry candidate found by epg find, not verified on the web",2026-12-04

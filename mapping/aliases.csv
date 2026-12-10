@@ -176,7 +176,22 @@ epgshare01-be,TVP.Polonia.be,ch_yr22yhkqhr
 epgshare01-be,TVR.International.be,ch_sas19nkbv7
 epgshare01-be,TVS.be,ch_w1cd8qffhf
 epgshare01-be,Talking.Pictures.TV.be,ch_z84ty2tnh9
+epgshare01-be,Tele5.be,ch_k22wppae97
+epgshare01-be,That’s.TV.be,ch_p34ardtjc1
+epgshare01-be,Tiji.HD.be,ch_206p6eb3vy
+epgshare01-be,Together.be,ch_m0f0pc5hga
+epgshare01-be,Toute.L’Histoire.be,ch_qrkgnyeb66
+epgshare01-be,Trek.HD.be,ch_0eqje7rdd3
+epgshare01-be,Trends.Z.be,ch_adbjt51xas
+epgshare01-be,TéléTOON.+.HD.be,ch_jqxrsafv5p
 epgshare01-be,TéléToon.+1.HD.be,none
+epgshare01-be,U&Dave.be,ch_chspzmcf0p
+epgshare01-be,U&DaveJaVu.be,ch_cyhr9xy02n
+epgshare01-be,U&Drama.be,ch_y30tx63s5k
+epgshare01-be,U&W.be,ch_b0x5a2jc6s
+epgshare01-be,U&Yesterday.HD.be,ch_ng2gdpfbrx
+epgshare01-be,UHD1.by.ASTRA.UHD.be,ch_cqbh1ygt63
+epgshare01-be,USHUAIA.TV.be,ch_9zx78cbf8s
 epgshare01-ca,Vision.TV.HD.ca2,ch_xrgba6k3bg
 epgshare01-ch,Grand.Genève.TV.ch,ch_6d5jpd75vt
 epgshare01-ch,RAI.Italia.ch,ch_m0c4jqqk2p
@@ -244,6 +259,7 @@ epgshare01-pl,HOME.4K.pl,none
 epgshare01-pl,wPolsce.pl.HD.pl,ch_78sxseaw0q
 epgshare01-pt,Canção.Nova.pt,ch_1raa5sts8v
 epgshare01-pt,MCM.Pop.pt,ch_jcxa9b2wkb
+epgshare01-pt,Star.Channel.HD.pt,none
 epgshare01-us,Antena.3.Internacional.us2,ch_6ax10561jz
 epgshare01-us,Atrescine.us2,ch_mjnnag9weh
 epgshare01-us,RETRO.us2,none
@@ -929,6 +945,7 @@ iptv-epg-pt,SPORTTV6.pt,ch_vjvy64xsc6
 iptv-epg-pt,SPORTTV7.pt,ch_9f0ka8rng5
 iptv-epg-pt,SyFy.pt,ch_ancqvbda7e
 iptv-epg-py,latele.py,ch_efaah45qyd
+iptv-epg-uk,NOW70s.uk,none
 iptv-epg-us,00sReplay.pluto,ch_q21kde1v0e
 iptv-epg-us,80sRewind.pluto,ch_5raae3mj1p
 iptv-epg-us,90sKidsTV2.pluto,ch_y0ny280vs2
@@ -1425,6 +1442,7 @@ xmltvfr,RSI1.ch,ch_cvw9tx14b4
 xmltvfr,RSI2.ch,ch_0s4gans7pd
 xmltvfr,RTL9.fr,ch_d4hn2qsvpz
 xmltvfr,RTS.sn,ch_x0140g7nbe
+xmltvfr,RealMadridTV.es,none
 xmltvfr,ScienceEtVieTV.fr,ch_jfa3rh3p3r
 xmltvfr,StingrayClassica.fr,none
 xmltvfr,StingrayDjazz.fr,none
