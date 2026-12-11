@@ -129,6 +129,7 @@ e:ch_59xsnan1mv,doubt: tv.lovenature.com has no schedule and no mention of a Cze
 e:ch_5fe2h5795s,"doubt: Equidia Racing 6 has its own schedule, not checked",2026-12-06
 e:ch_65n9mgzd8z,"doubt: whether MTV Classic France exists and what it shows; searches found only MTV Classic as a US channel and the closure of MTV's music channels in France on 31 Dec 2025, no French MTV Classic schedule",2026-12-07
 e:ch_6v38y2qhbb,"own schedule: en.wikipedia France 24 lists a separate English line-up, so France 24 English does not show the parent's French programmes",2026-12-07
+e:ch_70tbemsf3m,"doubt: Rawhide CA is a single-series channel like its US parent (all Rawhide episodes), but the pluto.tv pages show only the US edition and no guide, so the episode order/times in Canada are not shown",2026-12-11
 e:ch_7svht1nprp,doubt: pluto.tv MTV Biggest Pop page is the US one with no schedule and no Canadian feed; simulcast not provable,2026-12-09
 e:ch_81hs9qpeeh,"doubt: en.wikipedia France 24 lists KPVT-LD (2.5, Las Vegas) among US stations carrying France 24 but not in which language (the English line-up is the likely one) nor whether all day",2026-12-07
 e:ch_87d103wfrr,"doubt: whether Pluto TV Canada's Mission Impossible runs the US schedule. pluto.tv shows the US channel, dedicated to the 1960s series, with no schedule on the page; no Canadian listing found to compare times",2026-12-10
@@ -153,6 +154,7 @@ e:ch_gzycpxx3bq,"doubt: Equidia Racing Mag has its own schedule, not checked",20
 e:ch_h6hjddp1ds,"doubt: no FilmRise Sci-Fi channel on Samsung TV Plus Canada's list, filmrise.com lists no channels or schedules; what the CA edition shows is unproven",2026-12-09
 e:ch_h9a2c74v3t,doubt: whether Pluto TV Anime CA runs the US schedule; the Pluto page opened is the US edition and does not show Kyo Kara Maoh!,2026-12-10
 e:ch_h9wedxh927,doubt: Pluto TV Dynasty page is the US site with no schedule and no Canada mention; Pluto TV Canada lists seen do not name Dynasty; a CA simulcast is unproven,2026-12-09
+e:ch_ht3nzvevz1,"doubt: pluto.tv channel pages show only the US edition and no guide; Pluto TV Canada programmes its own line-up (Corus), whether Sci-Fi CA simulcasts the US channel is not shown",2026-12-11
 e:ch_hxrd5qhv5k,"doubt: en.wikipedia France 24 lists WTBS-LD (26.4, Atlanta) among US stations carrying France 24 but not in which language (the English line-up is the likely one) nor whether all day",2026-12-07
 e:ch_jvfxmmnpag,"doubt: Wikipedia shows CKPG-TV Prince George is a Citytv affiliate with its own CKPG News (about 15 hours a week), Pacific time; whether the rest is Toronto's programmes 3 hours later is unproven, citytv.com refused the fetch",2026-12-08
 e:ch_jvgfe6v5ar,"doubt: en.wikipedia France 24 lists KPJK (60.2, San Francisco) among US stations carrying France 24 but not in which language (the English line-up is the likely one for a US station) nor whether all day; not the French parent's schedule unless proven",2026-12-07
@@ -166,11 +168,14 @@ e:ch_n7hxx8wncw,"doubt: no Canadian Nicktoons schedule found; search results sho
 e:ch_ncjmswjrxs,doubt: Eurosport 1 France HD simulcast not checked on eurosport.fr,2026-12-06
 e:ch_npqc6z9cgb,doubt: whether Pluto TV Crime Drama CA runs the US schedule; the Pluto page opened is the US edition with no schedule,2026-12-10
 e:ch_p6aykd3zxq,"doubt: Wikipedia shows CKAL-DT Calgary has its own CityNews Calgary at 6 and 11 p.m., Mountain time, two hours behind Toronto; whether it shows Toronto's programmes at local times (a shift) is unproven, citytv.com refused the fetch",2026-12-08
+e:ch_p7yfgx51bf,Wikipedia shows KKPM-CD airs theDove TV (Christian) and is not a Telelatino (TLN Canada) station: its guide is not the parent's; the registry edition looks wrong,2026-12-11
 e:ch_p9zx9r0601,"doubt: Equidia Racing 1 has its own schedule, not checked",2026-12-06
 e:ch_pga7zgkfq3,doubt: whether Pluto TV Cars CA runs the US schedule; the Pluto page opened is the US edition without Operation Repo or a Canadian schedule,2026-12-10
 e:ch_pwm3xksh6a,doubt: Pluto TV page for Comedy Central CA lists no schedule; mobilesyrup reports Comedy Central channels added to Pluto TV Canada in Oct 2023 but no schedule; same programmes as the US channel unproven,2026-12-09
+e:ch_q7rafc03sf,"Wikipedia shows KQSL carries Total Living Network (TLN West, US religious network) and Daystar with local slots, not Telelatino (TLN of Canada, the parent here): its guide is not the parent's; the registry edition looks wrong",2026-12-11
 e:ch_qf6s5cvdw4,"doubt: Pluto TV's Bonanza page (Bonanza 24/7) shows no listings and says nothing of the Canadian channel, so same episodes at the same times is unproven",2026-12-08
 e:ch_qjf7eh4ge2,"doubt: CFJC-TV Kamloops is a Citytv affiliate with its own local newscasts (wikipedia) in Pacific time, so the Toronto schedule likely runs about 3 h later there plus local slots; no schedule page settled it",2026-12-08
+e:ch_qr05edk173,"doubt: Pluto TV Canada's Westerns launched (paramount.com/cordcuttersnews, Dec 2023) with series such as The Rifleman, Cisco Kid, Hopalong Cassidy, while the US parent now shows films (Legends of the Fall, Dances With Wolves): likely its own schedule; no Canadian guide could be read",2026-12-11
 e:ch_qxqaa998z7,"doubt: DAZN France schedule not checked, parent is DAZN UK",2026-12-06
 e:ch_r1r1ra7rmn,doubt: lionsgatechannels.com MovieSphere page shows no schedule and nothing about Canada; whether MovieSphere CA follows the US schedule could not be compared,2026-12-10
 e:ch_r8pvk5n3ck,"doubt: Eurosport 1 Czechia likely has its own schedule, not checked",2026-12-06
@@ -180,6 +185,7 @@ e:ch_svh4x28y6n,"doubt: the pages opened name nothing that K31CT-D (a US low-pow
 e:ch_t44mj0r1jc,"doubt: Samsung TV Plus Canada lists FilmRise Free Movies (1459) but shows no schedule, filmrise.com lists none; same programmes as the US channel unproven",2026-12-09
 e:ch_t8p8jjg2jx,doubt: mtv.com MTV Classic schedule page (redirect of the website) shows no listings and nothing about Canada; MTV Classic CA's schedule could not be compared,2026-12-09
 e:ch_tmy53yybvd,"doubt: CHMI-DT is a Citytv station in Manitoba (Central time, with local programmes); search found no schedule showing it airs the Toronto schedule at the same UTC times",2026-12-08
+e:ch_tpg29j9j3k,"doubt: pluto.tv channel page shows only the US edition and no programme guide; Pluto TV Canada (Corus) programmes its own line-up, whether Reality CA simulcasts the US channel is not shown",2026-12-11
 e:ch_v0hhfaxtpd,doubt: en.wikipedia Eurosport 2 says an HD version exists with some exclusive programmes in parts of Europe; could not confirm that Eurosport 2 France HD shows the French Eurosport 2's programmes all day,2026-12-07
 e:ch_vs7ssd8w32,"doubt: no page found for Tastemade France's schedule; a French-language edition likely has its own programmes, not the US Andrew Zimmern block",2026-12-07
 e:ch_whhr358dmc,"doubt: Equidia Racing Trot has its own schedule, not checked",2026-12-06
@@ -191,11 +197,13 @@ e:ch_z48y9515xx,"doubt: Pluto TV's Bar Rescue page shows no listings and says no
 e:ch_z6mx0y7450,doubt: Canal+ en clair has its own schedule; not checked against canalplus.com,2026-12-06
 e:ch_zak178hz28,doubt: no page shows MovieSphere FR's schedule or that it simulcasts the US MovieSphere; searches found only the US channel on Samsung TV Plus,2026-12-07
 e:ch_zb685emvst,"own schedule: L'Équipe Live 1 is a digital channel that carries extra live events in parallel with the main L'Équipe channel (alloforfait.fr, themedialeader.fr), not the parent's programmes",2026-12-07
+e:ch_zgd2dxcgjt,"Wikipedia (CHLF-TV) shows CHLF-TV was the callsign of TFO's over-the-air relays, all shut down by December 2012: no current channel to give TFO's guide; the registry should mark it closed",2026-12-11
 e:ch_zk825nhmcj,"doubt: no page found for The Pet Collective France or its schedule; only the US channel (fubo, IMDb TV) found",2026-12-07
 e:ch_zm9y5sp6v2,"own schedule: L'Équipe Live Foot is a separate pay football channel for L'Équipe digital subscribers (fr.themedialeader.com), not a simulcast of L'Équipe",2026-12-07
 e:ch_zppgwgqfg6,"doubt: Dobbit TV NL HD is likely the HD of the Dutch channel, but dobbit.be shows no TV schedule, so the simulcast is unproven",2026-12-08
 e:ch_zv0cr6qhb0,"doubt: Wikipedia shows CKVU (Vancouver) airs its own CityNews Vancouver at 6 and 11 p.m. Pacific time, so it is not Toronto's guide; whether the rest is Toronto's programmes 3 hours later is unproven, citytv.com refused the fetch",2026-12-08
 e:ch_zxf4q3t4vq,doubt: whether Perry Mason CA runs the US schedule at the same times; the Pluto page opened is the US edition with no schedule,2026-12-10
+e:ch_zzsvq1c910,"doubt: Pluto TV Canada's crime line-up has Canadian channels and series (Crime Files with Exhibit A, 72 Hours: True Crime per cordcuttersnews); whether True Crime CA simulcasts the US channel is not shown on the pages",2026-12-11
 f:beinsports-fr,"beinsports.com/fr-fr/tv-guide still answers at the same address (the 'Grille TV beIN SPORTS 1, 2' page, schedule rendered by script); the grabber read no channel once, no source file to change",2026-12-08
 f:beinsports-mena,"beinsports.com/en-mena/tv-guide still answers at the same address (TV Guide & Schedules page, schedule rendered by script); the grabber read no channel once",2026-12-08
 f:telecablesat-fr,"doubt: tv-programme.telecablesat.fr answers 403 to curl and cannot be fetched, so a move cannot be checked; a passing grabber failure is likely, it comes back if it keeps failing",2026-12-08
@@ -535,12 +543,18 @@ u:epgshare01-fr:Vox.Africa.fr,doubt: Vox Africa only a uk channel in registry; e
 u:epgshare01-fr:franceinfo:.fr,"doubt: deliberate none in aliases.csv for epgshare01-fr main channels, covered by iptv-epg-fr alias; IDs of this name differ by 1 h, not checkable on the web",2026-12-03
 u:epgshare01-fr:france·tv.slash.fr,doubt: no registry candidate; not checked,2026-12-03
 u:epgshare01-fr:i24.News.Anglais.fr,doubt: several i24NEWS English editions,2026-12-03
+u:iptv-epg-be:C8.be,"doubt: C8 closed on 28 February 2025 (ozap.com, cbnews.fr); this guide gives CStar-like music slots (Top CStar, Top clip), but no CStar schedule could be read to prove it is CStar's guide",2026-12-11
+u:iptv-epg-be:Cartoonito.be,"doubt: tvgids.nl shows the Dutch-language Cartoonito airs 'Grizzy en de lemmingen' as in this guide, but the registry has no Benelux/Dutch edition and the pages did not say which Cartoonito feed it belongs to",2026-12-11
 u:iptv-epg-be:DAZN1FR.be,doubt: DAZN 1 FR vs DAZN Pro League 1 FR not proven,2026-12-05
+u:iptv-epg-be:DAZN1NL.be,"doubt: DAZN Belgium has a Dutch-language DAZN 1 (NL) channel (dazn.com nl-BE via search); the registry has DAZN 1 Belgium and DAZN 1 Netherlands without language, and the Telenet page lists no linear channels to tell which one this is",2026-12-11
 u:iptv-epg-be:DAZN2FR.be,doubt: DAZN 2 FR vs DAZN Pro League 2 FR not proven,2026-12-05
+u:iptv-epg-be:DAZN2NL.be,"doubt: Belgian Dutch-language DAZN 2; the registry has only DAZN 2 Belgium HD and DAZN 2 Netherlands, and the Telenet page lists no linear channels to tell which one this is",2026-12-11
 u:iptv-epg-be:DAZNProLeague1NL.be,"doubt: Dutch-language feed vs FR-named registry channel, edition not provable",2026-12-05
 u:iptv-epg-be:DiscoveryFR.be,doubt: Discovery Channel vs Discovery Science not provable,2026-12-05
 u:iptv-epg-be:DisneyJunior.be,Disney Junior is neither Ketnet Junior nor Disney VL,2026-12-05
 u:iptv-epg-be:EurosportFR.be,"doubt: French-language feed, candidates are VL editions",2026-12-04
+u:iptv-epg-be:Horse&Country.be,"doubt: Dutch titles (Paardensport Hoogtepunten); Ziggo shows a Horse & Country TV in the Netherlands mixing UK shows with programmes made for Dutch viewers, but the pages did not say whether it is a separate edition of the UK channel (ch_ney7x055jd) or the same feed",2026-12-11
+u:iptv-epg-be:Hustler.be,"Wikipedia shows Hustler TV (Europe) is a hardcore pornographic pay-TV service; the registry has no adult pay channels (find gives nothing for Hustler, Playboy, Private, Brazzers, Dorcel), so it is not reported as missing",2026-12-11
 u:iptv-epg-be:NatGeo.be,Nat Geo is not Nat Geo Wild VL,2026-12-05
 u:iptv-epg-be:NatGeoFR.be,Nat Geo is not Nat Geo Wild VL,2026-12-05
 u:iptv-epg-be:Nickelodeon.be,doubt: Flemish titles suggest Flanders but not proven,2026-12-05
