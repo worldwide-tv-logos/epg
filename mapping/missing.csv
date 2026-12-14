@@ -1,4 +1,5 @@
 feed,guide_id,name,country,website,date,parent,timeshift
+epgshare01-ch,ABC.News.ch,ABC News Albania,al,https://abcnews.al/,2026-12-14,,
 epgshare01-be,Nitro.Austria.be,Nitro Austria,at,,2026-12-07,ch_907j7a4d99,
 epgshare01-be,Man-X.be,Man-X,be,https://www.man-x.tv,2026-12-07,,
 xmltvfr,Canal3Benin.af,Canal 3 Bénin,bj,,2026-12-03,,
@@ -6,6 +7,7 @@ epgshare01-ch,blue.Sport.F.ch,blue Sport F,ch,https://www.blueplus.ch/,2026-12-1
 epgshare01-be,One.Terra.be,One Terra,de,https://www.netzwelt.de/tv-sender/one-terra.html,2026-12-08,,
 epgshare01-be,Serien+.be,Serien+,de,,2026-12-09,,
 epgshare01-be,WDR.Köln.HD.be,WDR Fernsehen Köln,de,,2026-12-10,ch_42qz49p2wr,
+epgshare01-ch,Al.Masriya.ch,Al Masriya,eg,https://www.lyngsat.com/tvchannels/eg/Al-Masriyah.html,2026-12-14,,
 epgshare01-fr,Auto.Plus.TV.fr,Auto Plus TV,fr,,2026-12-03,,
 epgshare01-fr,Les.Marseillais.24/24.fr,Les Marseillais 24/24,fr,,2026-12-10,,
 iptv-epg-fr,LesMarseillais24_24.fr,Les Marseillais 24/24,fr,,2026-12-10,,
@@ -18,6 +20,7 @@ epgshare01-be,Teleradio.Padre.Pio.be,Teleradio Padre Pio,it,https://www.padrepio
 epgshare01-be,ONS.be,ONS,nl,https://en.wikipedia.org/wiki/ONS_(TV_channel),2026-12-08,,
 iptv-epg-be,X-MO.be,X-MO,nl,https://en.wikipedia.org/wiki/XMO,2026-12-12,,
 epgshare01-fr,Asharq.News.fr,Asharq News,sa,https://asharq.com,2026-12-08,,
+epgshare01-ch,ATV.Avrupa.ch,ATV Avrupa,tr,https://lyngsat.com/tvchannels/tr/ATV-Avrupa.html,2026-12-14,ch_5y79gbbsth,
 epgshare01-ch,5SELECT.ch,5Drama,uk,https://www.advanced-television.com/2026/09/24/5-launching-5drama-channel/,2026-12-14,,
 epgshare01-be,Legend.Xtra.+1.be,Legend Xtra +1,uk,,2026-12-07,ch_qgxwke09dp,1
 epgshare01-be,More4.+1.be,More4 +1,uk,,2026-12-07,ch_nf9h51kwy2,1
@@ -30,3 +33,4 @@ epgshare01-be,U&W+1.be,U&W +1,uk,https://www.tvguide.co.uk/channel/u-and-w-plus-
 epgshare01-be,U&Yesterday+1.be,U&Yesterday +1,uk,https://www.tvguide.co.uk/channel/u-and-yesterday-plus-1,2026-12-10,ch_ng2gdpfbrx,1
 epgshare01-be,VividTV.be,Vivid TV,uk,https://en.wikipedia.org/wiki/Vivid_TV_(Europe),2026-12-10,,
 iptv-epg-be,PenthousePassion.be,Penthouse Passion,us,https://www.lyngsat.com/tvchannels/us/Penthouse-Passion.html,2026-12-12,,
+epgshare01-ch,Arta.News.ch,Arta News,xk,,2026-12-14,,
