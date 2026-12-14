@@ -38,6 +38,7 @@ d:ch_6hb8v40vee:orangetv-es:epgshare01-es,"doubt: the two feeds give different f
 d:ch_6n18v177qp:iptv-epg-us:epgshare01-us,"doubt: feeds agree for 8 hours then diverge, could not check the schedule",2026-12-05
 d:ch_773a0ffxda:iptv-epg-us:orangetv-es,regional edition: orangetv-es carries the Spanish Tennis Channel with padel; chosen us feed shows tennis,2026-12-04
 d:ch_7abn94vfee:epgshare01-es:orangetv-es,"doubt: DMAX schedules differ (episode level vs series level), both plausible; not checked on the web",2026-12-05
+d:ch_7hh42gnt7z:epgshare01-be:epgshare01-de,"doubt: tvmovie.de QVC 14 Dec matches epgshare01-de (Designer Fashion Sale 16:00, Schiffhauer 17:00, FASHION LOVE 18:00, SBC 00:00 local), but its repeating sale pattern may be a placeholder, while epgshare01-be's Beauty Night (a weekly Monday 20:00 QVC show) and 'Wow: 30 Jahre QVC' look like the real schedule; qvc.de refused, so which is right could not be settled",2026-12-14
 d:ch_7m40a3d93c:iptv-epg-es:epgshare01-es,"doubt: both feeds mapped by iptv-org ID, same series in both but different slots; not provable",2026-12-06
 d:ch_835dfmzn0c:iptv-epg-de:orangetv-es,"regional edition: orangetv-es is a Spanish-language feed, the chosen German feed fits the German channel",2026-12-04
 d:ch_8zn10xgcx8:epgshare01-us:iptv-epg-us,"epgshare01 gives Kartoon Channel's own shows, iptv-epg-us is the Pluto TV lineup of the same channel; both right",2026-12-03
@@ -67,6 +68,7 @@ d:ch_h0537re3n6:epgshare01-es:iptv-epg-es,"doubt: the pages opened give no dated
 d:ch_hc70ktqxmx:iptv-epg-es:epgshare01-es,"doubt: Warner TV schedules differ, both plausible; not checked on the web",2026-12-05
 d:ch_hmefgsnghq:epgshare01-es:orangetv-es,doubt: Sol Musica schedules differ (programme blocks vs clip titles); not checked on the web,2026-12-05
 d:ch_hmefgsnghq:orangetv-es:epgshare01-es,"doubt: epgshare01-es is generic videoclips filler, orangetv-es detailed; no whole-hour shift, could not verify",2026-12-04
+d:ch_hp47vryxn8:blue-ch:iptv-epg-it,"chosen feed blue-ch is right: comingsoon.it Rai Sport 14 Dec shows Ciclocross Glasgow donne 16:00 / uomini 17:30, Bordocampo 19:30, Serie C Latina-Livorno 20:45 CET as in blue-ch; iptv-epg-it shows that day's morning (Combinata Nordica, Domenica Sportiva, Basket A1, Snowboard, Sci di fondo) a day later, a lag that may be transient, so no none set",2026-12-14
 d:ch_hy9wwy8k3r:xmltvfr:blue-ch,"both feeds give only a tagline for the whole day, no real programmes to compare",2026-12-03
 d:ch_hy9wwy8k3r:xmltvfr:epgshare01-ch,"both feeds give only a tagline for the whole day, no real programmes to compare",2026-12-03
 d:ch_hy9wwy8k3r:xmltvfr:iptv-epg-ch,"both feeds give only a tagline for the whole day (De / Fr vs TB2 - Der zweisprachige Sender), no real programmes to compare",2026-12-03
@@ -119,6 +121,7 @@ d:ch_z7vw05c4qh:iptv-epg-es:orangetv-es,"doubt: same programmes, agree once oran
 d:ch_znj7dw0a0w:iptv-epg-pl:epgshare01-pl,"filler title 'Brak zaplanowanych emisji' registered as no_guide, epgshare01-pl is then chosen",2026-12-04
 e:ch_0j9z2p5jgc,doubt: what CFGS-DT shows outside news. https://en.wikipedia.org/wiki/Noovo says CFGS-DT Gatineau is an affiliate owned by RNC Media that produces its own local newscasts; the page does not say whether it carries the rest of the Noovo schedule unchanged,2026-12-10
 e:ch_0n7afyrkek,"doubt: DAZN 2 France schedule not checked, parent is DAZN UK",2026-12-06
+e:ch_10r66m4zv7,doubt: the fuel.tv guide pages (America/Los Angeles timezone) need a FUEL TV+ membership and fuel.tv refused the request; a simulcast of the US feed with FUEL TV at the same times is unproven,2026-12-14
 e:ch_1dq2s91mkr,"doubt: EWTN publishes separate Canada and United States weekly schedules; both start with the same devotions but the pages give no start times and the Canada grid has items (Concert With the Poor...) not seen on the US one, so same or approx is unproven",2026-12-09
 e:ch_1f643fbxxx,"own schedule: jechange.fr says Ligue 1+ event channels (321-329) carry the other matches played at the same time as the main channel's headline match, active on match nights; not a simulcast of Ligue 1+, so no inherited guide",2026-12-14
 e:ch_1mb0yx0h0k,"doubt: DAZN 3 France schedule not checked, parent is DAZN UK",2026-12-06
@@ -129,6 +132,7 @@ e:ch_22aaycz71z,"doubt: Wikipedia shows CJNT-DT Montreal airs its own hour-long 
 e:ch_28pnnfsqzb,CKRN-TV Rouyn-Noranda closed on 25 March 2018 per Wikipedia (CKRN-DT); nothing to inherit; the parent's guide is not Radio-Canada's (OMNI/ICI programmes),2026-12-12
 e:ch_2sph0gtm5d,doubt: Pluto TV page names Classic TV: Families (US site) with no schedule; a Pluto TV Canada channel list shows Classic TV channels but not Families; a simulcast of the US schedule in Canada is unproven,2026-12-09
 e:ch_39jnn1b0jt,"doubt: pluto.tv Yo! MTV page shows a hip-hop video channel with no schedule and no mention of a Canadian version; the parent's guide is only hourly 'Yo! MTV' blocks, so no simulcast is shown",2026-12-13
+e:ch_3c4qqv4r21,doubt: the World Poker Tour channel page is gone (404); the Spain edition's schedule could not be compared with the US channel,2026-12-14
 e:ch_3kjddfnnhy,doubt: the Pluto TV page for The New Detectives returns 404; no CA schedule found to compare with the US channel.,2026-12-13
 e:ch_3kznnp92kc,"doubt: Wikipedia shows CKEM-DT Edmonton has its own CityNews Edmonton at 6 and 11 p.m., Mountain time; whether it shows Toronto's programmes at local times (a shift) is unproven, citytv.com refused the fetch",2026-12-08
 e:ch_3t16nyr320,"doubt: Equidia Racing 8 has its own schedule, not checked",2026-12-06
@@ -141,12 +145,14 @@ e:ch_4wkxwn148x,doubt: lovetvchannels.com lists a Neutral Spanish version of Lov
 e:ch_4z05gwj2cq,"doubt: Equidia Racing Galop has its own schedule, not checked",2026-12-06
 e:ch_4zpx9zeq6k,"doubt: Equidia Racing 2 has its own schedule, not checked",2026-12-06
 e:ch_56jpgfbpny,"doubt: Equidia Racing 7 has its own schedule, not checked",2026-12-06
+e:ch_58w9460x49,"doubt: ccma.cat refused (403); TV3CAT Originals is likely its own selection, not TV3CAT's live schedule, but nothing could be checked",2026-12-14
 e:ch_59xsnan1mv,doubt: tv.lovenature.com has no schedule and no mention of a Czech edition; what Love Nature Czechia airs (and in which time zone) cannot be checked,2026-12-09
 e:ch_5fe2h5795s,"doubt: Equidia Racing 6 has its own schedule, not checked",2026-12-06
 e:ch_5g09fm1543,doubt: the Pluto TV Canada page for The Price Is Right describes the channel but shows no schedule times; same-time simulcast with the US channel not proven.,2026-12-13
 e:ch_65n9mgzd8z,"doubt: whether MTV Classic France exists and what it shows; searches found only MTV Classic as a US channel and the closure of MTV's music channels in France on 31 Dec 2025, no French MTV Classic schedule",2026-12-07
 e:ch_68046y6r3g,"doubt: filmrise.com shows no Sci-Fi channel, no Spanish version and no schedule, so a simulcast of the US channel is unproven",2026-12-14
 e:ch_697jjvsj1r,"doubt: no page found that describes 'Esport3 Originals' (3Cat lists only Esport3), so its schedule could not be compared with Esport3",2026-12-13
+e:ch_6tmtphj8pd,"doubt: Wikipedia shows FUEL TV Australia as a separate 7plus/7mate channel with its own blocks, and fuel.tv refused the request; a simulcast with FUEL TV is unproven",2026-12-14
 e:ch_6v38y2qhbb,"own schedule: en.wikipedia France 24 lists a separate English line-up, so France 24 English does not show the parent's French programmes",2026-12-07
 e:ch_70tbemsf3m,"doubt: Rawhide CA is a single-series channel like its US parent (all Rawhide episodes), but the pluto.tv pages show only the US edition and no guide, so the episode order/times in Canada are not shown",2026-12-11
 e:ch_7svht1nprp,doubt: pluto.tv MTV Biggest Pop page is the US one with no schedule and no Canadian feed; simulcast not provable,2026-12-09
@@ -169,6 +175,9 @@ e:ch_abhq6bhazp,doubt: the Pluto TV page for Totally Turtles returns 404; no CA 
 e:ch_apw8ea82fq,"CFHD-DT Montreal is not a Radio-Canada station: Wikipedia says it is ICI Television (International Channel/Canal International), an independent multicultural station with a secondary Omni affiliation; the registry's edition link is wrong, nothing to inherit from Radio-Canada",2026-12-12
 e:ch_b4f8p1xyqf,"doubt: yestv.com has a separate schedule per station (Ontario CITS, Calgary CKCS, Edmonton CKES), with times that differ by region (e.g. Bones 11PM ON / 12AM AB), so CITS-DT cannot be assumed to air the Yes TV parent guide at the same UTC times. The per-station schedule page was not readable.",2026-12-13
 e:ch_bjpcnwe725,"doubt: WPPT (Philadelphia PBS, sister of WLVT-TV) lists 39EXTRA and WORLD on its subchannels; France 24 is on WLVT 39.3 and PBS stations carry France 24 English (pbs.org, October 2026), not the French parent's line-up; could not confirm what WPPT airs",2026-12-07
+e:ch_brmc4pqmwx,"doubt: no Eurosport 2 Portugal schedule found (Wikipedia lists its carriage on MEO/NOS/Vodafone only); national Eurosport 2 feeds differ by country, so the French schedule cannot be inherited unchecked",2026-12-14
+e:ch_brt908bg66,doubt: Xataka shows MovieSphere by Lionsgate on Samsung TV Plus Spain (dial 4880) but neither it nor lionsgatechannels.com gives its schedule; same films at the US times unproven (Spanish FAST editions often run their own playlist),2026-12-14
+e:ch_c5cnhsj4b4,"doubt: lovetvchannels.com says Love Wine is 'available in English and Spanish' with no schedule, and no listing of the EN feed was found, so a simulcast with the Spanish feed is unproven",2026-12-14
 e:ch_cf9yk1a8n9,doubt: FormulaTV says Eurosport 2 broadcasts in Castilian in Spain since 2015 but not whether its schedule matches French Eurosport 2 (rights differ by country); no Spanish grid found,2026-12-14
 e:ch_dpjzd6h8q9,"doubt: DAZN 3 France HD schedule not checked, parent is DAZN UK",2026-12-06
 e:ch_dz2ab02745,"doubt: pluto.tv shows the US Nick Jr. Pluto TV channel (Bubble Guppies, Blue's Clues) without a schedule on the page; no Canadian listing found to compare times",2026-12-10
@@ -178,6 +187,7 @@ e:ch_eyh3qs6fk0,Spanish Wikipedia: Antena 3 Canarias was a separate channel for 
 e:ch_ffaj1fnshs,"doubt: no page found that describes 'El 33 Originals' (3Cat lists only El 33), so its schedule could not be compared with El 33",2026-12-13
 e:ch_fnf2h0ndhk,"doubt: pluto.tv Happy Days page is the US one, no times and no Canadian feed; simulcast with the US channel not provable",2026-12-09
 e:ch_fwfd1mepfb,doubt: tv.lovenature.com has no schedule and no mention of a Czech or 4K edition; what Love Nature 4K Czechia airs cannot be checked,2026-12-09
+e:ch_g045aac8km,"doubt: Pluto TV's Spanish live page does not list the German Western channel's films (Buckskin, Das Brandmal, The Lonely Man); the ES edition's schedule could not be compared",2026-12-14
 e:ch_g22xva4627,doubt: Wikipedia mentions localised Spanish-language BabyTV feeds but nothing on whether the Spain feed follows the UK schedule at the same times,2026-12-13
 e:ch_gapjw80dy5,"doubt: yestv.com has a separate Edmonton (CKES) schedule, and Alberta runs shows an hour later in local time (e.g. Bones 11PM ON / 12AM AB), so it is not a same-time simulcast of the parent; the per-station schedule was not compared",2026-12-13
 e:ch_gx4wvfv1sg,"Own schedule: Ligue 1+ 9 is one of the operators' event channels for parallel matches (selectra: event-channel ranges per operator), not a simulcast of Ligue 1+. Nothing to inherit.",2026-12-13
@@ -223,8 +233,10 @@ e:ch_sf14n6kwcq,doubt: lovetvchannels.com lists Spanish and Neutral Spanish vers
 e:ch_sh966dxb8k,doubt: the Pluto TV page for The Love Boat returns 404; no CA schedule found to compare with the US channel.,2026-12-13
 e:ch_sk6vwv8rzk,doubt: no page found that says whether Al Aoula Middle East simulcasts Al Aoula at the same times; Wikipedia lists no such feed,2026-12-13
 e:ch_svh4x28y6n,"doubt: the pages opened name nothing that K31CT-D (a US low-power station) carries: rabbitears.info returned an empty result and the search results were about other transmitters; US stations carry France 24 English (pbs.org), not the French parent's line-up, so a guide is not inherited without a page that shows it",2026-12-07
+e:ch_sz1atbvmg0,"doubt: Xataka shows The Pet Collective in Spain on Samsung TV Plus dial 4164 as looping pet videos with no presenters, unlike the US guide's named shows (Animals Unscripted, Best Pets of the Month); no Spain schedule found to compare",2026-12-14
 e:ch_t44mj0r1jc,"doubt: Samsung TV Plus Canada lists FilmRise Free Movies (1459) but shows no schedule, filmrise.com lists none; same programmes as the US channel unproven",2026-12-09
 e:ch_t8p8jjg2jx,doubt: mtv.com MTV Classic schedule page (redirect of the website) shows no listings and nothing about Canada; MTV Classic CA's schedule could not be compared,2026-12-09
+e:ch_tg53y937q9,"own schedule: DAZN Portugal lists DAZN 6 as one of its ex-ELEVEN Portuguese channels, while the parent's guide is Italian Serie A news; not a simulcast, no Portuguese schedule found",2026-12-14
 e:ch_tmy53yybvd,"doubt: CHMI-DT is a Citytv station in Manitoba (Central time, with local programmes); search found no schedule showing it airs the Toronto schedule at the same UTC times",2026-12-08
 e:ch_tpg29j9j3k,"doubt: pluto.tv channel page shows only the US edition and no programme guide; Pluto TV Canada (Corus) programmes its own line-up, whether Reality CA simulcasts the US channel is not shown",2026-12-11
 e:ch_v0hhfaxtpd,doubt: en.wikipedia Eurosport 2 says an HD version exists with some exclusive programmes in parts of Europe; could not confirm that Eurosport 2 France HD shows the French Eurosport 2's programmes all day,2026-12-07
@@ -521,6 +533,12 @@ u:epgshare01-be:VTM.Series.be,"doubt: candidate Be Series is another channel, VT
 u:epgshare01-be:Virgin.Radio.be,"radio: Virgin Radio UK is a national UK radio station (en.wikipedia), presenters Chris Evans, Ben Jones, Geoff Lloyd, Goldierocks as in the feed",2026-12-10
 u:epgshare01-be:VivaCité.be,"radio: VivaCité is an RTBF radio station, not among RTBF TV channels (fr.wikipedia)",2026-12-10
 u:epgshare01-be:hr-fernsehen.HD.be,doubt: hr is not BRF; not in registry,2026-12-04
+u:epgshare01-ch:ATV..Albania.ch,"doubt: no registry ATV of Albania, and the web search found no page confirming an Albanian channel ATV with Studio A / Lajmet Qendrore",2026-12-14
+u:epgshare01-ch:AW1.TV.ch,"doubt: no page found for a Swiss channel AW1 TV (Werni's Rendez-Vous, 100% Schwiiz); not in registry, cannot report unchecked",2026-12-14
+u:epgshare01-ch:AW2.TV.ch,"doubt: no page found for a Swiss channel AW2 TV (Stubehöckler, Alpenschlager); not in registry, cannot report unchecked",2026-12-14
+u:epgshare01-ch:Al.Jazeera.English.ch,"doubt: programmes are Al Jazeera English's (Inside Story, Malcolm X: Justice By Any Means, Counting the Cost) but in this guide they come 1 h later than on tvguide.co.uk (Inside Story 10:30, Malcolm X 11:00, Counting the Cost 13:30 UK time), and that page's day label is off, so whether the guide is shifted could not be settled; the only registry Al Jazeera English is listed under be",2026-12-14
+u:epgshare01-ch:Antenna.3.ch,doubt: Italian 'Antenna 3' could be Antenna 3 Lombardia or Antenna Tre Nordest; registry has A3 (ch_ktz8pfjvyr) and Antenna Tre (ch_dxxga1057h) and no page tied Casa Pappagallo / Insieme A3 to one of them,2026-12-14
+u:epgshare01-ch:Atreseries.ch,"doubt: Pop up: aquí no hay quien viva and El secreto de Puente Viejo appear in Atreseries Internacional grids, but domestic Atreseries (ch_rq5ck27xj8) airs the same series; the guide name has no 'Int.' (unlike Antena 3 Int. in the same feed) and today's grid could not be read",2026-12-14
 u:epgshare01-ch:CANAL+.ch,"doubt: not Canal 9/Canal Alpha; it is Canal+ as sold in French-speaking Switzerland, but the Swiss Canal+ offer has its own packages and terms (netplus.ch/salt.ch), and I found no schedule for Sun 13 Dec 2026 to confirm the Swiss feed carries the same schedule as Canal+ France (ch_vrnr6p9aj5) rather than a Swiss version with different sports rights.",2026-12-13
 u:epgshare01-ch:Cartoon.Network.D.ch,"doubt: German-language Cartoon Network (Gumball, Dexters Labor). Netzwelt/tvmovie list it as a channel on Sky DE, receivable in CH, but the registry has no German Cartoon Network, and en.wikipedia says the German feed was merged in Sept 2024 with the FR/NL/PT/Nordic feeds, so it is unclear whether it is its own channel or an edition of Cartoon Network Western Europe (ch_nscerkp12y). Left for database.",2026-12-13
 u:epgshare01-ch:Cartoon.Network.F.ch,"doubt: French Cartoon Network, but the registry has both Cartoon Network (fr) ch_kjnxybr3m0 and Cartoon Network CEE France ch_4thcz7s0xw (and the CEE Switzerland candidate); could not find a French listing that tells which feed this is (programme-tv.net and tv-programme.com unreadable)",2026-12-13
@@ -830,6 +848,7 @@ u:xmltvfr:TraceUrbanAfrique.af,doubt: several Trace Urban editions in registry; 
 u:xmltvfr:UnionTV.fr,"adult channel, could not verify it on the web",2026-12-05
 u:xmltvfr:VEDIA.ch,"doubt: .ch ID, registry Vedia is be; not proven",2026-12-03
 u:xmltvfr:VOO.be,"doubt: operator slot, not a verified channel",2026-12-04
+u:xmltvfr:VOOSport1fr.be,"doubt: 'VOO Sport1' could be VOOsport World 1 (ch_ff1t28shrc, international sport incl. hockey) or DAZN Pro League 1 (ch_ff5qcxsd63, formerly VOOsport 1); callmepower lists both in VOO's packages and no page tied the Hockey Pro League to one of them",2026-12-14
 u:xmltvfr:VTM4.be,"doubt: not in registry (epg find), not verified on web",2026-12-04
 u:xmltvfr:VTMKids.be,"doubt: not in registry (epg find), not verified on web",2026-12-04
 u:xmltvfr:VoxAfrica.af,doubt: Vox Africa only a uk channel in registry; edition not checked,2026-12-03
