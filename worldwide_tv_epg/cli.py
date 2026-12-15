@@ -100,10 +100,12 @@ def cmd_grab(args) -> int:
     failed = 0
     for f in chosen:
         channels = Path(args.sources).resolve().parent / f.channels
-        grab = dict(f.grab)            # days, max_connections, timeout: sources/providers.toml
+        grab = dict(f.grab)            # days, max_connections, timeout, delay: sources/providers.toml
         cmd = [shutil.which('npm') or 'npm', 'run', 'grab', '---', f'--channels={channels}',
                f'--output={out / (f.id + ".xml")}', f'--days={args.days or grab["days"]}',
                f'--maxConnections={grab["max_connections"]}', f'--timeout={grab["timeout"] * 1000}']
+        if 'delay' in grab:
+            cmd.append(f'--delay={grab["delay"] * 1000}')
         try:
             done = _run(cmd, folder)
             tail = re.sub(r'\x1b\[[0-9;]*m|[^\x20-\x7e]', '', ' '.join(done.stdout.strip().splitlines()[-2:]))

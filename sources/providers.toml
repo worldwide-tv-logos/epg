@@ -117,6 +117,12 @@ name = "Télécâble Sat"
 kind = "iptv-org"
 rank = 3
 role = "main"
+# The website answers 503 past about 10 requests in 20 s (2026-12-15: a request every 1.4 s refused from the 11th,
+# one every 2.4 s 25 of 25), and its grabber asks for 3 pages per channel and day (morning, then noon and afternoon
+# at once) with 5 s between days: with 2 connections 1 or 2 of its 4 channels with programmes came empty at every
+# grab, with 1 connection still afternoons lost. One request at a time, 9 s between days: about 6 minutes a grab.
+max_connections = 1
+delay = 9
 
 # i.mjh.nz: XMLTV files of the free streaming services (Pluto TV, Samsung TV Plus, Plex...), published by Matt
 # Huisman (public repository matthuisman/i.mjh.nz, updated every day), times in UTC, about one day ahead: every pass
