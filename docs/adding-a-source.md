@@ -98,7 +98,8 @@ time), then measure it as in step 2:
 
 How the websites are read is data too: `days`, `max_connections` and `timeout` (seconds) in `[grabber]` for every
 grabbed provider, and in a provider's table for a website that needs others (slow, or refusing many requests at
-once: `max_connections = 1`).
+once: `max_connections = 1`). A website that answers 503 past some requests a minute also needs a longer `delay`
+(seconds between two requests, instead of the grabber's site config; optional, a provider's table only).
 
 ```bash
 uv run epg grab beinsports-mena            # -> grabbed/beinsports-mena.xml

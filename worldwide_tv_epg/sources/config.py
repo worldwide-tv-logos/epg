@@ -31,9 +31,10 @@ sources/fr/iptv-epg.toml (the folder is the first country of each feed, the file
     time_offset = 1          # optional: this feed's own offset (a feed of the provider whose times are wrong)
 
 A provider of kind "iptv-org" can set its own `days`, `max_connections` or `timeout` (a slow website, one that
-refuses many requests at once). A feed of a provider of kind "iptv-org" has no `url`: a grabber of iptv-org/epg
-reads the website for the channels of `<feed id>.channels.xml`, next to it, and writes an XMLTV file that the pass
-reads (`--grabbed`).
+refuses many requests at once), and `delay`: seconds between two requests of the grabber, instead of its site
+config's (a website that answers 503 past some requests a minute). A feed of a provider of kind "iptv-org" has no
+`url`: a grabber of iptv-org/epg reads the website for the channels of `<feed id>.channels.xml`, next to it, and
+writes an XMLTV file that the pass reads (`--grabbed`).
 
 Feeds are used in order: by rank, then provider name (its key), then country folder, then their order in the file.
 """
@@ -48,7 +49,8 @@ PROVIDERS = 'providers.toml'
 _ID = re.compile(r'^[a-z0-9][a-z0-9-]*$')
 _CC = re.compile(r'^[a-z]{2}$')
 _COMMIT = re.compile(r'^[0-9a-f]{40}$')
-GRAB = {'days': (1, 7), 'max_connections': (1, 10), 'timeout': (5, 300)}     # grab settings: allowed range
+GRAB = {'days': (1, 7), 'max_connections': (1, 10), 'timeout': (5, 300), 'delay': (0, 60)}  # grab settings: range
+OPTIONAL = {'delay'}       # grab settings [grabber] may leave out (delay: the grabber's site config by default)
 
 
 @dataclass(frozen=True)
@@ -65,7 +67,7 @@ class Feed:
     time_offset: float     # hours
     channels: str = ''     # grabbed feed: its channel list, relative to the repository root
     file: str = ''         # the file declaring it, relative to the repository root
-    grab: tuple[tuple[str, int], ...] = ()   # grabbed feed: its settings (days, max_connections, timeout)
+    grab: tuple[tuple[str, int], ...] = ()   # grabbed feed: its settings (days, max_connections, timeout, delay)
     min_channels: int = 0  # fewest channels a pass must read (0: one, or half of a grabbed feed's channel list)
 
     @property
@@ -95,7 +97,7 @@ def _settings(d: dict, where: str, required: bool) -> dict[str, int]:
     out = {}
     for k, (low, high) in GRAB.items():
         if k not in d:
-            if required:
+            if required and k not in OPTIONAL:
                 raise SourceError(f'{where}: missing {k}')
             continue
         v = d[k]
