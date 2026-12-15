@@ -1,0 +1,16 @@
+# i.mjh.nz (sources/providers.toml)
+
+# Pluto TV France: its channels without another guide, mapped by alias (mapping/aliases.csv, from the iptv-org/epg
+# list i.mjh.nz_pluto.channels.xml)
+[[feed]]
+id = "plutotv-fr"
+url = "https://i.mjh.nz/PlutoTV/fr.xml.gz"
+countries = ["fr"]
+language = "fr"
+
+# Plex France (Sony One, Emotion'L, Into Crime...): same
+[[feed]]
+id = "plex-fr"
+url = "https://i.mjh.nz/Plex/fr.xml.gz"
+countries = ["fr"]
+language = "fr"

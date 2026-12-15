@@ -120,8 +120,9 @@ role = "main"
 
 # i.mjh.nz: XMLTV files of the free streaming services (Pluto TV, Samsung TV Plus, Plex...), published by Matt
 # Huisman (public repository matthuisman/i.mjh.nz, updated every day), times in UTC, about one day ahead: every pass
-# reads them again. Pluto TV Germany only (2026-12-04: 204 channels, 49 mapped, 46 with no other guide); the other
-# files gave few channels the registry has without a guide.
+# reads them again. Pluto TV Germany (2026-12-04: 204 channels, 49 mapped, 46 with no other guide), Pluto TV and Plex
+# France (2026-12-15: the channels without another guide, mapped by alias); the other files gave few channels the
+# registry has without a guide.
 [provider.mjh]
 name = "i.mjh.nz"
 kind = "xmltv"
