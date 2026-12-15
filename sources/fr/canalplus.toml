@@ -7,3 +7,13 @@ language = "fr"
 # its list holds the MultiSports channels (programmes only on match days), and from GitHub the website answers only
 # part of the requests (2026-12-04: 3 of its 8 other channels, not the same ones from one pass to the next)
 min_channels = 2
+
+# Canal+ overseas (Réunion, Polynésie, Nouvelle-Calédonie, Madagascar): local channels no other source gives
+# (2026-12-15: epgshare01-fr lists Réunion 1ère and Polynésie 1ère without programmes), from the grabber's lists
+# canalplus.com_re, _pf and _nc, each mapped by an alias. A feed of its own, so that a region the website refuses
+# from GitHub does not count against canalplus-fr. Left out: Zitata TV and IOTV (Antilles), whose guide is the
+# channel's description in 3-hour blocks.
+[[feed]]
+id = "canalplus-overseas"
+countries = ["fr"]
+language = "fr"
