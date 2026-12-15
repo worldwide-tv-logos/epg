@@ -12,4 +12,6 @@
   <channel site="tv-programme.telecablesat.fr" site_id="2670" lang="fr" xmltv_id="RMCSportLive7.fr@SD">RMC Sport Live 7</channel>
   <channel site="tv-programme.telecablesat.fr" site_id="2671" lang="fr" xmltv_id="RMCSportLive8.fr@SD">RMC Sport Live 8</channel>
   <channel site="tv-programme.telecablesat.fr" site_id="2672" lang="fr" xmltv_id="RMCSportLive9.fr@SD">RMC Sport Live 9</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="1140" lang="fr" xmltv_id="ViaGuadeloupe.fr@SD">ATV Guadeloupe</channel>
+  <channel site="tv-programme.telecablesat.fr" site_id="1531" lang="fr" xmltv_id="ViaGuyane.fr@SD">ATV Guyane</channel>
 </channels>

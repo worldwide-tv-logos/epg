@@ -2,4 +2,12 @@
 <channels>
   <channel site="tv.sfr.fr" site_id="3768" lang="fr" xmltv_id="LeFigaroLive.fr@SD">Le Figaro TV</channel>
   <channel site="tv.sfr.fr" site_id="1750" lang="fr" xmltv_id="viaTelePaese.fr@SD">Télé Paese</channel>
+  <channel site="tv.sfr.fr" site_id="282" lang="fr" xmltv_id="CinePlusOCS.fr@SD">OCS</channel>
+  <channel site="tv.sfr.fr" site_id="539" lang="fr" xmltv_id="TVR.fr@SD">TV Rennes 35</channel>
+  <channel site="tv.sfr.fr" site_id="608" lang="fr" xmltv_id="BeurTV.fr@SD">Beur TV</channel>
+  <channel site="tv.sfr.fr" site_id="1112" lang="fr" xmltv_id="BerbereMusic.fr@SD">Berbère Musique</channel>
+  <channel site="tv.sfr.fr" site_id="1113" lang="fr" xmltv_id="BerbereJeunesse.fr@SD">Berbère Jeunesse</channel>
+  <channel site="tv.sfr.fr" site_id="2666" lang="fr" xmltv_id="RMCSport2.fr@SD">RMC Sport Live 2</channel>
+  <channel site="tv.sfr.fr" site_id="3171" lang="fr" xmltv_id="RMCSport3.fr@SD">RMC Sport Live 3</channel>
+  <channel site="tv.sfr.fr" site_id="3172" lang="fr" xmltv_id="RMCSport4.fr@SD">RMC Sport Live 4</channel>
 </channels>
