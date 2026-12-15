@@ -1,6 +1,7 @@
 feed,guide_id,name,country,website,date,parent,timeshift
 epgshare01-ch,ABC.News.ch,ABC News Albania,al,https://abcnews.al/,2026-12-14,,
 epgshare01-be,Nitro.Austria.be,Nitro Austria,at,,2026-12-07,ch_907j7a4d99,
+epgshare01-ch,BN.TV.Sat.ch,BN Televizija,ba,https://www.rtvbn.com/,2026-12-15,,
 epgshare01-be,Man-X.be,Man-X,be,https://www.man-x.tv,2026-12-07,,
 xmltvfr,Canal3Benin.af,Canal 3 Bénin,bj,,2026-12-03,,
 epgshare01-ch,blue.Sport.F.ch,blue Sport F,ch,https://www.blueplus.ch/,2026-12-12,ch_jp5tb2whvn,
