@@ -110,10 +110,26 @@ def cmd_grab(args) -> int:
             done = _run(cmd, folder)
             tail = re.sub(r'\x1b\[[0-9;]*m|[^\x20-\x7e]', '', ' '.join(done.stdout.strip().splitlines()[-2:]))
             print(f'{f.id}: {" ".join(tail.split())}')       # the grabber's summary, without colours and symbols
+            for line in grab_problems(done.stdout, done.stderr):
+                print(f'{f.id}: {line}')
         except subprocess.CalledProcessError as exc:      # a site that fails: the pass reports the feed as failed
             failed += 1
             print(f'{f.id}: grabber failed ({(exc.stderr or exc.stdout or "").strip()[-300:]})')
     return 1 if failed else 0
+
+
+def grab_problems(stdout: str, stderr: str, most: int = 5) -> list[str]:
+    """Why a grab gave little, for the log of the pass: the requests that gave no programme, and the distinct errors
+    of the grabber (its `ERR:` lines, and what a site's config writes to stderr, such as a refused token), at most
+    `most` of them, each cut to 200 characters."""
+    clean = [' '.join(re.sub(r'\x1b\[[0-9;]*m|[^\x20-\x7e]', ' ', line).split())
+             for line in (stdout + '\n' + stderr).splitlines()]
+    requests = [line for line in clean if re.search(r'\(\d+ programs?\)$', line)]
+    empty = [line for line in requests if line.endswith('(0 programs)')]
+    errors = list(dict.fromkeys(line[line.index('ERR:'):] if 'ERR:' in line else line for line in clean
+                                if 'ERR:' in line or re.search(r'Error|status code|ECONN|ETIMEDOUT|timeout of', line)))
+    found = [f'{len(empty)} of {len(requests)} requests gave no programme'] if empty else []
+    return found + [e[:200] for e in errors[:most]]
 
 
 def shortfall(feed, read: int, root: Path) -> str:
