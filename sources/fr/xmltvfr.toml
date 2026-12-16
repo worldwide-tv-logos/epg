@@ -3,5 +3,11 @@
 [[feed]]
 id = "xmltvfr"
 url = "https://xmltvfr.fr/xmltv/xmltv.xz"
-countries = ["fr", "be", "ch", "ca"]
+# The overseas departments and territories, and the French-speaking African countries whose channels it gives
+# ("Guadeloupe1.fr", "RTNC.af"): the registry files them under their own country. Algeria and Tunisia left out:
+# "TV1.af" and "OneTV.af" matched other channels there by name (2026-12-16).
+countries = ["fr", "be", "ch", "ca",
+             "gp", "gf", "mq", "yt", "re", "pf", "nc", "pm", "wf",
+             "bf", "bi", "bj", "cd", "cf", "cg", "ci", "cm", "ga", "gn", "mg", "ml", "ne", "ng", "rw", "sn", "td", "tg",
+             "ma"]
 language = "fr"
