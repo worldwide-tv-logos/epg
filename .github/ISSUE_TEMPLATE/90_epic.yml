@@ -1,0 +1,53 @@
+name: 'Implementation: epic'
+description: Maintainers. A piece of work that spans several steps, possibly in several repositories (database, epg, website)
+title: '[Epic] '
+labels: ['implementation', 'epic']
+type: Feature
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For maintainers: this issue tracks code work and is never handled by the bots. Each step is a **Step**
+        issue in the repository where the code changes, added as a **sub-issue** of this epic (sub-issues may be in
+        another repository of the organization). Order between steps: **blocked by** on each step.
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What the whole piece of work brings, in one or two sentences.
+    validations:
+      required: true
+
+  - type: textarea
+    id: decisions
+    attributes:
+      label: Decisions
+      description: What was decided, when and by whom; figures measured; roadmap pages.
+    validations:
+      required: true
+
+  - type: textarea
+    id: contract
+    attributes:
+      label: Published contract
+      description: What changes in the files other repositories or users read (channels.json, epg/index.json, mapping.json, site API), and in which order it may change.
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: One line per step, with its repository and what blocks it. Replaced by the links once the Step issues exist.
+      value: |
+        | # | Repository | Step | Blocked by |
+        |---|---|---|---|
+        | 1 | database | | |
+    validations:
+      required: true
+
+  - type: textarea
+    id: out
+    attributes:
+      label: Out of scope
+      description: What this work deliberately leaves out.

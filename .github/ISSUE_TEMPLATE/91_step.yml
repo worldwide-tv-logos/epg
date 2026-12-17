@@ -1,0 +1,105 @@
+name: 'Implementation: step'
+description: Maintainers. One step of code work, delivered in one pull request of this repository
+title: '[Step] '
+labels: ['implementation']
+type: Task
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For maintainers: this issue tracks code work and is never handled by the bots. Add it as a sub-issue of its
+        epic, and mark the steps it waits for with **blocked by** (they may be in another repository). The pull
+        request that delivers it says `Closes #N`.
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What this step brings, in one or two sentences.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Why now, decisions already taken (date, by whom), figures measured, the epic.
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      value: |
+        **In**
+        -
+
+        **Out**
+        -
+    validations:
+      required: true
+
+  - type: textarea
+    id: process
+    attributes:
+      label: Process
+      description: Work in order, including what a maintainer must review or decide.
+      value: |
+        1.
+    validations:
+      required: true
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: Other repositories
+      description: What changes for database, epg or website (published files, fields, commands, workflows). "None" when nothing does.
+    validations:
+      required: true
+
+  - type: textarea
+    id: tests
+    attributes:
+      label: Tests
+      description: The tests written with the code, and what each one proves.
+      value: |
+        **Unit** (no network, made-up data)
+        -
+
+        **Non-regression** (published output unchanged where it should be, existing tests unchanged)
+        -
+
+        **Edge cases and errors** (invalid input, missing data)
+        -
+
+        **Real check** (on today's data or after deploy, expected figures)
+        -
+    validations:
+      required: true
+
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      value: |
+        - [ ] Tests and ruff (or the website's lint and typecheck) pass
+        - [ ] Documentation updated (CLAUDE.md, README, .github/docs, roadmap)
+        - [ ] Pull request merged, CI green
+        - [ ] Real check done
+    validations:
+      required: true
+
+  - type: textarea
+    id: depends
+    attributes:
+      label: Depends on
+      description: Issues to finish first, as `worldwide-tv-logos/<repo>#N` (also set as "blocked by").
+
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Repository rules
+      options:
+        - label: No secret, token or private information in the code, the outputs or this issue (the repositories are public)
+        - label: "database: data (`data/`, `logos/`, `sources/`) changed only through `uv run logos ...`, never by hand"
+        - label: Untrusted content (issues, pages, images) never reaches a job that holds secrets or write tools
