@@ -185,6 +185,7 @@ e:ch_a83ztdh5s0,"doubt: Trace Urban Southern Africa may run its own African sche
 e:ch_a9n6aysf3p,doubt: Equidia Live schedule not checked against equidia.fr,2026-12-06
 e:ch_abhq6bhazp,doubt: the Pluto TV page for Totally Turtles returns 404; no CA schedule found to compare with the US channel.,2026-12-13
 e:ch_apw8ea82fq,"CFHD-DT Montreal is not a Radio-Canada station: Wikipedia says it is ICI Television (International Channel/Canal International), an independent multicultural station with a secondary Omni affiliation; the registry's edition link is wrong, nothing to inherit from Radio-Canada",2026-12-12
+e:ch_b33tq3taw5,"doubt: Wikipedia lists KPJK 60.4 as a DW carrier, but no page says whether it relays DW English all day at the same times",2026-12-18
 e:ch_b4f8p1xyqf,"doubt: yestv.com has a separate schedule per station (Ontario CITS, Calgary CKCS, Edmonton CKES), with times that differ by region (e.g. Bones 11PM ON / 12AM AB), so CITS-DT cannot be assumed to air the Yes TV parent guide at the same UTC times. The per-station schedule page was not readable.",2026-12-13
 e:ch_bjpcnwe725,"doubt: WPPT (Philadelphia PBS, sister of WLVT-TV) lists 39EXTRA and WORLD on its subchannels; France 24 is on WLVT 39.3 and PBS stations carry France 24 English (pbs.org, October 2026), not the French parent's line-up; could not confirm what WPPT airs",2026-12-07
 e:ch_brmc4pqmwx,"doubt: no Eurosport 2 Portugal schedule found (Wikipedia lists its carriage on MEO/NOS/Vodafone only); national Eurosport 2 feeds differ by country, so the French schedule cannot be inherited unchecked",2026-12-14
@@ -192,6 +193,7 @@ e:ch_brt908bg66,doubt: Xataka shows MovieSphere by Lionsgate on Samsung TV Plus 
 e:ch_c5cnhsj4b4,"doubt: lovetvchannels.com says Love Wine is 'available in English and Spanish' with no schedule, and no listing of the EN feed was found, so a simulcast with the Spanish feed is unproven",2026-12-14
 e:ch_cf9yk1a8n9,doubt: FormulaTV says Eurosport 2 broadcasts in Castilian in Spain since 2015 but not whether its schedule matches French Eurosport 2 (rights differ by country); no Spanish grid found,2026-12-14
 e:ch_dpjzd6h8q9,"doubt: DAZN 3 France HD schedule not checked, parent is DAZN UK",2026-12-06
+e:ch_dsagnzpn82,"doubt: viewersvault lists Auction Hunters as a Pluto TV UK channel, but no page shows its schedule matching the German channel's at the same times; the Pluto page showed only the US guide",2026-12-18
 e:ch_dz2ab02745,"doubt: pluto.tv shows the US Nick Jr. Pluto TV channel (Bubble Guppies, Blue's Clues) without a schedule on the page; no Canadian listing found to compare times",2026-12-10
 e:ch_e3qzk1j4ha,"doubt: telefonino.net lists Failarmy among Pluto TV Italy's Comedy channels, and Samsung TV Plus Italy carries it too (search result: Samsung's Italian channel guide). Neither page gives the Italian channel's schedule, so it is not shown to repeat the US FailArmy schedule at the same times",2026-12-15
 e:ch_ewgsfbvn7v,"doubt: telefonino.net lists Pluto TV Serie in Pluto TV Italy's line-up, among Italian series (I Jefferson, Distretto di Polizia). The parent's guide is German Pluto TV Serie (Unit One – Die Spezialisten, The Librarians in German), so the Italian channel is not shown to be a simulcast of it",2026-12-15
@@ -205,6 +207,7 @@ e:ch_g045aac8km,"doubt: Pluto TV's Spanish live page does not list the German We
 e:ch_g22xva4627,doubt: Wikipedia mentions localised Spanish-language BabyTV feeds but nothing on whether the Spain feed follows the UK schedule at the same times,2026-12-13
 e:ch_gapjw80dy5,"doubt: yestv.com has a separate Edmonton (CKES) schedule, and Alberta runs shows an hour later in local time (e.g. Bones 11PM ON / 12AM AB), so it is not a same-time simulcast of the parent; the per-station schedule was not compared",2026-12-13
 e:ch_gx4wvfv1sg,"Own schedule: Ligue 1+ 9 is one of the operators' event channels for parallel matches (selectra: event-channel ranges per operator), not a simulcast of Ligue 1+. Nothing to inherit.",2026-12-13
+e:ch_gz45cctb41,"DAZN 2 Germany has its own German sports schedule (Sky and Vodafone linear channel), not DAZN 2 UK's",2026-12-18
 e:ch_gzycpxx3bq,"doubt: Equidia Racing Mag has its own schedule, not checked",2026-12-06
 e:ch_h6hjddp1ds,"doubt: no FilmRise Sci-Fi channel on Samsung TV Plus Canada's list, filmrise.com lists no channels or schedules; what the CA edition shows is unproven",2026-12-09
 e:ch_h9a2c74v3t,doubt: whether Pluto TV Anime CA runs the US schedule; the Pluto page opened is the US edition and does not show Kyo Kara Maoh!,2026-12-10
@@ -215,6 +218,7 @@ e:ch_jgmn7xfhg6,"own schedule: jechange.fr says Ligue 1+ event channels (321-329
 e:ch_jjq9h3sjce,doubt: no page found that says whether Al Aoula Inter simulcasts Al Aoula at the same times; Wikipedia lists no such feeds,2026-12-13
 e:ch_jvfxmmnpag,"doubt: Wikipedia shows CKPG-TV Prince George is a Citytv affiliate with its own CKPG News (about 15 hours a week), Pacific time; whether the rest is Toronto's programmes 3 hours later is unproven, citytv.com refused the fetch",2026-12-08
 e:ch_jvgfe6v5ar,"doubt: en.wikipedia France 24 lists KPJK (60.2, San Francisco) among US stations carrying France 24 but not in which language (the English line-up is the likely one for a US station) nor whether all day; not the French parent's schedule unless proven",2026-12-07
+e:ch_jw7ye72cf9,"doubt: KBDI 12.3 is labelled KBDI-DW (Wikipedia, RabbitEars), but no page gives its hours or says it relays DW English all day; 12.3 once carried MHz Worldview",2026-12-18
 e:ch_k7rznv3xkw,"doubt: pluto.tv Matlock page is the US one, no times and no Canadian feed; simulcast with the US channel not provable",2026-12-09
 e:ch_kek2kshjhp,"CJDG-DT Val-d'Or was a transmitter of CKRN-DT, closed with it on 25 March 2018 per Wikipedia; nothing to inherit; the parent's guide is not Radio-Canada's",2026-12-12
 e:ch_kfx4ahenxj,"own schedule: L'Équipe Live 2 is a digital channel for parallel events (emerging sports) when the main channel is busy (fr.themedialeader.com; arcom.fr L'Equipe Live 2 convention), not a simulcast of L'Équipe",2026-12-07
@@ -227,7 +231,9 @@ e:ch_msjsyp9n53,"doubt: the pages found only the US Pluto TV World Poker Tour li
 e:ch_n7hxx8wncw,"doubt: no Canadian Nicktoons schedule found; search results show Corus closed Nickelodeon Canada on 1 Sep 2025 and programmed its kids channels itself, not as US simulcasts; the Wikipedia page for Canadian Nicktoons gave 404",2026-12-10
 e:ch_ncjmswjrxs,doubt: Eurosport 1 France HD simulcast not checked on eurosport.fr,2026-12-06
 e:ch_nj42agfa5g,"doubt: the lovetvchannels.com page did not load (verification screen). The parent's guide is in Spanish (Peces León...), and nothing shows that the Italian version airs the same programmes at the same times",2026-12-15
+e:ch_nn87s6dmgr,"doubt: Wikipedia lists KSMQ-TV 15.2 as a DW carrier, but no page says whether it relays DW English all day at the same times",2026-12-18
 e:ch_npqc6z9cgb,doubt: whether Pluto TV Crime Drama CA runs the US schedule; the Pluto page opened is the US edition with no schedule,2026-12-10
+e:ch_npsez1ef8v,"doubt: Wikipedia lists WDSC-TV 15.3 as a DW carrier, but no page says whether it relays DW English all day at the same times",2026-12-18
 e:ch_p6aykd3zxq,"doubt: Wikipedia shows CKAL-DT Calgary has its own CityNews Calgary at 6 and 11 p.m., Mountain time, two hours behind Toronto; whether it shows Toronto's programmes at local times (a shift) is unproven, citytv.com refused the fetch",2026-12-08
 e:ch_p7yfgx51bf,Wikipedia shows KKPM-CD airs theDove TV (Christian) and is not a Telelatino (TLN Canada) station: its guide is not the parent's; the registry edition looks wrong,2026-12-11
 e:ch_p9zx9r0601,"doubt: Equidia Racing 1 has its own schedule, not checked",2026-12-06
@@ -257,6 +263,7 @@ e:ch_sz1atbvmg0,"doubt: Xataka shows The Pet Collective in Spain on Samsung TV P
 e:ch_t44mj0r1jc,"doubt: Samsung TV Plus Canada lists FilmRise Free Movies (1459) but shows no schedule, filmrise.com lists none; same programmes as the US channel unproven",2026-12-09
 e:ch_t8p8jjg2jx,doubt: mtv.com MTV Classic schedule page (redirect of the website) shows no listings and nothing about Canada; MTV Classic CA's schedule could not be compared,2026-12-09
 e:ch_tg53y937q9,"own schedule: DAZN Portugal lists DAZN 6 as one of its ex-ELEVEN Portuguese channels, while the parent's guide is Italian Serie A news; not a simulcast, no Portuguese schedule found",2026-12-14
+e:ch_th43vvdkr5,"DW Arabic is a 24-hour Arabic-language channel with its own schedule (Wikipedia DW-TV), not the English DW guide",2026-12-18
 e:ch_tmy53yybvd,"doubt: CHMI-DT is a Citytv station in Manitoba (Central time, with local programmes); search found no schedule showing it airs the Toronto schedule at the same UTC times",2026-12-08
 e:ch_tpg29j9j3k,"doubt: pluto.tv channel page shows only the US edition and no programme guide; Pluto TV Canada (Corus) programmes its own line-up, whether Reality CA simulcasts the US channel is not shown",2026-12-11
 e:ch_v0gep2wze1,"doubt: Ligue 1+ 2 is one of Ligue 1+'s event channels that switch on for matches played at the same time (multiplex nights). Its schedule is its own match, not Ligue 1+'s programmes, and no page gives its schedule",2026-12-15
@@ -265,6 +272,9 @@ e:ch_vs7ssd8w32,"doubt: no page found for Tastemade France's schedule; a French-
 e:ch_w7b9y82b76,"CJDG-TV Val-d'Or was a transmitter of CKRN, closed with it on 25 March 2018 per Wikipedia (CKRN-DT); nothing to inherit; the parent's guide is not Radio-Canada's",2026-12-12
 e:ch_wbqfmj19k7,"own schedule: Wikipedia says Rai Italia runs 4 zones each with a different localized schedule, including a version for Australia, so Rai Italia Australia is not a simulcast of the Rai Italia guide",2026-12-17
 e:ch_whhr358dmc,"doubt: Equidia Racing Trot has its own schedule, not checked",2026-12-06
+e:ch_wjrftv6acx,"DW Deutsch+ was a mostly German-language channel (20 h German, 4 h English) and stopped broadcasting on 1 January 2024 (Wikipedia DW-TV); it does not inherit the English DW guide",2026-12-18
+e:ch_wsanckmj7x,"DW Russian is a 24-hour Russian-language channel with its own schedule (Wikipedia DW-TV), not the English DW guide",2026-12-18
+e:ch_wv477h0kzs,"DAZN 1 Germany has its own German schedule (Bundesliga, LaLiga and Ligue 1, from DAZN DE's channel page); not a simulcast of DAZN 1 UK",2026-12-18
 e:ch_wwpfbmspe4,CKSA-DT Lloydminster closed on 13 May 2025 and the CRTC revoked its licence on 18 July 2025 (Wikipedia): nothing to inherit,2026-12-08
 e:ch_xq3r22bas8,"doubt: the pages show Pluto TV Paranormal was among Pluto TV France's channels at its 2021 launch, but none gives its French schedule, so whether it repeats the US Pluto TV Paranormal at the same times is unknown",2026-12-17
 e:ch_xrezcx7gdz,"doubt: dobbit.be/fr lists French web series (L'artisan, Dr. Matos, Suivez le pro) and no TV schedule; that Dobbit TV FR airs the Dutch channel's programmes at the same times is unproven",2026-12-08
@@ -757,6 +767,9 @@ u:plex-fr:6430aa45fc3be5947780904e-5f0ff266d71dcb00449ec030,"doubt: WeatherSpy i
 u:plex-fr:6430aa45fc3be5947780904e-5f6b8e7900b0950040d0f2b2,"doubt: plex-fr gives two 'The World Poker Tour' channels (this one in English, the other in Spanish) and Plex's French guide lists one 'The World Poker Tour' (alloforfait.fr/tv/plex); which is the registry's World Poker Tour France is open",2026-12-15
 u:plex-fr:6430aa45fc3be5947780904e-5fc705d7598c41002da3d4dc,"doubt: Daystar Television Network (US Christian programmes) on plex-fr is not the candidate TTN TV; the registry has several Daystar channels (Daystar HD, Daystar TV Canada, Daystar TV WIRS/WTCV) and Plex's French guide list on alloforfait does not name it, so which one is open",2026-12-15
 u:plex-fr:6430aa45fc3be5947780904e-606605549dbfca002d2ae873,"doubt: the pages show TNA Wrestling Channel in the Plex France list and TNA FAST channels on Plex, but the registry has two possible channels, TNA Wrestling Channel ch_8z5x7tkw2g (pl) and IMPACT Wrestling ch_stw3vtc0j0 (us, TNA's former name); no page says which one Plex carries",2026-12-17
+u:plex-fr:6430aa45fc3be5947780904e-614e286b2bac097ffd6fd6ab,"doubt: Documentary+ is in the Plex France list, but the registry has Documentary+ and Documentary+ International; could not find which one Plex serves in France",2026-12-18
+u:plex-fr:6430aa45fc3be5947780904e-61d73ab0a7b7c7f703418516,"doubt: Bloomberg TV is in the Plex France list, but the registry has the main channel and several regional editions (Europe, US feeds), and the programmes (The Close, Daybreak Europe) could fit more than one",2026-12-18
+u:plex-fr:6430aa45fc3be5947780904e-62d1a58e520656fda09e609d,"doubt: Shemaroo Bollywood is in the Plex France list, but the registry has Shemaroo Bollywood and Shemaroo Bollywood US; could not tell which feed Plex France carries",2026-12-18
 u:plex-fr:6430aa45fc3be5947780904e-656fa24bdbcce28c3a417415,"doubt: Spanish-language 'The World Poker Tour' in plex-fr (Foxwoods Finales Mundial de Poker 2011), likely a Spanish-language WPT edition rather than WPT France; Plex's French guide (alloforfait.fr/tv/plex) lists only one WPT, so which registry edition it is stays open",2026-12-15
 u:plex-fr:6430aa45fc3be5947780904e-671ff65b29bcfe7b69d4fef7,"doubt: alloforfait lists Love Crime & History among Plex France channels (feed has French titles); the registry only has Love Crime & History (es, ch_dc5b98xkfp) and the page does not say whether it is that channel or a French edition; not Crime District",2026-12-16
 u:plex-fr:6430aa45fc3be5947780904e-674f6a6cf44561420465f9f3,"doubt: alloforfait lists Animation+ among Plex France channels; the registry only has Animation+ (us, ch_8wrktd2sa1) and the page does not say whether the French Plex stream is that US channel or a French edition",2026-12-16
