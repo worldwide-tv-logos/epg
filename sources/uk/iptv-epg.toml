@@ -2,6 +2,6 @@
 
 [[feed]]
 id = "iptv-epg-uk"
-url = "https://iptv-epg.org/files/epg-gb.xml.gz"
+url = "https://iptv-epg.org/files/epg-uk.xml.gz"
 countries = ["uk"]
 language = "en"

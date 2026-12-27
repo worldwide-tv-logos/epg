@@ -126,6 +126,7 @@ d:ch_z4mmeztteh:iptv-epg-es:epgshare01-es,"doubt: iptv-epg-es shows the filler '
 d:ch_z7vw05c4qh:iptv-epg-es:epgshare01-es,"doubt: same AMC Living titles, epgshare01-es 2 h apart; no current listing found on the web to tell which is right",2026-12-03
 d:ch_z7vw05c4qh:iptv-epg-es:orangetv-es,"doubt: same programmes, agree once orangetv-es is moved +2h; which is shifted could not be checked",2026-12-04
 d:ch_znj7dw0a0w:iptv-epg-pl:epgshare01-pl,"filler title 'Brak zaplanowanych emisji' registered as no_guide, epgshare01-pl is then chosen",2026-12-04
+e:ch_0cwq7wcq66,"doubt: Wikipedia lists CIVI Victoria as a CTV2 O&O with its own evening news, on Pacific time; no page showed its schedule against the CTV2 feed",2026-12-27
 e:ch_0j9z2p5jgc,doubt: what CFGS-DT shows outside news. https://en.wikipedia.org/wiki/Noovo says CFGS-DT Gatineau is an affiliate owned by RNC Media that produces its own local newscasts; the page does not say whether it carries the rest of the Noovo schedule unchanged,2026-12-10
 e:ch_0n7afyrkek,"doubt: DAZN 2 France schedule not checked, parent is DAZN UK",2026-12-06
 e:ch_10r66m4zv7,doubt: the fuel.tv guide pages (America/Los Angeles timezone) need a FUEL TV+ membership and fuel.tv refused the request; a simulcast of the US feed with FUEL TV at the same times is unproven,2026-12-14
@@ -145,6 +146,7 @@ e:ch_2b53964gjw,doubt: no page found saying whether RTL Austria carries German R
 e:ch_2sph0gtm5d,doubt: Pluto TV page names Classic TV: Families (US site) with no schedule; a Pluto TV Canada channel list shows Classic TV channels but not Families; a simulcast of the US schedule in Canada is unproven,2026-12-09
 e:ch_39jnn1b0jt,"doubt: pluto.tv Yo! MTV page shows a hip-hop video channel with no schedule and no mention of a Canadian version; the parent's guide is only hourly 'Yo! MTV' blocks, so no simulcast is shown",2026-12-13
 e:ch_3c4qqv4r21,doubt: the World Poker Tour channel page is gone (404); the Spain edition's schedule could not be compared with the US channel,2026-12-14
+e:ch_3ea3cxa07c,doubt: Wikipedia lists CFPL London as a CTV2 O&O with local CTV News; no page showed whether its schedule matches the CTV2 feed outside local slots,2026-12-27
 e:ch_3kjddfnnhy,doubt: the Pluto TV page for The New Detectives returns 404; no CA schedule found to compare with the US channel.,2026-12-13
 e:ch_3kznnp92kc,"doubt: Wikipedia shows CKEM-DT Edmonton has its own CityNews Edmonton at 6 and 11 p.m., Mountain time; whether it shows Toronto's programmes at local times (a shift) is unproven, citytv.com refused the fetch",2026-12-08
 e:ch_3t16nyr320,"doubt: Equidia Racing 8 has its own schedule, not checked",2026-12-06
@@ -173,17 +175,20 @@ e:ch_6tmtphj8pd,"doubt: Wikipedia shows FUEL TV Australia as a separate 7plus/7m
 e:ch_6v38y2qhbb,"own schedule: en.wikipedia France 24 lists a separate English line-up, so France 24 English does not show the parent's French programmes",2026-12-07
 e:ch_70tbemsf3m,"doubt: Rawhide CA is a single-series channel like its US parent (all Rawhide episodes), but the pluto.tv pages show only the US edition and no guide, so the episode order/times in Canada are not shown",2026-12-11
 e:ch_78rp397eab,"own schedule: Ligue 1+ 8 is an event channel of Ligue 1+ that carries one of the simultaneous matches of a multiplex (ligue1.com: Toulouse-Troyes on Ligue 1+ 8 while Angers-Lorient is on Ligue 1+ 7, 25 Oct 17:15), not the parent's programmes",2026-12-17
+e:ch_78rwc347ws,doubt: CKVP is not on Wikipedia's CTV2 station list; no page showed its schedule,2026-12-27
 e:ch_7929501e57,doubt: no page shows the schedule of World Poker Tour Germany (Pluto) against the US channel; netzwelt only lists a live stream,2026-12-21
 e:ch_7a6aznkm71,"doubt: no page shows what the DACH+ edition of Pluto TV Serie carries; the Pluto pages give only the US guide, no German schedule to compare",2026-12-20
 e:ch_7espps7jp9,"own schedule: Ligue 1+ 7 is an event channel of Ligue 1+ that carries one of the simultaneous matches of a multiplex (ligue1.com: Angers-Lorient on Ligue 1+ 7 while Toulouse-Troyes is on Ligue 1+ 8, 25 Oct 17:15), not the parent's programmes",2026-12-17
 e:ch_7svht1nprp,doubt: pluto.tv MTV Biggest Pop page is the US one with no schedule and no Canadian feed; simulcast not provable,2026-12-09
 e:ch_81hs9qpeeh,"doubt: en.wikipedia France 24 lists KPVT-LD (2.5, Las Vegas) among US stations carrying France 24 but not in which language (the English line-up is the likely one) nor whether all day",2026-12-07
+e:ch_8227x75k2f,doubt: CHCJ is not on Wikipedia's CTV2 station list; no page showed its schedule,2026-12-27
 e:ch_87d103wfrr,"doubt: whether Pluto TV Canada's Mission Impossible runs the US schedule. pluto.tv shows the US channel, dedicated to the 1960s series, with no schedule on the page; no Canadian listing found to compare times",2026-12-10
 e:ch_893jcfcm74,"Own schedule: Ligue 1+ 5 is an event channel for parallel/multiplex matches (ligue1.com: e.g. ESTAC-Paris FC on Ligue 1+ 5 while other matches were on 3, 4, 6), not a simulcast of Ligue 1+. Nothing to inherit.",2026-12-13
 e:ch_8f9mp1e0p8,"own schedule: Wikipedia says Rai Italia runs 4 zones each with a different localized schedule (Rai document: 4 palinsesti differenziati negli orari), so Rai Italia Asia is not a simulcast of the Rai Italia guide",2026-12-17
 e:ch_8gmy97kknz,"own schedule: Wikipedia says Rai Italia runs 4 zones each with a different localized schedule, so Rai Italia South Americas is not a simulcast of the Rai Italia guide",2026-12-17
 e:ch_8hd2c37ke7,"doubt: whether Pluto TV Comedy CA runs the US schedule; the Pluto page opened is the US edition (Bad Santa, Scrooged) and shows no Canadian schedule",2026-12-10
 e:ch_8rwynss1px,doubt: Trace Gospel has separate African feeds (lyngsat: Trace Gospel English Speaking Africa) but no schedule found to compare with Trace Gospel's; tracegospel.tv unreachable (certificate error),2026-12-07
+e:ch_8vqspwa31r,doubt: Wikipedia lists CHWI Windsor as a CTV2 O&O; no page showed whether its schedule matches the CTV2 feed outside local slots,2026-12-27
 e:ch_95rk5qg8jz,"doubt: the website given (fr.trace.tv/trace-urban) now redirects to trace.plus and shows no schedule, so a simulcast of Trace Urban by Trace Urban International HD is unproven",2026-12-08
 e:ch_99k709kap8,doubt: no schedule found for Trace Urban Africa Franco; fr.trace.tv/trace-urban now redirects to trace.plus with no schedule,2026-12-07
 e:ch_9dcj0khqeb,"doubt: pluto.tv Gunsmoke page shows only the US channel, no schedule and nothing on the Canadian feed; whether Gunsmoke CA runs the US schedule at the same times cannot be checked",2026-12-09
@@ -229,6 +234,7 @@ e:ch_h9a2c74v3t,doubt: whether Pluto TV Anime CA runs the US schedule; the Pluto
 e:ch_h9wedxh927,doubt: Pluto TV Dynasty page is the US site with no schedule and no Canada mention; Pluto TV Canada lists seen do not name Dynasty; a CA simulcast is unproven,2026-12-09
 e:ch_ht3nzvevz1,"doubt: pluto.tv channel pages show only the US edition and no guide; Pluto TV Canada programmes its own line-up (Corus), whether Sci-Fi CA simulcasts the US channel is not shown",2026-12-11
 e:ch_hxrd5qhv5k,"doubt: en.wikipedia France 24 lists WTBS-LD (26.4, Atlanta) among US stations carrying France 24 but not in which language (the English line-up is the likely one) nor whether all day",2026-12-07
+e:ch_hyz88akm35,"doubt: Wikipedia lists CJDC Dawson Creek (BC) as a CTV2 secondary carrier, former CBC affiliate, western time zone; no page showed its schedule against the CTV2 feed",2026-12-27
 e:ch_jgmn7xfhg6,"own schedule: jechange.fr says Ligue 1+ event channels (321-329) carry the other matches played at the same time as the main channel's headline match, active on match nights; not a simulcast of Ligue 1+, so no inherited guide",2026-12-14
 e:ch_jjq9h3sjce,doubt: no page found that says whether Al Aoula Inter simulcasts Al Aoula at the same times; Wikipedia lists no such feeds,2026-12-13
 e:ch_jtmjj3z8b3,"doubt: no Dutch DAZN 1 schedule could be read to compare with DAZN 1 UK's (Serie A shows, Courchevel slalom); DAZN NL has its own rights, so a simulcast is not shown",2026-12-22
@@ -246,6 +252,7 @@ e:ch_m3x74s32sn,doubt: Terra Mater WILD English launched 2025 for English-speaki
 e:ch_mekd2xsj5r,doubt: no schedule found for Trace Urban Caribbean and Indian Ocean; fr.trace.tv/trace-urban now redirects to trace.plus with no schedule,2026-12-07
 e:ch_mqhcqr9mqa,doubt: no page found describing The Pet Collective Germany or comparing its schedule with the US channel,2026-12-21
 e:ch_msjsyp9n53,"doubt: the pages found only the US Pluto TV World Poker Tour listings and no Italian channel schedule, so whether World Poker Tour Italy repeats the US channel at the same times is unknown",2026-12-17
+e:ch_mvwrn56250,doubt: Wikipedia lists CHRO Pembroke/Ottawa as a CTV2 O&O; no page showed whether its schedule matches the CTV2 feed outside local slots,2026-12-27
 e:ch_n3ry7yz0kv,"doubt: no page shows what the GB edition of Pluto TV Food (de) carries; the Pluto pages give only the US guide, no GB or German schedule to compare",2026-12-20
 e:ch_n50vpt7gtc,"doubt: the German Eurosport 1 has its own schedule and commentary (ran.joyn.de: Engelberg ski jumping live on Eurosport 1 Germany Saturday 16:00), not shown to be the French Eurosport 1's; no simulcast proven",2026-12-19
 e:ch_n7hxx8wncw,"doubt: no Canadian Nicktoons schedule found; search results show Corus closed Nickelodeon Canada on 1 Sep 2025 and programmed its kids channels itself, not as US simulcasts; the Wikipedia page for Canadian Nicktoons gave 404",2026-12-10
@@ -278,10 +285,12 @@ e:ch_rj23p28pba,"Wikipedia (BabyTV): BabyTV closed in Italy on 1 October 2022, w
 e:ch_rn6rewx4tj,doubt: HD version of DAZN 2 NL; no Dutch DAZN schedule could be read to compare with DAZN 2 UK's,2026-12-22
 e:ch_rt2s0tq4wp,"own schedule: Pluto TV Crime GB is the English UK channel (viewersvault UK Pluto list: Crime, channel 100, English), while its parent shows German titles (Broadchurch: Verdacht)",2026-12-19
 e:ch_rtsvjjgrez,"doubt: DAZN 1 (NL) is listed as a DAZN Benelux linear channel but no page shows its schedule; it likely has its own Dutch sport rights, not the UK feed",2026-12-21
+e:ch_rxap2kc0yz,"doubt: Wikipedia lists CFTK Terrace (BC) as a CTV2 secondary carrier, Pacific time, former CBC affiliate; no page showed its schedule against the CTV2 feed",2026-12-27
 e:ch_s2aht7477s,"doubt: Samsung TV Plus Canada lists Filmrise Westerns (1488) but shows no schedule, filmrise.com lists none; same programmes as the US channel unproven",2026-12-09
 e:ch_sf14n6kwcq,doubt: lovetvchannels.com lists Spanish and Neutral Spanish versions of Love The Planet but no schedule; which version the parent's guide is remains unproven,2026-12-14
 e:ch_sh966dxb8k,doubt: the Pluto TV page for The Love Boat returns 404; no CA schedule found to compare with the US channel.,2026-12-13
 e:ch_sk6vwv8rzk,doubt: no page found that says whether Al Aoula Middle East simulcasts Al Aoula at the same times; Wikipedia lists no such feed,2026-12-13
+e:ch_ss6e788rh9,"doubt: the Pluto TV page given opens on the US live guide, which does not show this Canadian channel's schedule, so it is unknown whether it airs Alerte à Malibu (US) at the same times",2026-12-27
 e:ch_svh4x28y6n,"doubt: the pages opened name nothing that K31CT-D (a US low-power station) carries: rabbitears.info returned an empty result and the search results were about other transmitters; US stations carry France 24 English (pbs.org), not the French parent's line-up, so a guide is not inherited without a page that shows it",2026-12-07
 e:ch_swz1g1g26g,"doubt: telefonino.net and punto-informatico (list of 18 November 2026) list Pluto TV Italy's own western channel among its Film channels. The parent's guide is German Pluto TV Western, with German titles (Südlich des Himmels - Westlich der Hölle, Der Siebente Ist Dran); no page shows that the Italian channel airs the same films at the same times",2026-12-15
 e:ch_sz1atbvmg0,"doubt: Xataka shows The Pet Collective in Spain on Samsung TV Plus dial 4164 as looping pet videos with no presenters, unlike the US guide's named shows (Animals Unscripted, Best Pets of the Month); no Spain schedule found to compare",2026-12-14
@@ -319,6 +328,7 @@ e:ch_z6mx0y7450,doubt: Canal+ en clair has its own schedule; not checked against
 e:ch_zak178hz28,doubt: no page shows MovieSphere FR's schedule or that it simulcasts the US MovieSphere; searches found only the US channel on Samsung TV Plus,2026-12-07
 e:ch_zb685emvst,"own schedule: L'Équipe Live 1 is a digital channel that carries extra live events in parallel with the main L'Équipe channel (alloforfait.fr, themedialeader.fr), not the parent's programmes",2026-12-07
 e:ch_zb79fss6zr,doubt: no page found that says whether Al Aoula Inter HD simulcasts Al Aoula at the same times; Wikipedia lists no such feeds,2026-12-13
+e:ch_zbbh9vszz9,doubt: Wikipedia lists CHRO Pembroke/Ottawa as a CTV2 O&O (duplicate of CHRO-DT); no page showed its schedule against the CTV2 feed,2026-12-27
 e:ch_zbmbkkj5r6,doubt: MovieSphere by Lionsgate is on Samsung TV Plus Germany (kino.de list) but no page shows whether its schedule is the US channel's (German films are usually dubbed and licensed separately),2026-12-19
 e:ch_zcbq7vgaza,doubt: Eurosport 1 Portugal is a Portuguese-language feed with its own rights in Portugal (Arcom's pan-Portuguese Eurosport 1 agreement); no Portuguese schedule could be found to compare with Eurosport 1 France,2026-12-20
 e:ch_zgd2dxcgjt,"Wikipedia (CHLF-TV) shows CHLF-TV was the callsign of TFO's over-the-air relays, all shut down by December 2012: no current channel to give TFO's guide; the registry should mark it closed",2026-12-11
@@ -333,6 +343,7 @@ e:ch_zzsvq1c910,"doubt: Pluto TV Canada's crime line-up has Canadian channels an
 f:beinsports-fr,"beinsports.com/fr-fr/tv-guide still answers at the same address (the 'Grille TV beIN SPORTS 1, 2' page, schedule rendered by script); the grabber read no channel once, no source file to change",2026-12-08
 f:beinsports-mena,"beinsports.com/en-mena/tv-guide still answers at the same address (TV Guide & Schedules page, schedule rendered by script); the grabber read no channel once",2026-12-08
 f:canalplus-overseas,"grabber read no channel: the lists canalplus.com_re/_pf/_nc still exist in iptv-org/epg (address unchanged) and canalplus.com answers 403 to curl from here, the website refusing requests from GitHub as noted in sources/fr/canalplus.toml; feed added today, comes back if it keeps failing",2026-12-15
+f:iptv-epg-es,"truncated download once: the address is unchanged, iptv-epg.org still lists https://iptv-epg.org/files/epg-es.xml.gz and curl -I answers 302 to the file; comes back if it fails again",2026-12-27
 f:meo-pt,"doubt: grabber read no channel; the meo.pt site answers (https://www.meo.pt/tv) but its old guide page returns 404 and the grabber's POST API cannot be checked with a HEAD; the API address is in the iptv-org/epg grabber, not in sources/, so nothing to fix here; comes back if it keeps failing",2026-12-12
 f:telecablesat-fr,"doubt: tv-programme.telecablesat.fr answers 403 to curl and cannot be fetched, so a move cannot be checked; a passing grabber failure is likely, it comes back if it keeps failing",2026-12-08
 u:epgshare01-be:13EME.RUE.be,doubt: French channel carried in be; fr edition ch_jjr6pg4pek not proven for this feed,2026-12-05
@@ -797,6 +808,14 @@ u:iptv-epg-fr:TelefilmsRomance24_24.fr,"doubt: no registry candidate found by ep
 u:iptv-epg-fr:VIAMirabelle.fr,"doubt: no registry candidate found by epg find (also listed as MirabelleTV.fr in xmltvfr), not verified on the web",2026-12-04
 u:iptv-epg-fr:Vox.fr,"doubt: VOX exists as de/at/no in registry, French feed edition not provable",2026-12-04
 u:iptv-epg-fr:VoxAfrica.fr,doubt: Vox Africa only a uk channel in registry; edition not checked,2026-12-03
+u:iptv-epg-fr:b4umusic.fr,"doubt: Wikipedia says B4U Music has four regional versions with local programming; the registry has only the Indian one (and ATN B4U Music ca), the feed's version (probably UK/Europe) could not be identified",2026-12-27
+u:iptv-epg-fr:deluxemusictveurope.fr,"doubt: Deluxe Music's German schedule on tvmovie.de (Countdown Deluxe XXL 11-14, Best of You 18-22 on 27 Dec) does not match this 'Europe' guide (Countdown 09:00, Best of You 14:00 CET, Karaoke/Disco Deluxe absent); a separate European feed not in the registry, not EMCI TV",2026-12-27
+u:iptv-epg-fr:foodnetwork.fr,"doubt: Orange's English bouquet lists Food Network (channel 415) in France without saying which edition; the registry has UK, EMEA, US and other editions and this guide's US-style titles do not settle which one; not Cartoon Network",2026-12-27
+u:iptv-epg-fr:franceculture.fr,"France Culture is a Radio France radio station (Wikipedia), not a TV channel: nothing to map",2026-12-27
+u:iptv-epg-fr:hopechannel.fr,"doubt: programmes are German (Das Wort, Tischreden, ERF: Mensch, Gott!), not Hope Channel Français; German Hope Channel is now HopeTV (EUD news) but these titles could not be matched to it",2026-12-27
+u:iptv-epg-fr:lcpminusanminusps.fr,"doubt: 'LCP-AN-PS' names the shared parliamentary channel (LCP ch_ghxapqcyym, publicsenat.fr: LCP and Public Sénat share it) but its programmes look like LCP-AN's only; could not tell LCP from LCP – AN",2026-12-27
+u:iptv-epg-fr:lcppublicsénat.fr,"doubt: LCP and Public Sénat share one TNT channel half-time each (publicsenat.fr); this guide shows only Public Sénat slots, so it may be the shared channel (LCP ch_ghxapqcyym) or Public Sénat 24/24: could not tell which",2026-12-27
+u:iptv-epg-fr:rakutentvtopmovies.fr,"doubt: alloforfait lists 'Top Films – Rakuten TV' in France, but this guide gives English titles (Match Point, Lions for Lambs), which may be another country edition (UK); edition not provable",2026-12-27
 u:plex-fr:6430aa45fc3be5947780904e-5ef11487d33ab9004048a1d3,"doubt: BOOT is in the Plex France list but no page says what channel it is (owner, website); not in the registry by find; not checkable, so not reported as missing",2026-12-17
 u:plex-fr:6430aa45fc3be5947780904e-5f0ff266d71dcb00449ec030,"doubt: WeatherSpy is in the Plex France list, but the registry has five WeatherSpy channels (au, br, ca, mx, us) and no page said which feed Plex France gives",2026-12-17
 u:plex-fr:6430aa45fc3be5947780904e-5f6b8e7900b0950040d0f2b2,"doubt: plex-fr gives two 'The World Poker Tour' channels (this one in English, the other in Spanish) and Plex's French guide lists one 'The World Poker Tour' (alloforfait.fr/tv/plex); which is the registry's World Poker Tour France is open",2026-12-15
