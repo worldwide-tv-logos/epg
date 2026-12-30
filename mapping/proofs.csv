@@ -167,7 +167,10 @@ epgshare01-ch,kabel.eins.CLASSICS.ch,ch_2asv76p4wm,https://www.tvmovie.de/tv/sen
 epgshare01-ch,kabel.eins.Doku.ch,ch_7pmx9863j2,https://www.tvmovie.de/tv/sender-kabel-eins-doku,2026-12-13
 epgshare01-es,TCM.es,none,https://www.formulatv.com/programacion/tcm/manana/,2026-12-14
 epgshare01-fr,ART.AFLAM.1.fr,ch_6j1tsefk40,https://en.wikipedia.org/wiki/Arab_Radio_and_Television_Network,2026-12-08
+epgshare01-fr,BFM.NICE.COTE.D'AZUR.fr,ch_d2k51xhkj3,https://www.nice-premium.com/?p=289416,2026-12-30
 epgshare01-fr,Canal.11.fr,ch_4xhxjx43jg,https://en.wikipedia.org/wiki/Canal_11_(Portugal),2026-12-12
+epgshare01-fr,Chérie.25.fr,ch_aqhjqwx8s0,https://en.wikipedia.org/wiki/RMC_Life,2026-12-30
+epgshare01-fr,Euronews.fr,ch_p451t89ekf,https://alloforfait.fr/tv/pluto-tv,2026-12-30
 epgshare01-fr,OLPLAY.fr,ch_k627a0gnqk,https://alloforfait.fr/?p=88106,2026-12-08
 epgshare01-fr,REAL.MADRID.TV.fr,ch_6h2v0v4rek,https://en.wikipedia.org/wiki/Real_Madrid_TV,2026-12-08
 epgshare01-fr,Rotana.Comedy.fr,ch_rf17c6sfrz,https://elcinema.com/en/tvguide/1358,2026-12-08
@@ -217,6 +220,7 @@ iptv-epg-ch,kabeleins.ch,ch_8xjm1jjqmx,https://www.horizont.net/schweiz/nachrich
 iptv-epg-ch,kabeleinsDoku.ch,ch_7pmx9863j2,https://www.tvmovie.de/tv/sender-kabel-eins-doku,2026-12-13
 iptv-epg-ch,kabeleinsclassics.ch,ch_2asv76p4wm,https://www.tvmovie.de/tv/sender-kabel-eins-classics,2026-12-13
 iptv-epg-de,QVC.de,none,https://search.ch/tv/qvc.fr.html,2026-12-13
+iptv-epg-fr,BFMNICECOTED'AZUR.fr,ch_d2k51xhkj3,https://www.nice-premium.com/?p=289416,2026-12-30
 iptv-epg-fr,ant1europe.fr,ch_p5e8pzyfrq,https://en.wikipedia.org/wiki/ANT1_Europe,2026-12-27
 iptv-epg-fr,aoulainternational.al,ch_jjq9h3sjce,https://en.wikipedia.org/wiki/Al_Aoula,2026-12-27
 iptv-epg-fr,bbcnewseurope.fr,ch_5zrdyn4d00,https://www.tvmaze.com/networks/696/bbc-news-europe,2026-12-28
@@ -335,7 +339,16 @@ plutotv-fr,60549d97cd7b090007c73314,ch_czs864c280,https://raw.githubusercontent.
 plutotv-fr,60afaa535580be0007ac9ee4,ch_znqfvqmpcx,https://raw.githubusercontent.com/iptv-org/epg/master/sites/i.mjh.nz/i.mjh.nz_pluto.channels.xml,2026-12-22
 plutotv-fr,60afae68a7fc50000737186d,ch_f5kcb1vezt,https://raw.githubusercontent.com/iptv-org/epg/master/sites/i.mjh.nz/i.mjh.nz_pluto.channels.xml,2026-12-22
 plutotv-fr,611e75226b7f420007c3f319,ch_73mc3gmcpe,https://raw.githubusercontent.com/iptv-org/epg/master/sites/i.mjh.nz/i.mjh.nz_pluto.channels.xml,2026-12-22
+plutotv-fr,612e044c970e6f00083bcf3b,ch_8299ty2mzn,https://alloforfait.fr/tv/pluto-tv,2026-12-30
+plutotv-fr,6231ec93779a9d00079ba8e2,ch_gx0mg7tk28,https://alloforfait.fr/tv/pluto-tv,2026-12-30
 plutotv-fr,684bf01df7d8b74b625b7dd1,ch_8be9t3qggw,https://www.universfreebox.com/?p=584932,2026-12-17
+plutotv-fr,6a6a02bd93ac783fe20d1bf7,ch_0ns9brz3m7,https://alloforfait.fr/tv/pluto-tv,2026-12-30
+xmltvfr,AzurTV.fr,ch_d2k51xhkj3,https://www.nice-premium.com/?p=289416,2026-12-30
+xmltvfr,Euronews.fr,ch_p451t89ekf,https://alloforfait.fr/tv/pluto-tv,2026-12-30
+xmltvfr,FightSports.fr,ch_rgdqe5jp3z,https://www.tv-direct.fr/live/fight-sports-tv/,2026-12-30
+xmltvfr,NickelodeonPlus1.fr,ch_mnsp1d6918,https://en.wikipedia.org/wiki/Nickelodeon_(French_TV_channel),2026-12-30
+xmltvfr,PenthousePassion.fr,ch_y8pz4fvnab,https://en.wikipedia.org/wiki/Penthouse_HDTV,2026-12-30
 xmltvfr,RTSDeux.ch,ch_3ffv2bhnnp,https://search.ch/tv/tsr2.fr.html,2026-12-17
 xmltvfr,RTSUn.ch,ch_sdpqmrq3jv,https://search.ch/tv/tsr1.fr.html,2026-12-17
 xmltvfr,RealMadridTV.es,none,https://www.formulatv.com/programacion/real-madrid-tv/manana/,2026-12-10
+xmltvfr,StingrayCMusic.uk,ch_6zqmqmc33p,https://en.wikipedia.org/wiki/Stingray_CMusic,2026-12-30

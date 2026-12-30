@@ -126,6 +126,7 @@ d:ch_z4mmeztteh:iptv-epg-es:epgshare01-es,"doubt: iptv-epg-es shows the filler '
 d:ch_z7vw05c4qh:iptv-epg-es:epgshare01-es,"doubt: same AMC Living titles, epgshare01-es 2 h apart; no current listing found on the web to tell which is right",2026-12-03
 d:ch_z7vw05c4qh:iptv-epg-es:orangetv-es,"doubt: same programmes, agree once orangetv-es is moved +2h; which is shifted could not be checked",2026-12-04
 d:ch_znj7dw0a0w:iptv-epg-pl:epgshare01-pl,"filler title 'Brak zaplanowanych emisji' registered as no_guide, epgshare01-pl is then chosen",2026-12-04
+e:ch_05k95jgatj,"Wikipedia: CHNB-DT Saint John NB is a Global O&O (relays Charlottetown, Fredericton, Moncton) in Atlantic time with its own local newscasts; not a same-time copy of the parent's guide",2026-12-30
 e:ch_078x2kds6t,"Wikipedia Global Television Network: CFRE is Global Regina, an O&O with its own local newscasts and a Central-time lineup (station lineups vary with time zones, no main schedule apart from news): not a simulcast, no inheritance",2026-12-28
 e:ch_0cwq7wcq66,"doubt: Wikipedia lists CIVI Victoria as a CTV2 O&O with its own evening news, on Pacific time; no page showed its schedule against the CTV2 feed",2026-12-27
 e:ch_0j9z2p5jgc,doubt: what CFGS-DT shows outside news. https://en.wikipedia.org/wiki/Noovo says CFGS-DT Gatineau is an affiliate owned by RNC Media that produces its own local newscasts; the page does not say whether it carries the rest of the Noovo schedule unchanged,2026-12-10
@@ -227,17 +228,22 @@ e:ch_eyh3qs6fk0,Spanish Wikipedia: Antena 3 Canarias was a separate channel for 
 e:ch_ffaj1fnshs,"doubt: no page found that describes 'El 33 Originals' (3Cat lists only El 33), so its schedule could not be compared with El 33",2026-12-13
 e:ch_fjhcbpxk1e,"Wikipedia Global Television Network: no main schedule apart from news, station lineups vary with time zones, each O&O airs its own local newscasts; not a simulcast of the Global guide; CFHO-TV not listed there: no inheritance",2026-12-28
 e:ch_fnf2h0ndhk,"doubt: pluto.tv Happy Days page is the US one, no times and no Canadian feed; simulcast with the US channel not provable",2026-12-09
+e:ch_fw60gbnpw4,"Wikipedia: CHBC-DT Kelowna BC is a Global O&O with its own local newscasts (morning, noon, supper-hour, late) and in Pacific time, so neither a same-time simulcast nor an approx of the parent's guide",2026-12-30
 e:ch_fwfd1mepfb,doubt: tv.lovenature.com has no schedule and no mention of a Czech or 4K edition; what Love Nature 4K Czechia airs cannot be checked,2026-12-09
 e:ch_g045aac8km,"doubt: Pluto TV's Spanish live page does not list the German Western channel's films (Buckskin, Das Brandmal, The Lonely Man); the ES edition's schedule could not be compared",2026-12-14
 e:ch_g22xva4627,doubt: Wikipedia mentions localised Spanish-language BabyTV feeds but nothing on whether the Spain feed follows the UK schedule at the same times,2026-12-13
 e:ch_gapjw80dy5,"doubt: yestv.com has a separate Edmonton (CKES) schedule, and Alberta runs shows an hour later in local time (e.g. Bones 11PM ON / 12AM AB), so it is not a same-time simulcast of the parent; the per-station schedule was not compared",2026-12-13
 e:ch_grer6s51fn,doubt: WQPT 24.2 carries Deutsche Welle (en.wikipedia.org/wiki/WQPT-TV) but no page says it is a live full-time simulcast of DW English rather than a delayed or partial relay,2026-12-19
+e:ch_gthkt77886,"Wikipedia: CHKL-DT (Penticton/Vernon relays) is a BC transmitter in Pacific time, linked to the BC stations; not a same-time copy of the parent's guide",2026-12-30
 e:ch_gx4wvfv1sg,"Own schedule: Ligue 1+ 9 is one of the operators' event channels for parallel matches (selectra: event-channel ranges per operator), not a simulcast of Ligue 1+. Nothing to inherit.",2026-12-13
+e:ch_gy8bs88q2a,"Wikipedia: CHKM-DT Kamloops is a BC transmitter linked to CHAN-DT (Global BC), Pacific time with BC local news; not a same-time copy of the parent's guide",2026-12-30
 e:ch_gz45cctb41,"DAZN 2 Germany has its own German sports schedule (Sky and Vodafone linear channel), not DAZN 2 UK's",2026-12-18
 e:ch_gzycpxx3bq,"doubt: Equidia Racing Mag has its own schedule, not checked",2026-12-06
 e:ch_h6hjddp1ds,"doubt: no FilmRise Sci-Fi channel on Samsung TV Plus Canada's list, filmrise.com lists no channels or schedules; what the CA edition shows is unproven",2026-12-09
 e:ch_h9a2c74v3t,doubt: whether Pluto TV Anime CA runs the US schedule; the Pluto page opened is the US edition and does not show Kyo Kara Maoh!,2026-12-10
 e:ch_h9wedxh927,doubt: Pluto TV Dynasty page is the US site with no schedule and no Canada mention; Pluto TV Canada lists seen do not name Dynasty; a CA simulcast is unproven,2026-12-09
+e:ch_hhb4zvd1g2,"Wikipedia: CHEX (Peterborough, relay CHEX-DT-2 Oshawa) is a Global O&O with its own local news since 2016; not a copy of the parent's guide",2026-12-30
+e:ch_hmbvnnv279,Wikipedia: CHBC (Kelowna BC) is a Global O&O with its own local newscasts in Pacific time; not a same-time copy of the parent's guide,2026-12-30
 e:ch_ht3nzvevz1,"doubt: pluto.tv channel pages show only the US edition and no guide; Pluto TV Canada programmes its own line-up (Corus), whether Sci-Fi CA simulcasts the US channel is not shown",2026-12-11
 e:ch_hxrd5qhv5k,"doubt: en.wikipedia France 24 lists WTBS-LD (26.4, Atlanta) among US stations carrying France 24 but not in which language (the English line-up is the likely one) nor whether all day",2026-12-07
 e:ch_hyz88akm35,"doubt: Wikipedia lists CJDC Dawson Creek (BC) as a CTV2 secondary carrier, former CBC affiliate, western time zone; no page showed its schedule against the CTV2 feed",2026-12-27
@@ -260,6 +266,7 @@ e:ch_mekd2xsj5r,doubt: no schedule found for Trace Urban Caribbean and Indian Oc
 e:ch_mqhcqr9mqa,doubt: no page found describing The Pet Collective Germany or comparing its schedule with the US channel,2026-12-21
 e:ch_msjsyp9n53,"doubt: the pages found only the US Pluto TV World Poker Tour listings and no Italian channel schedule, so whether World Poker Tour Italy repeats the US channel at the same times is unknown",2026-12-17
 e:ch_mvwrn56250,doubt: Wikipedia lists CHRO Pembroke/Ottawa as a CTV2 O&O; no page showed whether its schedule matches the CTV2 feed outside local slots,2026-12-27
+e:ch_mwafvtdgcd,Wikipedia: CHNB Saint John NB is a Global O&O in Atlantic time with its own local newscasts; not a same-time copy of the parent's guide,2026-12-30
 e:ch_n3ry7yz0kv,"doubt: no page shows what the GB edition of Pluto TV Food (de) carries; the Pluto pages give only the US guide, no GB or German schedule to compare",2026-12-20
 e:ch_n50vpt7gtc,"doubt: the German Eurosport 1 has its own schedule and commentary (ran.joyn.de: Engelberg ski jumping live on Eurosport 1 Germany Saturday 16:00), not shown to be the French Eurosport 1's; no simulcast proven",2026-12-19
 e:ch_n7hxx8wncw,"doubt: no Canadian Nicktoons schedule found; search results show Corus closed Nickelodeon Canada on 1 Sep 2025 and programmed its kids channels itself, not as US simulcasts; the Wikipedia page for Canadian Nicktoons gave 404",2026-12-10
@@ -269,6 +276,7 @@ e:ch_njysrwn9hm,doubt: no page shows what Tastemade Germany airs nor that it sim
 e:ch_nn87s6dmgr,"doubt: Wikipedia lists KSMQ-TV 15.2 as a DW carrier, but no page says whether it relays DW English all day at the same times",2026-12-18
 e:ch_npqc6z9cgb,doubt: whether Pluto TV Crime Drama CA runs the US schedule; the Pluto page opened is the US edition with no schedule,2026-12-10
 e:ch_npsez1ef8v,"doubt: Wikipedia lists WDSC-TV 15.3 as a DW carrier, but no page says whether it relays DW English all day at the same times",2026-12-18
+e:ch_p1q121pxbb,"Wikipedia: CHEX-DT Peterborough is a Global O&O with its own local news since 2016; Global O&Os air local morning, noon, supper-hour and late newscasts, so the parent's guide is not its schedule",2026-12-30
 e:ch_p6aykd3zxq,"doubt: Wikipedia shows CKAL-DT Calgary has its own CityNews Calgary at 6 and 11 p.m., Mountain time, two hours behind Toronto; whether it shows Toronto's programmes at local times (a shift) is unproven, citytv.com refused the fetch",2026-12-08
 e:ch_p7yfgx51bf,Wikipedia shows KKPM-CD airs theDove TV (Christian) and is not a Telelatino (TLN Canada) station: its guide is not the parent's; the registry edition looks wrong,2026-12-11
 e:ch_p9zx9r0601,"doubt: Equidia Racing 1 has its own schedule, not checked",2026-12-06
@@ -299,6 +307,7 @@ e:ch_sf14n6kwcq,doubt: lovetvchannels.com lists Spanish and Neutral Spanish vers
 e:ch_sh966dxb8k,doubt: the Pluto TV page for The Love Boat returns 404; no CA schedule found to compare with the US channel.,2026-12-13
 e:ch_sh9b3m82qq,"doubt: K32EB-D is not among CKVR-DT's listed rebroadcasters (CHCJ-DT, CKVP-DT) on Wikipedia; no page shows what it carries; CTV2 stations air their own local news",2026-12-28
 e:ch_sk6vwv8rzk,doubt: no page found that says whether Al Aoula Middle East simulcasts Al Aoula at the same times; Wikipedia lists no such feed,2026-12-13
+e:ch_skycg0yext,"Wikipedia: CHFD-DT Thunder Bay is an affiliate owned by Dougall Media (Global Thunder Bay, formerly CTV), with its own lineup; not a simulcast of the parent",2026-12-30
 e:ch_ss6e788rh9,"doubt: the Pluto TV page given opens on the US live guide, which does not show this Canadian channel's schedule, so it is unknown whether it airs Alerte à Malibu (US) at the same times",2026-12-27
 e:ch_svh4x28y6n,"doubt: the pages opened name nothing that K31CT-D (a US low-power station) carries: rabbitears.info returned an empty result and the search results were about other transmitters; US stations carry France 24 English (pbs.org), not the French parent's line-up, so a guide is not inherited without a page that shows it",2026-12-07
 e:ch_swz1g1g26g,"doubt: telefonino.net and punto-informatico (list of 18 November 2026) list Pluto TV Italy's own western channel among its Film channels. The parent's guide is German Pluto TV Western, with German titles (Südlich des Himmels - Westlich der Hölle, Der Siebente Ist Dran); no page shows that the Italian channel airs the same films at the same times",2026-12-15
@@ -340,6 +349,7 @@ e:ch_zb79fss6zr,doubt: no page found that says whether Al Aoula Inter HD simulca
 e:ch_zbbh9vszz9,doubt: Wikipedia lists CHRO Pembroke/Ottawa as a CTV2 O&O (duplicate of CHRO-DT); no page showed its schedule against the CTV2 feed,2026-12-27
 e:ch_zbmbkkj5r6,doubt: MovieSphere by Lionsgate is on Samsung TV Plus Germany (kino.de list) but no page shows whether its schedule is the US channel's (German films are usually dubbed and licensed separately),2026-12-19
 e:ch_zcbq7vgaza,doubt: Eurosport 1 Portugal is a Portuguese-language feed with its own rights in Portugal (Arcom's pan-Portuguese Eurosport 1 agreement); no Portuguese schedule could be found to compare with Eurosport 1 France,2026-12-20
+e:ch_zd772m4z4t,"doubt: the Global Television Network page does not list CHBL-TV; Global stations carry their own local newscasts and time-zone dependent lineups, so its schedule could not be matched to the parent's",2026-12-30
 e:ch_zgd2dxcgjt,"Wikipedia (CHLF-TV) shows CHLF-TV was the callsign of TFO's over-the-air relays, all shut down by December 2012: no current channel to give TFO's guide; the registry should mark it closed",2026-12-11
 e:ch_zhfxpekr72,"doubt: Eurosport Spain has its own rights and commentary (eurosport.es shows Spanish-market events, no Eurosport 1 listing), so it is not known to carry the French Eurosport 1 schedule; no listing found to compare",2026-12-13
 e:ch_zk825nhmcj,"doubt: no page found for The Pet Collective France or its schedule; only the US channel (fubo, IMDb TV) found",2026-12-07
@@ -841,6 +851,7 @@ u:plex-fr:6430aa45fc3be5947780904e-5f6b8e7900b0950040d0f2b2,"doubt: plex-fr give
 u:plex-fr:6430aa45fc3be5947780904e-5fc705d7598c41002da3d4dc,"doubt: Daystar Television Network (US Christian programmes) on plex-fr is not the candidate TTN TV; the registry has several Daystar channels (Daystar HD, Daystar TV Canada, Daystar TV WIRS/WTCV) and Plex's French guide list on alloforfait does not name it, so which one is open",2026-12-15
 u:plex-fr:6430aa45fc3be5947780904e-606605549dbfca002d2ae873,"doubt: the pages show TNA Wrestling Channel in the Plex France list and TNA FAST channels on Plex, but the registry has two possible channels, TNA Wrestling Channel ch_8z5x7tkw2g (pl) and IMPACT Wrestling ch_stw3vtc0j0 (us, TNA's former name); no page says which one Plex carries",2026-12-17
 u:plex-fr:6430aa45fc3be5947780904e-614e286b2bac097ffd6fd6ab,"doubt: Documentary+ is in the Plex France list, but the registry has Documentary+ and Documentary+ International; could not find which one Plex serves in France",2026-12-18
+u:plex-fr:6430aa45fc3be5947780904e-6164a963766ab4f9f57e81b1,"doubt: no page found showing a Plex live channel named Camp Spoopy, nor that it is the registry's Camp Spoopy (us)",2026-12-30
 u:plex-fr:6430aa45fc3be5947780904e-61d73ab0a7b7c7f703418516,"doubt: Bloomberg TV is in the Plex France list, but the registry has the main channel and several regional editions (Europe, US feeds), and the programmes (The Close, Daybreak Europe) could fit more than one",2026-12-18
 u:plex-fr:6430aa45fc3be5947780904e-62d1a58e520656fda09e609d,"doubt: Shemaroo Bollywood is in the Plex France list, but the registry has Shemaroo Bollywood and Shemaroo Bollywood US; could not tell which feed Plex France carries",2026-12-18
 u:plex-fr:6430aa45fc3be5947780904e-62d7f68fb19cbf65dc7bef7d,"doubt: two registry channels fit, Stingray Classica (ca, ch_e2sketv6dc) and Classica (us, ch_0a22rk386e); could not tell which one this Plex stream is",2026-12-19
@@ -873,6 +884,8 @@ u:plutotv-fr:5f8ed3892ed7bb000741a1d2,"doubt: Pluto TV Inside is on Pluto TV Fra
 u:plutotv-fr:5f8ed4dbf6bb0800071ffbcb,"doubt: Pluto TV Polar is on Pluto TV France (alloforfait.fr/tv/pluto-tv); the registry has two possible channels, Pluto TV Polar (PlutoTVPolar.de, other name Polar+) and its edition Pluto TV Polar FR+, and no page says which one this guide is",2026-12-15
 u:plutotv-fr:611e6a9b4bb5790007a6f0f8,"doubt: Pluto TV Retro Toons is on Pluto TV France (alloforfait.fr/tv/pluto-tv); the registry has Pluto TV Retro Toons (.de) and its GB edition, no French one; no page says whether the .de channel is the French feed",2026-12-15
 u:plutotv-fr:65cca3e2ec452d0008af3a65,"doubt: alloforfait lists 'Ciné Western by Pluto TV' among Pluto TV France channels; the pages opened do not show whether the registry's Cine Western (ch_x5bdbymvg2, iptv-org CineWestern.fr) is that Pluto channel or another western channel",2026-12-16
+u:plutotv-fr:660c2a2d2433010008df7e92,"doubt: alloforfait shows FIFA+ on Pluto TV France, but the guide's titles are English; the page does not say whether it is FIFA+ French (ch_88njgm7wj1) or the international FIFA+ (ch_ce3enn01ha)",2026-12-30
+u:plutotv-fr:662a6309307fa30008196b4e,"doubt: Pluto TV France lists 'Plus Belle la Vie 2' (alloforfait), a second channel apart from the earlier 'Plus belle la vie – saisons 1 et 2'; the registry's 'Plus Belle La Vie' may be the first one, could not be settled",2026-12-30
 u:plutotv-fr:66b4990746762a00084c2f78,"doubt: Pluto TV 90's Classics is on Pluto TV France (alloforfait.fr/tv/pluto-tv), but the registry's only channel of that name is iptv-org PlutoTV90sClassics.de with no French edition; no page says whether that .de channel is the French feed or a German one",2026-12-15
 u:xmltvfr:ABXploreFR.fr,"doubt: only ABXplore (be) in registry, French edition not provable",2026-12-04
 u:xmltvfr:ACTUATV.be,"doubt: no registry candidate found by epg find, not verified on the web",2026-12-04
@@ -885,6 +898,7 @@ u:xmltvfr:AntenneCentre.be,"doubt: regional channel, no registry candidate found
 u:xmltvfr:AntenneReunionRadio.fr,"radio programmes, the registry channel is the TV Antenne Reunion",2026-12-03
 u:xmltvfr:Arewa24.af,"doubt: no registry candidate found by epg find, not verified on the web",2026-12-04
 u:xmltvfr:Arte.de,doubt: French-language listing of the German Arte; arte.de or arte.fr not provable,2026-12-05
+u:xmltvfr:BBCEarth.fr,"doubt: French-language BBC Earth exists only as the Africa edition on CANAL+ (22 French-speaking sub-Saharan countries, launched April 2026); not in the registry and the country to file it under could not be settled; the candidate BBC Earth (ca) is the English Canadian channel",2026-12-30
 u:xmltvfr:BBlack.fr,"doubt: several Bblack! channels possible, none proven",2026-12-03
 u:xmltvfr:BEIS.ca,"doubt: no registry candidate found by epg find, not verified on the web",2026-12-04
 u:xmltvfr:BFMJiraiDormirChezVous.fr,"doubt: no registry candidate found by epg find, not verified on the web",2026-12-04

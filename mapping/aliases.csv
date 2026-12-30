@@ -354,15 +354,18 @@ epgshare01-fr,Alaraby.2.fr,ch_ydzvjdr2fx
 epgshare01-fr,Arte...fr,none
 epgshare01-fr,BBC.NEWS.fr,ch_bwvfnw3wy6
 epgshare01-fr,BFM.MARSEILLE.PROVENCE.fr,ch_e9rm6c099b
+epgshare01-fr,BFM.NICE.COTE.D'AZUR.fr,ch_d2k51xhkj3
 epgshare01-fr,Benfica.TV.fr,ch_52s08dgrzf
 epgshare01-fr,CHADA.TV.fr,ch_hhxqn89y2p
 epgshare01-fr,CNBC.Europe.fr,ch_vy5ac4a2nh
 epgshare01-fr,Canal.11.fr,ch_4xhxjx43jg
 epgshare01-fr,Canal.Q.fr,ch_k80jk0kpr6
 epgshare01-fr,Chasse.et.Pêche.fr,ch_sebbc5n432
+epgshare01-fr,Chérie.25.fr,ch_aqhjqwx8s0
 epgshare01-fr,DAZN.1.fr,ch_rrvystdkbm
 epgshare01-fr,DW-TV.fr,ch_27cr2st4xk
 epgshare01-fr,E!.Entertainment.fr,ch_0x7tvwanrw
+epgshare01-fr,Euronews.fr,ch_p451t89ekf
 epgshare01-fr,France.2..fr,none
 epgshare01-fr,France.24.Anglais.fr,ch_7ndpsxcm7j
 epgshare01-fr,France.24.Arabe.fr,ch_2aa3e2jbpe
@@ -847,6 +850,7 @@ iptv-epg-fr,BFMDICIALPESDUSUD.fr,ch_qye1qv42gc
 iptv-epg-fr,BFMDICIHAUTE-PROVENCE.fr,ch_g401k2jjzk
 iptv-epg-fr,BFMGrandsReportages.fr,ch_r3qt39ex4g
 iptv-epg-fr,BFMMARSEILLEPROVENCE.fr,ch_e9rm6c099b
+iptv-epg-fr,BFMNICECOTED'AZUR.fr,ch_d2k51xhkj3
 iptv-epg-fr,BFMNORMANDIE.fr,ch_43grxq37fn
 iptv-epg-fr,BFMParis.fr,ch_skt0n7mnbm
 iptv-epg-fr,BFMTOULONVAR.fr,ch_3qgjqkmn04
@@ -1669,6 +1673,8 @@ plutotv-fr,611e71322f5f180007001dde,ch_ahegejaxay
 plutotv-fr,611e75226b7f420007c3f319,ch_73mc3gmcpe
 plutotv-fr,611e771e2f5f180007002224,ch_74t31rbycb
 plutotv-fr,611e7811eb9daf000764cbfd,ch_t4nmnfpznx
+plutotv-fr,612e044c970e6f00083bcf3b,ch_8299ty2mzn
+plutotv-fr,6231ec93779a9d00079ba8e2,ch_gx0mg7tk28
 plutotv-fr,625ec7a1c853fd00073b38fd,ch_kqr6w64f5y
 plutotv-fr,62f3e0522443200008c567d7,ch_rq34wcxfzx
 plutotv-fr,62f3e8ad2a8e8000077b013d,ch_964jvp5qb0
@@ -1676,6 +1682,7 @@ plutotv-fr,6380c94947c72b0007ee9a13,ch_dt9h9z9bem
 plutotv-fr,64bab8830e086a0009d44273,ch_wm0sq5eq2c
 plutotv-fr,654a58dbf9cc82000868f0fb,ch_1q8y6xb2hj
 plutotv-fr,684bf01df7d8b74b625b7dd1,ch_8be9t3qggw
+plutotv-fr,6a6a02bd93ac783fe20d1bf7,ch_0ns9brz3m7
 sfr-fr,LeFigaroLive.fr@SD,ch_qfd2sfyhh1
 sfr-fr,viaTelePaese.fr@SD,ch_r3qsbygnzd
 sky-de,1730SAT1Bayern.de@SD,ch_jm75vt3s68
@@ -1718,6 +1725,7 @@ xmltvfr,8MontBlanc.fr,ch_fk05cchg65
 xmltvfr,APlusIvoire.ci,ch_wtajwnfq0v
 xmltvfr,Africable.af,ch_yfqkw29mys
 xmltvfr,Arte.de,none
+xmltvfr,AzurTV.fr,ch_d2k51xhkj3
 xmltvfr,BBC1.uk,ch_c9pyfxt0e9
 xmltvfr,BBC2.uk,ch_g0vr8453mv
 xmltvfr,BBC4.uk,ch_2qryq3vtvp
@@ -1755,6 +1763,8 @@ xmltvfr,DAZN2.fr,ch_qm69xvvg49
 xmltvfr,DJAZ.fr,ch_r19mj7khqm
 xmltvfr,DiscoveryInvestigation.fr,ch_3dzq5jm448
 xmltvfr,EEntertainment.fr,ch_0x7tvwanrw
+xmltvfr,Euronews.fr,ch_p451t89ekf
+xmltvfr,FightSports.fr,ch_rgdqe5jp3z
 xmltvfr,France3Centre.fr,ch_rt7amf1rea
 xmltvfr,France3CorseViaStella.fr,ch_0806pggh2p
 xmltvfr,France3Languedoc.fr,ch_2fxz2crt9y
@@ -1765,12 +1775,14 @@ xmltvfr,I24news.fr,ch_09v4h3m2ps
 xmltvfr,LEquipe21.fr,ch_8wmbgzc1xb
 xmltvfr,LEspritSorcier.fr,ch_nn17hmxfns
 xmltvfr,NatGeoWild.fr,ch_r71nkdckz5
+xmltvfr,NickelodeonPlus1.fr,ch_mnsp1d6918
 xmltvfr,NollywoodEpic.af,ch_a293as68yj
 xmltvfr,NouvelleCaledonie.fr,ch_k0gv6hcsk8
 xmltvfr,PLANETEJustice.fr,ch_pa2nwa8cfb
 xmltvfr,PRO7.de,ch_yzz5fhanez
 xmltvfr,PalmaresADISQ.ca,ch_j260hb99rc
 xmltvfr,PassionNovelas.af,ch_snb396819e
+xmltvfr,PenthousePassion.fr,ch_y8pz4fvnab
 xmltvfr,PickxLiveF.be,ch_cbdv25wq9e
 xmltvfr,PickxLiveFHD.be,ch_cbdv25wq9e
 xmltvfr,PickxLiveN.be,ch_6zha41fb0p
@@ -1806,6 +1818,7 @@ xmltvfr,RTSUn.ch,ch_sdpqmrq3jv
 xmltvfr,RealMadridTV.es,none
 xmltvfr,ScienceEtVieTV.fr,ch_jfa3rh3p3r
 xmltvfr,StPierreEtMiquelon1.fr,ch_zfjezvesgg
+xmltvfr,StingrayCMusic.uk,ch_6zqmqmc33p
 xmltvfr,StingrayClassica.fr,none
 xmltvfr,StingrayDjazz.fr,none
 xmltvfr,TFM.af,ch_3e0cxc5gps
