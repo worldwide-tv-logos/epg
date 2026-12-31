@@ -153,6 +153,7 @@ e:ch_3c4qqv4r21,doubt: the World Poker Tour channel page is gone (404); the Spai
 e:ch_3ea3cxa07c,doubt: Wikipedia lists CFPL London as a CTV2 O&O with local CTV News; no page showed whether its schedule matches the CTV2 feed outside local slots,2026-12-27
 e:ch_3kjddfnnhy,doubt: the Pluto TV page for The New Detectives returns 404; no CA schedule found to compare with the US channel.,2026-12-13
 e:ch_3kznnp92kc,"doubt: Wikipedia shows CKEM-DT Edmonton has its own CityNews Edmonton at 6 and 11 p.m., Mountain time; whether it shows Toronto's programmes at local times (a shift) is unproven, citytv.com refused the fetch",2026-12-08
+e:ch_3mz1jec817,"doubt: the registry's website for Clubbing TV Spain (pluto.tv clubbing-tv-de) shows only the Pluto TV US guide, nothing on a Spanish edition's schedule; whether it simulcasts Clubbing TV not checkable",2026-12-31
 e:ch_3rga0t78mx,"Wikipedia Global Television Network: CFRE-DT is Global Regina, an O&O with its own local newscasts and a Central-time lineup (station lineups vary with time zones, no main schedule apart from news): not a simulcast, no inheritance",2026-12-28
 e:ch_3t16nyr320,"doubt: Equidia Racing 8 has its own schedule, not checked",2026-12-06
 e:ch_3zs5nbdtgq,doubt: BabyTV Netherlands is Disney's BabyTV with Dutch audio on Ziggo/KPN; no page shows its schedule matches the UK feed at the same times,2026-12-21
@@ -196,6 +197,7 @@ e:ch_8f9mp1e0p8,"own schedule: Wikipedia says Rai Italia runs 4 zones each with 
 e:ch_8gmy97kknz,"own schedule: Wikipedia says Rai Italia runs 4 zones each with a different localized schedule, so Rai Italia South Americas is not a simulcast of the Rai Italia guide",2026-12-17
 e:ch_8hd2c37ke7,"doubt: whether Pluto TV Comedy CA runs the US schedule; the Pluto page opened is the US edition (Bad Santa, Scrooged) and shows no Canadian schedule",2026-12-10
 e:ch_8k5b8jjkp6,"doubt: Global stations air the network at local times with their own local news (Wikipedia/Kiddle: schedules vary by station for time zones and local programming), so neither same nor approx at the parent's times could be shown; no per-station schedule found",2026-12-31
+e:ch_8mhp2kvn06,"doubt: CKMI-DT is Global Montreal, an O&O with its own local news (Wikipedia); the page does not show that the rest is the parent's guide at the same UTC times",2026-12-31
 e:ch_8rwynss1px,doubt: Trace Gospel has separate African feeds (lyngsat: Trace Gospel English Speaking Africa) but no schedule found to compare with Trace Gospel's; tracegospel.tv unreachable (certificate error),2026-12-07
 e:ch_8vqspwa31r,doubt: Wikipedia lists CHWI Windsor as a CTV2 O&O; no page showed whether its schedule matches the CTV2 feed outside local slots,2026-12-27
 e:ch_95ph23x062,"doubt: Global stations air the network at local times with their own local news (Wikipedia/Kiddle: schedules vary by station for time zones and local programming), so neither same nor approx at the parent's times could be shown; no per-station schedule found",2026-12-31
@@ -206,6 +208,7 @@ e:ch_9dyjj6v1er,"doubt: a separate RTL II Switzerland satellite feed exists (en.
 e:ch_9fzbbarfsw,"doubt: lovetvchannels.com lists six language versions of Love The Planet (incl. German) but no schedule; the parent's guide is in Spanish, a simulcast of the DE version is unproven",2026-12-14
 e:ch_9j8azdn4t5,"doubt: failarmy.com streaming page shows no Spain version and no schedule, so a simulcast of the US channel is unproven",2026-12-14
 e:ch_a3z0nfssm1,"doubt: telefonino.net lists Filmrise Sci-Fi among Rakuten TV Italy's channels, with no schedule, and filmrise.com shows none either. No page shows that the Italian channel airs the US FilmRise Sci-Fi films (Cyber-Tracker, Alligator) at the same times",2026-12-15
+e:ch_a55xsqg10b,"doubt: CKND-DT is Global Winnipeg (Central time), schedule set by local time zone and local news (Wikipedia); same UTC times as the parent not checkable",2026-12-31
 e:ch_a5nhpyxg37,"doubt: Samsung TV Plus Canada lists Filmrise Action (1463) but shows no schedule, filmrise.com lists none; same programmes as the US channel unproven",2026-12-09
 e:ch_a7qtag99cb,doubt: whether Pluto TV Paranormal CA runs the US schedule; the Pluto page opened is the US edition without Unsealed Alien Files or UFO Hunters,2026-12-10
 e:ch_a83ztdh5s0,"doubt: Trace Urban Southern Africa may run its own African schedule; fr.trace.tv redirects to trace.plus with no schedule, so a simulcast is unproven",2026-12-08
@@ -235,6 +238,7 @@ e:ch_eyh3qs6fk0,Spanish Wikipedia: Antena 3 Canarias was a separate channel for 
 e:ch_ffaj1fnshs,"doubt: no page found that describes 'El 33 Originals' (3Cat lists only El 33), so its schedule could not be compared with El 33",2026-12-13
 e:ch_fjhcbpxk1e,"Wikipedia Global Television Network: no main schedule apart from news, station lineups vary with time zones, each O&O airs its own local newscasts; not a simulcast of the Global guide; CFHO-TV not listed there: no inheritance",2026-12-28
 e:ch_fnf2h0ndhk,"doubt: pluto.tv Happy Days page is the US one, no times and no Canadian feed; simulcast with the US channel not provable",2026-12-09
+e:ch_fq9gy5thfe,"doubt: Global schedules the network by local time zone with local news (Wikipedia); CKKM is not in its station list, same UTC times as the parent not checkable",2026-12-31
 e:ch_fw60gbnpw4,"Wikipedia: CHBC-DT Kelowna BC is a Global O&O with its own local newscasts (morning, noon, supper-hour, late) and in Pacific time, so neither a same-time simulcast nor an approx of the parent's guide",2026-12-30
 e:ch_fwfd1mepfb,doubt: tv.lovenature.com has no schedule and no mention of a Czech or 4K edition; what Love Nature 4K Czechia airs cannot be checked,2026-12-09
 e:ch_g045aac8km,"doubt: Pluto TV's Spanish live page does not list the German Western channel's films (Buckskin, Das Brandmal, The Lonely Man); the ES edition's schedule could not be compared",2026-12-14
@@ -247,6 +251,7 @@ e:ch_gx4wvfv1sg,"Own schedule: Ligue 1+ 9 is one of the operators' event channel
 e:ch_gy8bs88q2a,"Wikipedia: CHKM-DT Kamloops is a BC transmitter linked to CHAN-DT (Global BC), Pacific time with BC local news; not a same-time copy of the parent's guide",2026-12-30
 e:ch_gz45cctb41,"DAZN 2 Germany has its own German sports schedule (Sky and Vodafone linear channel), not DAZN 2 UK's",2026-12-18
 e:ch_gzycpxx3bq,"doubt: Equidia Racing Mag has its own schedule, not checked",2026-12-06
+e:ch_h1mg1p8dfp,"doubt: CKWS-TV (Global Kingston, local news per Wikipedia); same UTC times as the parent for the rest not checkable",2026-12-31
 e:ch_h6hjddp1ds,"doubt: no FilmRise Sci-Fi channel on Samsung TV Plus Canada's list, filmrise.com lists no channels or schedules; what the CA edition shows is unproven",2026-12-09
 e:ch_h9a2c74v3t,doubt: whether Pluto TV Anime CA runs the US schedule; the Pluto page opened is the US edition and does not show Kyo Kara Maoh!,2026-12-10
 e:ch_h9wedxh927,doubt: Pluto TV Dynasty page is the US site with no schedule and no Canada mention; Pluto TV Canada lists seen do not name Dynasty; a CA simulcast is unproven,2026-12-09
@@ -255,6 +260,7 @@ e:ch_hmbvnnv279,Wikipedia: CHBC (Kelowna BC) is a Global O&O with its own local 
 e:ch_ht3nzvevz1,"doubt: pluto.tv channel pages show only the US edition and no guide; Pluto TV Canada programmes its own line-up (Corus), whether Sci-Fi CA simulcasts the US channel is not shown",2026-12-11
 e:ch_hxrd5qhv5k,"doubt: en.wikipedia France 24 lists WTBS-LD (26.4, Atlanta) among US stations carrying France 24 but not in which language (the English line-up is the likely one) nor whether all day",2026-12-07
 e:ch_hyz88akm35,"doubt: Wikipedia lists CJDC Dawson Creek (BC) as a CTV2 secondary carrier, former CBC affiliate, western time zone; no page showed its schedule against the CTV2 feed",2026-12-27
+e:ch_j3ghaecdjd,"doubt: Global schedules the network by local time zone with local news (Wikipedia: 'time zone differences, local programming'); CKHS is not in its station list, same UTC times as the parent not checkable",2026-12-31
 e:ch_jf8ycqy0xz,"Wikipedia Global Television Network: no main schedule apart from news, station lineups vary with time zones, each O&O airs its own local newscasts; not a simulcast of the Global guide; CFGC-DT not listed there: no inheritance",2026-12-28
 e:ch_jgmn7xfhg6,"own schedule: jechange.fr says Ligue 1+ event channels (321-329) carry the other matches played at the same time as the main channel's headline match, active on match nights; not a simulcast of Ligue 1+, so no inherited guide",2026-12-14
 e:ch_jjq9h3sjce,doubt: no page found that says whether Al Aoula Inter simulcasts Al Aoula at the same times; Wikipedia lists no such feeds,2026-12-13
@@ -275,6 +281,7 @@ e:ch_mqhcqr9mqa,doubt: no page found describing The Pet Collective Germany or co
 e:ch_msjsyp9n53,"doubt: the pages found only the US Pluto TV World Poker Tour listings and no Italian channel schedule, so whether World Poker Tour Italy repeats the US channel at the same times is unknown",2026-12-17
 e:ch_mvwrn56250,doubt: Wikipedia lists CHRO Pembroke/Ottawa as a CTV2 O&O; no page showed whether its schedule matches the CTV2 feed outside local slots,2026-12-27
 e:ch_mwafvtdgcd,Wikipedia: CHNB Saint John NB is a Global O&O in Atlantic time with its own local newscasts; not a same-time copy of the parent's guide,2026-12-30
+e:ch_n2vhxraehj,"doubt: Global schedules by local time zone with local news (Wikipedia); CKTN-DT is not in its station list, same UTC times as the parent not checkable",2026-12-31
 e:ch_n3ry7yz0kv,"doubt: no page shows what the GB edition of Pluto TV Food (de) carries; the Pluto pages give only the US guide, no GB or German schedule to compare",2026-12-20
 e:ch_n50vpt7gtc,"doubt: the German Eurosport 1 has its own schedule and commentary (ran.joyn.de: Engelberg ski jumping live on Eurosport 1 Germany Saturday 16:00), not shown to be the French Eurosport 1's; no simulcast proven",2026-12-19
 e:ch_n7hxx8wncw,"doubt: no Canadian Nicktoons schedule found; search results show Corus closed Nickelodeon Canada on 1 Sep 2025 and programmed its kids channels itself, not as US simulcasts; the Wikipedia page for Canadian Nicktoons gave 404",2026-12-10
@@ -311,6 +318,7 @@ e:ch_rt2s0tq4wp,"own schedule: Pluto TV Crime GB is the English UK channel (view
 e:ch_rtsvjjgrez,"doubt: DAZN 1 (NL) is listed as a DAZN Benelux linear channel but no page shows its schedule; it likely has its own Dutch sport rights, not the UK feed",2026-12-21
 e:ch_rxap2kc0yz,"doubt: Wikipedia lists CFTK Terrace (BC) as a CTV2 secondary carrier, Pacific time, former CBC affiliate; no page showed its schedule against the CTV2 feed",2026-12-27
 e:ch_s036r3ra00,"doubt: Global stations air the network at local times with their own local news (Wikipedia/Kiddle: schedules vary by station for time zones and local programming), so neither same nor approx at the parent's times could be shown; no per-station schedule found",2026-12-31
+e:ch_s29y871zfx,"doubt: CKWS-DT is Global Kingston, an O&O with local news (Wikipedia); same UTC times as the parent for the rest not checkable",2026-12-31
 e:ch_s2aht7477s,"doubt: Samsung TV Plus Canada lists Filmrise Westerns (1488) but shows no schedule, filmrise.com lists none; same programmes as the US channel unproven",2026-12-09
 e:ch_sf14n6kwcq,doubt: lovetvchannels.com lists Spanish and Neutral Spanish versions of Love The Planet but no schedule; which version the parent's guide is remains unproven,2026-12-14
 e:ch_sh966dxb8k,doubt: the Pluto TV page for The Love Boat returns 404; no CA schedule found to compare with the US channel.,2026-12-13
@@ -344,6 +352,7 @@ e:ch_ws40fk4bf3,"doubt: no page shows what the GB edition of Pluto TV Space (de)
 e:ch_wsanckmj7x,"DW Russian is a 24-hour Russian-language channel with its own schedule (Wikipedia DW-TV), not the English DW guide",2026-12-18
 e:ch_wv477h0kzs,"DAZN 1 Germany has its own German schedule (Bundesliga, LaLiga and Ligue 1, from DAZN DE's channel page); not a simulcast of DAZN 1 UK",2026-12-18
 e:ch_wwpfbmspe4,CKSA-DT Lloydminster closed on 13 May 2025 and the CRTC revoked its licence on 18 July 2025 (Wikipedia): nothing to inherit,2026-12-08
+e:ch_x9psj103yn,"doubt: Global schedules by local time zone with local news (Wikipedia); CKTN-TV is not in its station list, same UTC times as the parent not checkable",2026-12-31
 e:ch_xq3r22bas8,"doubt: the pages show Pluto TV Paranormal was among Pluto TV France's channels at its 2021 launch, but none gives its French schedule, so whether it repeats the US Pluto TV Paranormal at the same times is unknown",2026-12-17
 e:ch_xrezcx7gdz,"doubt: dobbit.be/fr lists French web series (L'artisan, Dr. Matos, Suivez le pro) and no TV schedule; that Dobbit TV FR airs the Dutch channel's programmes at the same times is unproven",2026-12-08
 e:ch_xvgvz3sgrt,"doubt: Pluto TV Serie IT+ is a Pluto TV Italy channel, whose line-up is its own and not the German parent's (Unit One – Die Spezialisten). The Pluto TV Italy page could not be read (it opened the US page)",2026-12-15
@@ -366,6 +375,7 @@ e:ch_zk825nhmcj,"doubt: no page found for The Pet Collective France or its sched
 e:ch_zm9y5sp6v2,"own schedule: L'Équipe Live Foot is a separate pay football channel for L'Équipe digital subscribers (fr.themedialeader.com), not a simulcast of L'Équipe",2026-12-07
 e:ch_zppgwgqfg6,"doubt: Dobbit TV NL HD is likely the HD of the Dutch channel, but dobbit.be shows no TV schedule, so the simulcast is unproven",2026-12-08
 e:ch_zrdj14askv,doubt: the Pluto TV Canada page for The Challenge returns 404 and no CA schedule was found to compare with the US channel's guide.,2026-12-13
+e:ch_zs027psa3f,doubt: K36DK is absent from Global's station list (Wikipedia) and schedules vary by time zone; the page does not show what it airs,2026-12-31
 e:ch_zv0cr6qhb0,"doubt: Wikipedia shows CKVU (Vancouver) airs its own CityNews Vancouver at 6 and 11 p.m. Pacific time, so it is not Toronto's guide; whether the rest is Toronto's programmes 3 hours later is unproven, citytv.com refused the fetch",2026-12-08
 e:ch_zxf4q3t4vq,doubt: whether Perry Mason CA runs the US schedule at the same times; the Pluto page opened is the US edition with no schedule,2026-12-10
 e:ch_zz4eg3nb7e,"Wikipedia Global Television Network: CFSK-DT is Global Saskatoon, an O&O with its own local newscasts and a Central-time lineup (no main schedule apart from news): not a simulcast, no inheritance",2026-12-28
@@ -664,6 +674,9 @@ u:epgshare01-ch:Cartoon.TV.ch,"doubt: no channel named Cartoon TV with Pet Alien
 u:epgshare01-ch:Challenge.ch,"doubt: the registry has Challenge (uk) and Challenge (ie); Wikipedia shows an Irish feed since 2013 but not whether its schedule differs, so which one this Swiss guide gives is open (The Chase, Bullseye fit both)",2026-12-31
 u:epgshare01-ch:Cine+.Frisson.ch,"doubt: fr.wikipedia Ciné+ says Ciné+ Frisson has a Belgian version with its own programming (BeTV) besides the French one; the registry has both (fr, be) and which one this Swiss guide gives could not be shown",2026-12-31
 u:epgshare01-ch:Ciné+.Classic.ch,"doubt: fr.wikipedia Ciné+ says Ciné+ Classic has a Belgian version with its own programming (BeTV) besides the French one; the registry has both (fr, be) and which one this Swiss guide gives could not be shown",2026-12-31
+u:epgshare01-ch:Comedy.Central.ch,"doubt: German-language Comedy Central, but the registry has both Comedy Central de (ch_r5pjygdx03) and Comedy Central Austria (ch_hzgq2vw7sz); Wikipedia does not say which feed Swiss cable carries",2026-12-31
+u:epgshare01-ch:Daystar.ch,"doubt: Daystar has several feeds (Daystar TV us, Daystar HD us, Daystar TV Canada, a UK/Europe HD service on Astra 2G per Wikipedia); the page does not say which one this feed's schedule is",2026-12-31
+u:epgshare01-ch:De.Pelicula.ch,"doubt: classic Mexican films fit De Película, but the registry has five De Película channels (Latin America, Clásico, Plus, Europa, US) and es.wikipedia does not say which feed this is",2026-12-31
 u:epgshare01-ch:MySports.10.D.ch,"doubt: named MySports 10 D, but its titles are Italian (MySports Leggende, Alina Müller - Una star mondiale lontana dai riflettori) and mysports.ch's TV guide lists no MySports 10, only MySports 1 Eins/Un/Uno and 2-9; it may be MySports 1 Uno (the Italian version), not in the registry, rather than the registry's MySports 10",2026-12-12
 u:epgshare01-ch:Sky.Cinema.D.ch,"doubt: guide matches search.ch 'Sky Cinema CH' exactly (Die Schlümpfe 16:55, Hellfire 18:25, No Other Choice 20:00, Freaky Tales 22:20 CET), a Sky Switzerland channel not in the registry; not proven to be Sky Cinema Premiere (de) nor My Cinema Europe; the exact channel name to report could not be confirmed",2026-12-13
 u:epgshare01-ch:Sky.Sport.1.D.ch,"doubt: guide matches search.ch 'Sky Sport HD' (NFL Live 18:15, Titans @ Lions 18:55, Giants @ Seahawks 22:25 CET); Sky Sport 1 (de) ch_smng2n6cbh also carries NFL, but whether this is Sky Deutschland's Sky Sport 1 or a Sky Switzerland channel was not settled; not Blue Sport",2026-12-13
